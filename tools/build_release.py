@@ -2,7 +2,9 @@
 
 The launcher uploads the whole mod folder, so uploading the repository would
 ship .git, tools/, docs/ and so on. This copies only what players need into
-dist/feudal_hr and registers it with the launcher as its own mod.
+the CK3 mod folder (Documents/Paradox Interactive/Crusader Kings III/mod/
+feudal_hr) and registers it with the launcher as its own mod, so the same copy
+can be tested and uploaded.
 
   python tools/build_release.py
 
@@ -18,9 +20,9 @@ import shutil
 import sys
 
 MOD_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DIST = os.path.join(MOD_ROOT, 'dist', 'feudal_hr')
 USER_MOD_DIR = os.path.join(os.path.expanduser('~'), 'Documents', 'Paradox Interactive',
                             'Crusader Kings III', 'mod')
+DIST = os.path.join(USER_MOD_DIR, 'feudal_hr')
 LAUNCHER_FILE = os.path.join(USER_MOD_DIR, 'feudal_hr.mod')
 
 SHIP = ['descriptor.mod', 'thumbnail.png', 'common', 'gui', 'localization']
