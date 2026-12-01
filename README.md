@@ -6,16 +6,7 @@ This mod adds an **Aptitudes** link to the "will join your court" (or camp)
 line of any hiring option. Hover it to see how the recruit would do in each of
 your positions:
 
-```
-Aptitudes                              Recruit Preview
-Open positions
- • Bodyguard: Average
- • Stooge: Poor
-Filled positions
- • Second: Good  upgrade over Godric (Average)
-
-Hold Ctrl to compare with all filled positions
-```
+![The Aptitudes tooltip on a tavern recruit](docs/aptitudes_tooltip.png)
 
 Open positions are sorted best fit first. Filled positions only show up when the
 recruit would beat whoever has the job now; hold Ctrl to see the rest. Positions
