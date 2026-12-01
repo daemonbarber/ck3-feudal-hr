@@ -61,7 +61,7 @@ GAME_CANDIDATES = [
 # Where the launcher looks for mods.
 USER_MOD_DIR = os.path.join(os.path.expanduser('~'), 'Documents', 'Paradox Interactive',
                             'Crusader Kings III', 'mod')
-PATCH_FOLDER = 'adventurer_hr_extra_positions'
+PATCH_FOLDER = 'feudal_hr_extra_positions'
 PATCH_NAME = 'Feudal HR: Extra Positions'
 POSITIONS_DIR = os.path.join('common', 'court_positions', 'types')
 

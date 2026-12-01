@@ -2,9 +2,9 @@
 
 For Crusader Kings III 1.21.
 
-This mod adds an **Aptitudes** link to the "will join your camp" line of any
-hiring option. Hover it to see how the recruit would do in each of your
-positions:
+This mod adds an **Aptitudes** link to the "will join your court" (or camp)
+line of any hiring option. Hover it to see how the recruit would do in each of
+your positions:
 
 ```
 Aptitudes                              Recruit Preview
@@ -27,7 +27,7 @@ the recruit doesn't qualify for are left out.
   your perks (Local Inspection, Professional Workforce and so on) and the camp
   party only kick in after they join.
 - **A few hires don't get the link.** Some events hire people without showing
-  the usual "will join your camp" line.
+  the usual "will join your court" line.
 - **Compatibility.** The mod replaces the vanilla "will join your court" text
   and the trait tooltip layout. Another mod that changes either will conflict
   with it.
