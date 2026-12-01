@@ -3,28 +3,34 @@
 Every "X will join your court/camp" line in a tooltip (the game's own text for
 add_courtier, so it covers any event, decision or interaction that hires
 someone) gets an underlined "Aptitudes" link. Hovering it opens a nested
-tooltip listing the recruit's aptitude for each of your positions, split into
-open and filled positions, best fit first. Filled positions are compared
-against whoever currently holds them.
+tooltip listing the recruit's aptitude for each of your positions:
+
+- Open positions, best fit first.
+- Filled positions where the recruit would be an upgrade over the holder;
+  hold Ctrl to also see the ones where they'd be worse or equal.
+- Each row can be hovered for vanilla's court-window aptitude tooltip: the
+  effect on you at that level and the aptitude breakdown.
 
 How it works (all proven in game, CK3 1.21):
 - Event option tooltips only render the game's built-in nested tooltip types
-  (localization/english/tooltip_structs_l_english.yml), not arbitrary loc keys.
-  GAME_TRAIT takes a character: #TOOLTIP:GAME_TRAIT,<trait>,<character id>.
-- So a dummy trait (never assigned) carries the report. Its description is
-  dynamic with root = the character from the link (the recruit), and reads
-  [ROOT.GetCharacter] for the recruit and [GetPlayer] for you.
-- Each line is a customizable-localization call made on you with the recruit
-  as scope:second: [GetPlayer.Custom2('advhr_...', ROOT.GetCharacter.Self)].
-  It returns the line, or nothing if it doesn't apply.
-- A copy of vanilla's trait tooltip template hides the dummy trait's icon and
-  replaces its category label; every other trait renders as before.
+  (localization/english/tooltip_structs_l_english.yml). GAME_TRAIT takes a
+  character: #TOOLTIP:GAME_TRAIT,<trait>,<character id>.
+- A dummy trait (never assigned) is that tooltip. A copy of vanilla's trait
+  tooltip template hides its icon, replaces its category label and adds the
+  report as GUI rows; in that tooltip Character = the recruit.
+- Row visibility and labels are customizable-localization calls made on you
+  with the recruit as scope:second: GetPlayer.Custom2('advhr_...', Character.Self).
+  They return text, or nothing if the row doesn't apply.
+- Aptitude is a copy of each position's formula with employer/liege links
+  pointed at you (tools/details.py), so it counts your perks and relations.
+  The breakdown is vanilla's widget fed with GetScriptValueBreakdown on it.
 
 Writes:
   common/scripted_triggers/advhr_generated_triggers.txt   per-position checks
+  common/script_values/advhr_generated_values.txt         aptitude formula copies
   common/customizable_localization/advhr_generated_custom_loc.txt
   common/traits/advhr_traits.txt                           the dummy trait
-  gui/advhr_trait_tooltip.gui                              template copy
+  gui/advhr_trait_tooltip.gui                              template copy + report rows
   localization/english/advhr_generated_l_english.yml
   localization/replace/english/advhr_replace_l_english.yml vanilla line + link
 
@@ -57,18 +63,13 @@ TRAIT_FLAG = 'advhr_tooltip_trait'
 # The vanilla loc key shown for add_courtier when the employer is you.
 HIRE_KEY = 'ADD_COURTIER_TO_MY_COURT'
 HIRE_KEY_FILE = os.path.join('localization', 'english', 'effects_l_english.yml')
-
-# Text appended to the vanilla hire line.
 LINK = f' (#TOOLTIP:GAME_TRAIT,{TRAIT},[TARGET_CHARACTER.GetID] #L Aptitudes#!#!)'
-
-# In the trait description: the recruit, passed to every Custom2 call.
-RECRUIT_ARG = 'ROOT.GetCharacter.Self'
 
 NL = '\\n'  # a literal \n inside a loc string
 
 OUT_TRIGGERS = os.path.join(MOD_ROOT, 'common', 'scripted_triggers', 'advhr_generated_triggers.txt')
-OUT_CUSTOM_LOC = os.path.join(MOD_ROOT, 'common', 'customizable_localization', 'advhr_generated_custom_loc.txt')
 OUT_VALUES = os.path.join(MOD_ROOT, 'common', 'script_values', 'advhr_generated_values.txt')
+OUT_CUSTOM_LOC = os.path.join(MOD_ROOT, 'common', 'customizable_localization', 'advhr_generated_custom_loc.txt')
 OUT_TRAIT = os.path.join(MOD_ROOT, 'common', 'traits', 'advhr_traits.txt')
 OUT_GUI = os.path.join(MOD_ROOT, 'gui', 'advhr_trait_tooltip.gui')
 OUT_LOC = os.path.join(MOD_ROOT, 'localization', 'english', 'advhr_generated_l_english.yml')
@@ -102,8 +103,10 @@ def sort_order(block):
 
 
 def load_positions(game, mods):
+    files = collect_position_files(game, mods)
+    raw = details.load_raw_positions(files)
     positions = {}
-    for path in collect_position_files(game, mods):
+    for path in files:
         for key, op, val in pdx.parse_file(path):
             if op != '=' or not isinstance(val, list):
                 continue
@@ -111,22 +114,60 @@ def load_positions(game, mods):
                 'key': key,
                 'sort_order': sort_order(val),
                 'source': os.path.relpath(path, os.path.dirname(path) + '/../../..'),
+                'raw': raw[key],
             }
     # Highest sort_order first, as in the court positions window.
     return sorted(positions.values(), key=lambda p: (-p['sort_order'], p['key']))
 
 
 # --------------------------------------------------------------------------
-# Scripted triggers (root = you, scope:advhr_recruit = the recruit)
+# Script values: aptitude formula copies
+# --------------------------------------------------------------------------
+
+def gen_values(positions, copier):
+    out = [HEADER,
+           '# advhr_apt_<position>: copy of the position\'s aptitude formula.\n'
+           '#   root = the recruit, scope:advhr_liege = you (the would-be employer).\n'
+           '#   employer/liege links in vanilla point at scope:advhr_liege here, so your\n'
+           '#   perks and relations count as they would once the recruit is hired.\n\n']
+    for p in positions:
+        k = p['key']
+        apt = details.child_block(p['raw'], 'aptitude')
+        p['breakpoints'] = details.breakpoints(p['raw'])
+        out.append(f'# {p["source"]}, breakpoints {p["breakpoints"]}\n'
+                   f'advhr_apt_{k} = {copier.rewrite(apt)}\n\n')
+    for name, body in copier.copies.items():
+        out.append(f'# Copy of vanilla {name[len("advhr_sv_"):]} with employer/liege -> scope:advhr_liege\n'
+                   f'{name} = {body}\n\n')
+    return ''.join(out)
+
+
+def level_conditions(p, lvl):
+    """Triggers (in the recruit's scope) for 'aptitude level == lvl'."""
+    bps = p['breakpoints']
+    k = p['key']
+    conds = []
+    if lvl > 0:
+        conds.append(f'advhr_apt_{k} >= {bps[lvl - 1]}')
+    if lvl < 4:
+        conds.append(f'advhr_apt_{k} < {bps[lvl]}')
+    return conds
+
+
+# --------------------------------------------------------------------------
+# Scripted triggers (root = you, scope:advhr_recruit = the recruit,
+# scope:advhr_liege = you)
 # --------------------------------------------------------------------------
 
 def gen_triggers(positions):
     out = [HEADER,
-           '# All triggers: root = the employer, scope:advhr_recruit = the character being hired.\n'
+           '# root = the employer (you), scope:advhr_recruit = the character being hired,\n'
+           '# scope:advhr_liege = you (needed by the advhr_apt_* formula copies).\n'
            '# would_be_valid_for_court_position is the code check vanilla uses for not-yet-hired\n'
            "# candidates (guests, pool characters); it runs the position's own validity rules.\n\n"]
     for p in positions:
         k = p['key']
+        bps = p['breakpoints']
         out.append(f'# {p["source"]}\n')
         out.append(f'advhr_cand_{k}_trigger = {{\n'
                    f'\tscope:advhr_recruit = {{\n'
@@ -139,9 +180,14 @@ def gen_triggers(positions):
                    f'\temploys_court_position = {k}\n'
                    f'\tNOT = {{ can_employ_court_position_type = {k} }}\n'
                    f'\tadvhr_cand_{k}_trigger = yes\n}}\n')
+        # The recruit's level (from our formula) vs the holder's actual level.
+        # Level > holder level  <=>  formula >= breakpoint[holder level].
+        better = '\n'.join(
+            f'\t\t\tAND = {{ root.court_position:{k}.aptitude:{k} = {h} '
+            f'scope:advhr_recruit = {{ advhr_apt_{k} >= {bps[h]} }} }}' for h in range(4))
         out.append(f'advhr_better_{k}_trigger = {{\n'
                    f'\tadvhr_filled_{k}_trigger = yes\n'
-                   f'\tcourt_position:{k} = {{ aptitude:{k} < scope:advhr_recruit.aptitude:{k} }}\n}}\n\n')
+                   f'\tOR = {{\n{better}\n\t}}\n}}\n\n')
     for kind in ('open', 'filled', 'better'):
         out.append(f'advhr_any_{kind}_trigger = {{\n\tOR = {{\n')
         out.extend(f'\t\tadvhr_{kind}_{p["key"]}_trigger = yes\n' for p in positions)
@@ -153,7 +199,14 @@ def gen_triggers(positions):
 # Customizable localization (root = you, scope:second = the recruit)
 # --------------------------------------------------------------------------
 
-SETUP = 'setup_scope = { scope:second = { save_scope_as = advhr_recruit } }'
+SETUP = ('setup_scope = { save_scope_as = advhr_liege '
+         'scope:second = { save_scope_as = advhr_recruit } }')
+
+
+def setup_with_holder(k):
+    return ('setup_scope = { save_scope_as = advhr_liege '
+            'scope:second = { save_scope_as = advhr_recruit } '
+            f'court_position:{k} ?= {{ save_scope_as = advhr_holder }} }}')
 
 
 def custom_loc(name, entries):
@@ -168,57 +221,55 @@ def custom_loc(name, entries):
     return ''.join(out)
 
 
+def by_level(p, setup, key_for_level):
+    """Entries returning key_for_level(lvl) for the recruit's aptitude level."""
+    k = p['key']
+    out = []
+    for lvl in LEVELS:
+        conds = [f'advhr_apt_{k} >= {p["breakpoints"][lvl - 1]}'] if lvl > 0 else ['always = yes']
+        out.append((setup, [f'scope:advhr_recruit = {{ {" ".join(conds)} }}'], key_for_level(lvl)))
+    return out
+
+
 def gen_custom_loc(positions):
     out = [HEADER,
-           '# Called from the dummy trait description as\n'
-           f"#   [GetPlayer.Custom2('<name>', {RECRUIT_ARG})]\n"
+           '# Called from gui/advhr_trait_tooltip.gui as\n'
+           "#   GetPlayer.Custom2('<name>', Character.Self)\n"
            '# root = you (the employer), scope:second = the recruit.\n'
-           '# Each returns one line of the report, or an empty string.\n\n']
-
-    out.append(custom_loc('advhr_hdr_open', [
-        (SETUP, ['advhr_any_open_trigger = yes'], 'advhr_open_header')]))
-    # Filled header: with Ctrl held, whenever anything is filled; otherwise only if
-    # the recruit is an upgrade somewhere (the only filled lines shown then).
-    out.append(custom_loc('advhr_hdr_filled_all', [
-        (SETUP, ['advhr_any_filled_trigger = yes', 'advhr_any_open_trigger = yes'], 'advhr_filled_header_spaced'),
-        (SETUP, ['advhr_any_filled_trigger = yes'], 'advhr_filled_header')]))
-    out.append(custom_loc('advhr_hdr_filled_up', [
-        (SETUP, ['advhr_any_better_trigger = yes', 'advhr_any_open_trigger = yes'], 'advhr_filled_header_spaced'),
-        (SETUP, ['advhr_any_better_trigger = yes'], 'advhr_filled_header')]))
-    # "Hold Ctrl" hint, shown (without Ctrl) whenever something is filled.
-    out.append(custom_loc('advhr_hint_filled', [
-        (SETUP, ['advhr_any_filled_trigger = yes',
-                 'OR = { advhr_any_open_trigger = yes advhr_any_better_trigger = yes }'], 'advhr_ctrl_hint_spaced'),
-        (SETUP, ['advhr_any_filled_trigger = yes'], 'advhr_ctrl_hint')]))
-    out.append(custom_loc('advhr_hdr_none', [
-        (SETUP, ['NOR = { advhr_any_open_trigger = yes advhr_any_filled_trigger = yes }'], 'advhr_none')]))
+           '# Visibility checks return "yes" or an empty string; labels return text.\n\n']
+    for kind in ('open', 'filled', 'better'):
+        out.append(custom_loc(f'advhr_any_{kind}', [(SETUP, [f'advhr_any_{kind}_trigger = yes'], 'advhr_yes')]))
+    out.append(custom_loc('advhr_none', [
+        (SETUP, ['NOR = { advhr_any_open_trigger = yes advhr_any_filled_trigger = yes }'], 'advhr_yes')]))
     out.append('\n')
 
     for p in positions:
         k = p['key']
+        out.append(f'# {k}\n')
+        # Open row at a given level. Cheapest checks first.
         for lvl in LEVELS:
-            # Cheapest checks first.
             out.append(custom_loc(f'advhr_o{lvl}_{k}', [
                 (SETUP, [f'can_employ_court_position_type = {k}',
-                         f'scope:advhr_recruit.aptitude:{k} = {lvl}',
-                         f'advhr_cand_{k}_trigger = yes'], f'advhr_open_{k}')]))
-        # Filled positions are few, so they are listed in position order (not
-        # sorted by aptitude), which keeps the report string a fraction of the size.
-        setup = ('setup_scope = { scope:second = { save_scope_as = advhr_recruit } '
-                 f'court_position:{k} ?= {{ save_scope_as = advhr_holder }} }}')
-        base = [f'employs_court_position = {k}',
-                f'advhr_filled_{k}_trigger = yes',
-                'exists = scope:advhr_holder']
-        # Upgrades: always shown.
-        out.append(custom_loc(f'advhr_fb_{k}', [
-            (setup, base + [f'scope:advhr_recruit.aptitude:{k} > scope:advhr_holder.aptitude:{k}'],
-             f'advhr_filled_better_{k}')]))
-        # Worse / same: only called while Ctrl is held.
-        out.append(custom_loc(f'advhr_fx_{k}', [
-            (setup, base + [f'scope:advhr_recruit.aptitude:{k} < scope:advhr_holder.aptitude:{k}'],
-             f'advhr_filled_worse_{k}'),
-            (setup, base + [f'scope:advhr_recruit.aptitude:{k} = scope:advhr_holder.aptitude:{k}'],
-             f'advhr_filled_same_{k}')]))
+                         f'scope:advhr_recruit = {{ {" ".join(level_conditions(p, lvl))} }}',
+                         f'advhr_cand_{k}_trigger = yes'], 'advhr_yes')]))
+        hs = setup_with_holder(k)
+        base = [f'employs_court_position = {k}', 'exists = scope:advhr_holder']
+        out.append(custom_loc(f'advhr_fb_{k}', [(hs, base + [f'advhr_better_{k}_trigger = yes'], 'advhr_yes')]))
+        # Worse / same: compare the recruit's level with the holder's.
+        bps = p['breakpoints']
+        worse = ' '.join(f'AND = {{ scope:advhr_holder.aptitude:{k} = {h} '
+                         f'scope:advhr_recruit = {{ advhr_apt_{k} < {bps[h - 1]} }} }}' for h in range(1, 5))
+        same = ' '.join(f'AND = {{ scope:advhr_holder.aptitude:{k} = {h} '
+                        f'scope:advhr_recruit = {{ {" ".join(level_conditions(p, h))} }} }}' for h in range(5))
+        out.append(custom_loc(f'advhr_fw_{k}', [
+            (hs, base + [f'advhr_filled_{k}_trigger = yes', f'OR = {{ {worse} }}'], 'advhr_yes')]))
+        out.append(custom_loc(f'advhr_fs_{k}', [
+            (hs, base + [f'advhr_filled_{k}_trigger = yes', f'OR = {{ {same} }}'], 'advhr_yes')]))
+        # Labels.
+        out.append(custom_loc(f'advhr_lvl_{k}', by_level(p, SETUP, lambda l: f'aptitude_{details.LEVEL_NAMES[l]}')))
+        out.append(custom_loc(f'advhr_eff_{k}', by_level(p, SETUP, lambda l, k=k: f'advhr_eff_{k}_{l}')))
+        out.append(custom_loc(f'advhr_holder_{k}', [(hs, ['exists = scope:advhr_holder'], f'advhr_holder_text_{k}')]))
+        out.append('\n')
     return ''.join(out)
 
 
@@ -226,52 +277,42 @@ def gen_custom_loc(positions):
 # Localization
 # --------------------------------------------------------------------------
 
-def expr(name):
-    return f"GetPlayer.Custom2('{name}', {RECRUIT_ARG})"
-
-
 def call(name):
-    return f'[{expr(name)}]'
+    return f"[GetPlayer.Custom2('{name}', Character.Self)]"
 
 
-def ctrl_only(name):
-    """Line shown only while Ctrl is held (IsCtrlDown updates live in tooltips)."""
-    return f"[Select_CString( IsCtrlDown, {expr(name)}, '' )]"
-
-
-def gen_loc(positions):
-    report = [call('advhr_hdr_open')]
-    report += [call(f'advhr_o{lvl}_{p["key"]}') for lvl in LEVELS for p in positions]
-    report += [f"[Select_CString( IsCtrlDown, {expr('advhr_hdr_filled_all')}, {expr('advhr_hdr_filled_up')} )]"]
-    for p in positions:
-        report += [call(f'advhr_fb_{p["key"]}'), ctrl_only(f'advhr_fx_{p["key"]}')]
-    report += [f"[Select_CString( IsCtrlDown, '', {expr('advhr_hint_filled')} )]"]
-    report += [call('advhr_hdr_none')]
-
+def gen_loc(positions, effects):
     out = ['l_english:\n',
            ' # GENERATED by tools/generate.py - edit the templates there, not this file.\n',
            f' {TRAIT}_name:0 "Aptitudes"\n',
            f' {TRAIT}_label:0 "Recruit Preview"\n',
            f' {TRAIT}_desc:0 "A character\'s aptitude for each of your positions."\n',
-           f' {TRAIT}_character_desc:0 "{"".join(report)}"\n',
+           f' {TRAIT}_character_desc:0 "#weak Hover a position for its effect on you and the aptitude breakdown.#!"\n',
            ' advhr_empty:0 ""\n',
-           ' advhr_open_header:0 "#bold Open positions#!"\n',
-           f' advhr_filled_header:0 "#bold Filled positions#!"\n',
-           f' advhr_filled_header_spaced:0 "{NL}{NL}#bold Filled positions#!"\n',
+           ' advhr_yes:0 "yes"\n',
+           ' advhr_open_header:0 "#S Open positions#!"\n',
+           ' advhr_filled_header:0 "#S Filled positions#!"\n',
            ' advhr_none:0 "#weak Not eligible for any of your positions#!"\n',
-           f' advhr_ctrl_hint:0 "#weak Hold Ctrl to compare with all filled positions#!"\n',
-           f' advhr_ctrl_hint_spaced:0 "{NL}{NL}#weak Hold Ctrl to compare with all filled positions#!"\n']
+           ' advhr_ctrl_hint:0 "#weak Hold Ctrl to compare with all filled positions#!"\n']
+    for key, text in details.MODIFIER_CUSTOM_NAMES.items():
+        out.append(f' advhr_mod_{key}:0 "{text}"\n')
     for p in positions:
         k = p['key']
-        bullet = f'{NL}$EFFECT_LIST_BULLET$'
         name = f"[GetCourtPositionType('{k}').GetName]"
-        mine = f"[advhr_recruit.GetCourtPositionAptitude( GetCourtPositionType('{k}') )]"
-        theirs = (f"[advhr_holder.GetShortUIName] "
-                  f"([advhr_holder.GetCourtPositionAptitude( GetCourtPositionType('{k}') )])")
-        out.append(f' advhr_open_{k}:0 "{bullet}{name}: {mine}"\n')
-        out.append(f' advhr_filled_better_{k}:0 "{bullet}{name}: {mine} #P upgrade#! #weak over#! {theirs}"\n')
-        out.append(f' advhr_filled_worse_{k}:0 "{bullet}{name}: {mine} #N worse#! #weak than#! {theirs}"\n')
-        out.append(f' advhr_filled_same_{k}:0 "{bullet}{name}: {mine} #weak same as#! {theirs}"\n')
+        mine = call(f'advhr_lvl_{k}')
+        theirs = call(f'advhr_holder_{k}')
+        out.append(f' # {k}\n')
+        for lvl in LEVELS:
+            out.append(f' advhr_orow_{k}_{lvl}:0 "$EFFECT_LIST_BULLET${name}: $aptitude_{details.LEVEL_NAMES[lvl]}$"\n')
+        out.append(f' advhr_frow_better_{k}:0 "$EFFECT_LIST_BULLET${name}: {mine} #P upgrade#! #weak over#! {theirs}"\n')
+        out.append(f' advhr_frow_worse_{k}:0 "$EFFECT_LIST_BULLET${name}: {mine} #N worse#! #weak than#! {theirs}"\n')
+        out.append(f' advhr_frow_same_{k}:0 "$EFFECT_LIST_BULLET${name}: {mine} #weak same as#! {theirs}"\n')
+        out.append(f' advhr_holder_text_{k}:0 "[advhr_holder.GetShortUIName] '
+                   f'([advhr_holder.GetCourtPositionAptitude( GetCourtPositionType(\'{k}\') )])"\n')
+        out.append(f' advhr_header_{k}:0 "{name} [aptitude|e]: {mine}"\n')
+        out.append(f' advhr_effects_{k}:0 "{call(f"advhr_eff_{k}")}"\n')
+        for lvl, text in enumerate(effects[k]):
+            out.append(f' advhr_eff_{k}_{lvl}:0 "{text}"\n')
     return ''.join(out)
 
 
@@ -289,7 +330,7 @@ def gen_replace(game):
 
 
 # --------------------------------------------------------------------------
-# Trait and GUI
+# Trait
 # --------------------------------------------------------------------------
 
 def gen_trait():
@@ -302,7 +343,7 @@ def gen_trait():
 	shown_in_encyclopedia = no
 	shown_in_ruler_designer = no
 	name = {TRAIT}_name
-	flag = {TRAIT_FLAG} # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	flag = {TRAIT_FLAG} # gui/advhr_trait_tooltip.gui: no icon, own label, report rows
 	icon = diligent.dds # only visible if that GUI tweak is not active
 	desc = {{
 		first_valid = {{
@@ -317,7 +358,99 @@ def gen_trait():
 '''
 
 
-def gen_gui(game, details_gui=''):
+# --------------------------------------------------------------------------
+# GUI
+# --------------------------------------------------------------------------
+
+def visible(name):
+    return f"Not( StringIsEmpty( GetPlayer.Custom2( '{name}', Character.Self ) ) )"
+
+
+ROW_TYPE = '''\
+types advhr_types {
+	# One report row: a line of text that can be hovered for vanilla's
+	# court-window aptitude tooltip (effect on you + aptitude breakdown).
+	type advhr_row = hbox {
+		layoutpolicy_horizontal = expanding
+		block "visible" {}
+
+		text_single = {
+			block "text" {}
+			fonttintcolor = "[TooltipInfo.GetTintColor]"
+			using = tooltip_below
+
+			tooltipwidget = {
+				court_position_aptitude_breakdown_tooltip = {
+					block "breakdown" {}
+					blockoverride "header_text" {
+						block "header" {}
+					}
+					blockoverride "modifier_list" {
+						block "effects" {}
+					}
+				}
+			}
+		}
+		expand = {}
+	}
+}
+
+'''
+
+
+def row(k, visible_expr, text_key):
+    return f'''\
+				advhr_row = {{
+					blockoverride "visible" {{ visible = "[{visible_expr}]" }}
+					blockoverride "text" {{ text = "{text_key}" }}
+					blockoverride "breakdown" {{ datacontext = "[GuiScope.SetRoot( Character.MakeScope ).AddScope( 'advhr_liege', GetPlayer.MakeScope ).GetScriptValueBreakdown( 'advhr_apt_{k}' )]" }}
+					blockoverride "header" {{ text = "advhr_header_{k}" }}
+					blockoverride "effects" {{ text = "advhr_effects_{k}" }}
+				}}
+'''
+
+
+def label(text_key, visible_expr):
+    return f'''\
+				text_label_left = {{
+					layoutpolicy_horizontal = expanding
+					visible = "[{visible_expr}]"
+					text = "{text_key}"
+					fonttintcolor = "[TooltipInfo.GetTintColor]"
+				}}
+'''
+
+
+def gen_report_gui(positions):
+    parts = ['''\
+			vbox = {
+				name = "advhr_report"
+				layoutpolicy_horizontal = expanding
+				visible = "[Trait.HasFlag( '%s' )]"
+				allow_outside = yes
+
+				spacer = { size = { 6 6 } }
+''' % TRAIT_FLAG]
+    parts.append(label('advhr_open_header', visible('advhr_any_open')))
+    for lvl in LEVELS:
+        for p in positions:
+            k = p['key']
+            parts.append(row(k, visible(f'advhr_o{lvl}_{k}'), f'advhr_orow_{k}_{lvl}'))
+    parts.append('\t\t\t\tspacer = { size = { 6 6 } }\n')
+    parts.append(label('advhr_filled_header',
+                       f"Or( And( IsCtrlDown, {visible('advhr_any_filled')} ), {visible('advhr_any_better')} )"))
+    for p in positions:
+        k = p['key']
+        parts.append(row(k, visible(f'advhr_fb_{k}'), f'advhr_frow_better_{k}'))
+        parts.append(row(k, f"And( IsCtrlDown, {visible(f'advhr_fw_{k}')} )", f'advhr_frow_worse_{k}'))
+        parts.append(row(k, f"And( IsCtrlDown, {visible(f'advhr_fs_{k}')} )", f'advhr_frow_same_{k}'))
+    parts.append(label('advhr_ctrl_hint', f"And( Not( IsCtrlDown ), {visible('advhr_any_filled')} )"))
+    parts.append(label('advhr_none', visible('advhr_none')))
+    parts.append('\t\t\t}\n\n')
+    return ''.join(parts)
+
+
+def gen_gui(game, report_gui):
     src = os.path.join(game, 'gui', 'shared', 'cooltip.gui')
     text = open(src, encoding='utf-8-sig').read()
     start = text.index('template character_trait_tooltip {')
@@ -326,19 +459,19 @@ def gen_gui(game, details_gui=''):
 
     flag = f"Trait.HasFlag( '{TRAIT_FLAG}' )"
     icon = '\t\tblockoverride "header_additions" {\n\t\t\thbox = {\n'
-    label = 'text = "[Trait.GetTraitCategoryLabel]"'
+    label_ = 'text = "[Trait.GetTraitCategoryLabel]"'
     extra = '\t\tblockoverride "extra_data_after_description"\n\t\t{\n'
-    if icon not in tpl or label not in tpl or extra not in tpl:
+    if icon not in tpl or label_ not in tpl or extra not in tpl:
         sys.exit('character_trait_tooltip changed in cooltip.gui; update gen_gui()')
     tpl = tpl.replace(icon, icon + f'\t\t\t\tvisible = "[Not( {flag} )]"\n', 1)
-    tpl = tpl.replace(label, f"text = \"[Select_CString( {flag}, Localize( '{TRAIT}_label' ), "
-                             "Trait.GetTraitCategoryLabel )]\"", 1)
-    tpl = tpl.replace(extra, extra + details_gui, 1)
+    tpl = tpl.replace(label_, f"text = \"[Select_CString( {flag}, Localize( '{TRAIT}_label' ), "
+                              "Trait.GetTraitCategoryLabel )]\"", 1)
+    tpl = tpl.replace(extra, extra + report_gui, 1)
     return ('# GENERATED by tools/generate.py from vanilla gui/shared/cooltip.gui.\n'
-            '# Copy of the character_trait_tooltip template with changes for traits\n'
-            f'# flagged {TRAIT_FLAG}: the icon is hidden, the category label is\n'
-            '# replaced, and the per-position detail rows (tools/details.py) are added.\n'
-            '# Every other trait renders exactly as in vanilla.\n\n' + tpl)
+            '# advhr_row type, plus a copy of the character_trait_tooltip template with\n'
+            f'# changes for traits flagged {TRAIT_FLAG}: the icon is hidden, the category\n'
+            '# label is replaced and the aptitude report rows are added.\n'
+            '# Every other trait renders exactly as in vanilla.\n\n' + ROW_TYPE + tpl)
 
 
 # --------------------------------------------------------------------------
@@ -359,17 +492,25 @@ def main():
     positions = load_positions(args.game, args.mod)
     print(f'{len(positions)} court position types')
 
-    det = details.generate(args.game, collect_position_files(args.game, args.mod), custom_loc)
+    copier = details.FormulaCopier(details.load_script_values(args.game))
+    values = gen_values(positions, copier)  # also sets p['breakpoints']
+    writer = details.EffectWriter(args.game)
+    effects = {p['key']: writer.lines_per_level(p['raw']) for p in positions}
+    if writer.unresolved:
+        print('WARNING: no display name for modifiers:', ', '.join(sorted(writer.unresolved)))
 
-    write(OUT_TRIGGERS, gen_triggers(positions))
-    write(OUT_CUSTOM_LOC, gen_custom_loc(positions) + '\n# Detail tooltips (tools/details.py)\n' + det['custom_loc'])
-    write(OUT_VALUES, HEADER + det['script_values'])
-    write(OUT_TRAIT, gen_trait())
-    write(OUT_GUI, gen_gui(args.game, det['gui']))
-    write(OUT_LOC, gen_loc(positions) + ' # Detail tooltips (tools/details.py)\n' + det['loc'])
-    write(OUT_REPLACE, gen_replace(args.game))
-    for path in (OUT_TRIGGERS, OUT_CUSTOM_LOC, OUT_VALUES, OUT_TRAIT, OUT_GUI, OUT_LOC, OUT_REPLACE):
-        print('wrote', os.path.relpath(path, MOD_ROOT))
+    outputs = {
+        OUT_TRIGGERS: gen_triggers(positions),
+        OUT_VALUES: values,
+        OUT_CUSTOM_LOC: gen_custom_loc(positions),
+        OUT_TRAIT: gen_trait(),
+        OUT_GUI: gen_gui(args.game, gen_report_gui(positions)),
+        OUT_LOC: gen_loc(positions, effects),
+        OUT_REPLACE: gen_replace(args.game),
+    }
+    for path, text in outputs.items():
+        write(path, text)
+        print('wrote', os.path.relpath(path, MOD_ROOT), f'({len(text) // 1024} KB)')
 
 
 if __name__ == '__main__':

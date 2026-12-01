@@ -1,18 +1,13 @@
-"""Per-position aptitude detail tooltips (proof of concept).
+"""Game-data helpers for the aptitude report: aptitude formula copies, aptitude
+levels and effect-on-you text, read straight from the game files.
 
-For each position in DETAIL_POSITIONS, the Aptitudes trait tooltip gets a row
-"<Position>: <level> (hover for details)". Hovering it shows vanilla's court
-window aptitude tooltip (court_position_aptitude_breakdown_tooltip), fed with:
-
-- a copy of the position's aptitude formula as a named script value, with
-  employer/liege links pointed at you (scope:advhr_liege), so the breakdown
-  is what it would be once hired, including your perks and relations;
-- the effect on you at that aptitude level, written from the position's
-  scaling_employer_modifiers and the game's modifier format definitions.
-
-Scope conventions:
-  advhr_apt_<pos> (script value)   root = recruit, scope:advhr_liege = you
-  custom loc advhr_lvl/eff/show_*  root = you,     scope:second = recruit
+- FormulaCopier copies a position's aptitude formula (and every script value
+  it uses that refers to the employer) with employer/liege links pointed at
+  you (scope:advhr_liege), so the result is what the aptitude would be once
+  hired, including your perks and relations.
+- effect_lines() writes the effect on you at each aptitude level from the
+  position's scaling_employer_modifiers / base_employer_modifier and the
+  game's modifier format definitions.
 """
 import glob
 import os
@@ -20,18 +15,32 @@ import re
 
 import pdx
 
-DETAIL_POSITIONS = ['bodyguard_court_position']
-
 LEVEL_NAMES = ['terrible', 'poor', 'average', 'good', 'excellent']
 DEFAULT_BREAKPOINTS = [20, 40, 60, 80]
 
 # Links that point at the employer once someone is hired. In the copies they
-# point at you instead. (Not preceded by ':' so scope:liege is left alone.)
+# point at you instead. (Not preceded by ':' or '.', so e.g. scope:foo.liege is
+# left alone; scope:liege is handled separately.)
 EMPLOYER_LINK_RE = re.compile(r'(?<![\w:.$@])(employer|liege_or_court_owner|liege)(?![\w:])')
+SCOPE_LIEGE_RE = re.compile(r'\bscope:liege\b')
+LIEGE_SCOPE = 'scope:advhr_liege'
 
-# Modifier display-name keys that don't follow MOD_<UPPER_KEY>.
+# Modifier display-name keys that follow neither MOD_<UPPER_KEY> nor <key>.
 MODIFIER_NAME_KEYS = {
     'enemy_hostile_scheme_success_chance_max_add': 'MOD_ENEMY_HOSTILE_SCHEME_SUCCESS_MAX_ADD',
+    'enemy_hostile_scheme_success_chance_add': 'MOD_ENEMY_HOSTILE_SCHEME_SUCCESS_ADD',
+    'build_speed': 'MOD_BUILDING_CONSTRUCTION_SPEED',
+    'holding_build_speed': 'MOD_HOLDING_CONSTRUCTION_SPEED',
+    'domicile_build_speed': 'MOD_DOMICILE_CONSTRUCTION_SPEED',
+    'great_project_build_speed': 'MOD_GREAT_PROJECT_CONSTRUCTION_SPEED',
+    'court_grandeur_baseline_add': 'MOD_COURT_GRANDEUR_BASELINE',
+    'different_faith_popular_opinion_mult': 'MOD_POPULAR_OPINION_DIFFERENT_FAITH_MULT',
+    'character_capital_county_monthly_prosperity_growth_add': 'MOD_CHARACTER_CAPITAL_MONTHLY_PROSPERITY_GROWTH_ADD',
+}
+# No vanilla display name found: the mod supplies one (loc key advhr_mod_<key>).
+MODIFIER_CUSTOM_NAMES = {
+    'monthly_legitimacy_add': 'Monthly [legitimacy|E]',
+    'cultural_head_fascination_mult': 'Cultural Head [cultural_fascination|E]',
 }
 
 NL = '\\n'
@@ -77,7 +86,7 @@ def top_level_blocks(text):
 def child_block(raw, key):
     """Raw '{ ... }' of the first direct child 'key = {' inside a raw block."""
     depth, i, in_q = 0, 0, False
-    pat = re.compile(r'\b' + re.escape(key) + r'\s*=\s*\{')
+    pat = re.compile(re.escape(key) + r'\s*=\s*\{')
     while i < len(raw):
         ch = raw[i]
         if in_q:
@@ -94,7 +103,7 @@ def child_block(raw, key):
             depth -= 1
         elif depth == 1:
             m = pat.match(raw, i)
-            if m and (i == 0 or not (raw[i - 1].isalnum() or raw[i - 1] == '_')):
+            if m and not (raw[i - 1].isalnum() or raw[i - 1] == '_'):
                 open_idx = m.end() - 1
                 return raw[open_idx:_block_end(raw, open_idx)]
         i += 1
@@ -156,17 +165,22 @@ class FormulaCopier:
     def _refs(self, body):
         return [t for t in set(re.findall(r'\b[a-z_][a-z0-9_]*\b', body)) if t in self.sv]
 
+    @staticmethod
+    def _employer_refs(body):
+        return EMPLOYER_LINK_RE.search(body) or SCOPE_LIEGE_RE.search(body)
+
     def needs_copy(self, name, seen=()):
         if name not in self._needs:
             if name in seen:
                 return False
             body = self.sv[name]
-            self._needs[name] = bool(EMPLOYER_LINK_RE.search(body)) or any(
+            self._needs[name] = bool(self._employer_refs(body)) or any(
                 self.needs_copy(r, seen + (name,)) for r in self._refs(body))
         return self._needs[name]
 
     def rewrite(self, body):
-        body = EMPLOYER_LINK_RE.sub('scope:advhr_liege', body)
+        body = SCOPE_LIEGE_RE.sub(LIEGE_SCOPE, body)
+        body = EMPLOYER_LINK_RE.sub(LIEGE_SCOPE, body)
         for ref in self._refs(body):
             if self.needs_copy(ref):
                 new = f'advhr_sv_{ref}'
@@ -175,39 +189,6 @@ class FormulaCopier:
                     self.copies[new] = self.rewrite(self.sv[ref])
                 body = re.sub(r'\b' + ref + r'\b', new, body)
         return body
-
-
-# --------------------------------------------------------------------------
-# Effect text
-# --------------------------------------------------------------------------
-
-def format_modifier(key, value, formats, loc_keys):
-    fmt = formats.get(key, {})
-    v = float(value)
-    shown = v * 100 if fmt.get('percent') == 'yes' else v
-    decimals = int(fmt.get('decimals', '0' if fmt.get('already_percent') == 'yes' else '1'))
-    num = f'{shown:+.{decimals}f}' + ('%' if 'percent' in fmt or fmt.get('already_percent') == 'yes' else '')
-    good = {'good': v > 0, 'bad': v < 0}.get(fmt.get('color'))
-    colour = '#V' if good is None else ('#P' if good else '#N')
-
-    name_key = MODIFIER_NAME_KEYS.get(key, 'MOD_' + key.upper())
-    name = f'${name_key}$' if name_key in loc_keys else key
-    prefix = fmt.get('prefix')
-    prefix = f'${prefix}$ ' if prefix and prefix in loc_keys else ''
-    return f'$EFFECT_LIST_BULLET${prefix}{name}: {colour} {num}#!'
-
-
-def level_modifiers(raw_pos):
-    """[block or None] * 5; a missing level uses the highest defined level below it."""
-    block = child_block(raw_pos, 'scaling_employer_modifiers')
-    if not block:
-        return [None] * 5
-    parsed = dict((k, v) for k, _, v in pdx.parse(block[1:-1]) if isinstance(v, list))
-    out, last = [], None
-    for name in LEVEL_NAMES:
-        last = parsed.get(name, last)
-        out.append(last)
-    return out
 
 
 def breakpoints(raw_pos):
@@ -219,112 +200,59 @@ def breakpoints(raw_pos):
     return DEFAULT_BREAKPOINTS
 
 
-def custom_description(raw_pos):
-    m = re.search(r'^\s*custom_employer_modifier_description\s*=\s*(\w+)', raw_pos, re.M)
-    return m.group(1) if m else None
-
-
 # --------------------------------------------------------------------------
-# Generation
+# Effect text
 # --------------------------------------------------------------------------
 
-def generate(game, position_files, custom_loc):
-    """Returns dict with 'script_values', 'custom_loc', 'loc', 'gui'."""
-    raw = load_raw_positions(position_files)
-    copier = FormulaCopier(load_script_values(game))
-    formats = load_modifier_formats(game)
-    loc_keys = load_loc_keys(game)
+class EffectWriter:
+    def __init__(self, game):
+        self.formats = load_modifier_formats(game)
+        self.loc_keys = load_loc_keys(game)
+        self.unresolved = set()
 
-    sv, cl, loc, rows = [], [], [], []
-    setup = ('setup_scope = { save_scope_as = advhr_liege '
-             'scope:second = { save_scope_as = advhr_recruit } }')
-    for k in DETAIL_POSITIONS:
-        pos = raw[k]
-        apt = child_block(pos, 'aptitude')
-        bps = breakpoints(pos)
+    def name(self, key):
+        for cand in (MODIFIER_NAME_KEYS.get(key), 'MOD_' + key.upper(), key):
+            if cand and cand in self.loc_keys:
+                return f'${cand}$'
+        if key in MODIFIER_CUSTOM_NAMES:
+            return f'$advhr_mod_{key}$'
+        self.unresolved.add(key)
+        return key
 
-        sv.append(f'# Copy of {k} aptitude (root = recruit, scope:advhr_liege = you)\n'
-                  f'advhr_apt_{k} = {copier.rewrite(apt)}\n\n')
+    def line(self, key, value):
+        fmt = self.formats.get(key, {})
+        v = float(value)
+        pct = fmt.get('percent') == 'yes'
+        shown = v * 100 if pct else v
+        decimals = int(fmt.get('decimals', '0' if (pct or fmt.get('already_percent') == 'yes') else '1'))
+        num = f'{shown:+.{decimals}f}' + ('%' if pct or fmt.get('already_percent') == 'yes' else '')
+        good = {'good': v > 0, 'bad': v < 0}.get(fmt.get('color'))
+        colour = '#V' if good is None else ('#P' if good else '#N')
+        prefix = fmt.get('prefix')
+        prefix = f'${prefix}$ ' if prefix and prefix in self.loc_keys else ''
+        return f'$EFFECT_LIST_BULLET${prefix}{self.name(key)}: {colour} {num}#!'
 
-        # Level label and effect text, highest level first.
-        def by_level(prefix):
-            entries = []
-            for lvl in range(4, 0, -1):
-                entries.append((setup, [f'scope:advhr_recruit = {{ advhr_apt_{k} >= {bps[lvl - 1]} }}'],
-                                f'{prefix}{lvl}'))
-            entries.append((setup, ['always = yes'], f'{prefix}0'))
-            return entries
+    def _flat(self, block):
+        if not block:
+            return []
+        return [(k, v) for k, _, v in pdx.parse(block[1:-1]) if k and not isinstance(v, list)]
 
-        cl.append(custom_loc(f'advhr_lvl_{k}', [(s, t, f'aptitude_{LEVEL_NAMES[int(key[-1])]}')
-                                               for s, t, key in by_level('x')]))
-        cl.append(custom_loc(f'advhr_eff_{k}', by_level(f'advhr_eff_{k}_')))
-        cl.append(custom_loc(f'advhr_show_{k}', [
-            (setup, [f'OR = {{ advhr_open_{k}_trigger = yes advhr_filled_{k}_trigger = yes }}'], 'advhr_yes')]))
+    def lines_per_level(self, raw_pos):
+        """Loc text for the effect on you at each aptitude level (0..4)."""
+        scaling = child_block(raw_pos, 'scaling_employer_modifiers')
+        levels = dict((k, v) for k, _, v in pdx.parse(scaling[1:-1]) if isinstance(v, list)) if scaling else {}
+        base = self._flat(child_block(raw_pos, 'base_employer_modifier'))
+        m = re.search(r'^\s*custom_employer_modifier_description\s*=\s*(\w+)', raw_pos, re.M)
+        custom = m.group(1) if m else None
 
-        mods = level_modifiers(pos)
-        extra = custom_description(pos)
-        for lvl in range(5):
-            lines = [format_modifier(mk, mv, formats, loc_keys)
-                     for mk, _, mv in (mods[lvl] or []) if not isinstance(mv, list)]
-            if extra:
-                lines.append(f'${extra}$')
-            loc.append(f' advhr_eff_{k}_{lvl}:0 "{NL.join(lines)}"\n')
-
-        lvl_call = f"[GetPlayer.Custom2('advhr_lvl_{k}', Character.Self)]"
-        name = f"[GetCourtPositionType('{k}').GetName]"
-        loc.append(f' advhr_row_{k}:0 "$EFFECT_LIST_BULLET${name}: {lvl_call} #weak (hover for details)#!"\n')
-        loc.append(f' advhr_header_{k}:0 "{name} [aptitude|e]: {lvl_call}"\n')
-        loc.append(f' advhr_effects_{k}:0 "[GetPlayer.Custom2(\'advhr_eff_{k}\', Character.Self)]"\n')
-
-        rows.append(f'''\
-				hbox = {{
-					layoutpolicy_horizontal = expanding
-					visible = "[Not( StringIsEmpty( GetPlayer.Custom2( 'advhr_show_{k}', Character.Self ) ) )]"
-					text_single = {{
-						text = "advhr_row_{k}"
-						fonttintcolor = "[TooltipInfo.GetTintColor]"
-						using = tooltip_below
-						tooltipwidget = {{
-							court_position_aptitude_breakdown_tooltip = {{
-								datacontext = "[GuiScope.SetRoot( Character.MakeScope ).AddScope( 'advhr_liege', GetPlayer.MakeScope ).GetScriptValueBreakdown( 'advhr_apt_{k}' )]"
-								blockoverride "header_text" {{
-									text = "advhr_header_{k}"
-								}}
-								blockoverride "modifier_list" {{
-									text = "advhr_effects_{k}"
-								}}
-							}}
-						}}
-					}}
-					expand = {{}}
-				}}
-''')
-
-    for name, body in copier.copies.items():
-        sv.append(f'# Copy of vanilla {name[len("advhr_sv_"):]} with employer/liege -> scope:advhr_liege\n'
-                  f'{name} = {body}\n\n')
-    loc.append(' advhr_yes:0 "yes"\n')
-    loc.append(' advhr_details_header:0 "#S Details#!"\n')
-
-    gui = ('''\
-			vbox = {
-				name = "advhr_details"
-				layoutpolicy_horizontal = expanding
-				visible = "[Trait.HasFlag( 'advhr_tooltip_trait' )]"
-				allow_outside = yes
-
-				spacer = {
-					size = { 10 10 }
-				}
-
-				text_label_left = {
-					layoutpolicy_horizontal = expanding
-					text = "advhr_details_header"
-					fonttintcolor = "[TooltipInfo.GetTintColor]"
-				}
-
-''' + ''.join(rows) + '''\
-			}
-
-''')
-    return {'script_values': ''.join(sv), 'custom_loc': ''.join(cl), 'loc': ''.join(loc), 'gui': gui}
+        out, last = [], []
+        for name in LEVEL_NAMES:
+            # A level that isn't defined uses the highest defined level below it.
+            if name in levels:
+                last = [(k, v) for k, _, v in levels[name] if k and not isinstance(v, list)]
+            lines = [self.line(k, v) for k, v in base + last]
+            if custom:
+                key = f'{custom}_{name}' if f'{custom}_{name}' in self.loc_keys else custom
+                lines.append(f'${key}$')
+            out.append(NL.join(lines) if lines else '#weak No direct effect on you#!')
+        return out
