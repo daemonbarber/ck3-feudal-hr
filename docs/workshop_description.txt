@@ -4,6 +4,8 @@ When you're recruiting, the game tells you who someone is but not what they'd be
 
 This mod adds an [b]Aptitudes[/b] link to the "will join your court" (or camp) line of any hiring option: tavern recruits, garrison guards, travel events, contracts, anything that hires someone. Hover it to see how the recruit would do in each of your positions.
 
+[img]https://raw.githubusercontent.com/daemonbarber/ck3-feudal-hr/52f9a137d603e6b41c557af816546aa1a8832273/docs/aptitudes_tooltip.png[/img]
+
 [list]
 [*][b]Open positions[/b], best fit first.
 [*][b]Filled positions[/b] where the recruit would be an upgrade over whoever has the job now. Hold [b]Ctrl[/b] to see the rest.
