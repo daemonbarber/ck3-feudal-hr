@@ -19,9 +19,9 @@ the recruit doesn't qualify for are left out.
   party only kick in after they join.
 - **A few hires don't get the link.** Some events hire people without showing
   the usual "will join your court" line.
-- **Compatibility.** The mod replaces the vanilla "will join your court" text
-  and the trait tooltip layout. Another mod that changes either will conflict
-  with it.
+- **Compatibility.** The mod replaces the vanilla "will join your court",
+  "moves to stay at your court" and "joins your court" texts, and the trait
+  tooltip layout. Another mod that changes any of them will conflict with it.
 
 ## Positions from other mods
 
