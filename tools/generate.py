@@ -67,19 +67,24 @@ POSITIONS_DIR = os.path.join('common', 'court_positions', 'types')
 
 LEVELS = [4, 3, 2, 1, 0]  # aptitude levels, best first
 TRAIT = 'advhr_aptitudes'
+GUEST_TRAIT = 'advhr_aptitudes_guest'  # same report, headed by the guest warning and recruit cost
 TRAIT_FLAG = 'advhr_tooltip_trait'
 
 # Vanilla loc keys previewing someone joining your court (present tense only;
-# the past-tense versions are after-the-fact notifications).
-HIRE_KEYS = [
-    'ADD_COURTIER_TO_MY_COURT',  # add_courtier: "X will join your court"
-    'I_GET_A_VISITOR',           # add_visiting_courtier: "X moves to stay at your court" (arrives as a guest)
-    'ENTERS_MY_SERVICE',         # "X joins your court"
-]
-HIRE_KEY_FILE = os.path.join('localization', 'english', 'effects_l_english.yml')
+# the past-tense versions are after-the-fact notifications) -> trait to link.
+HIRE_KEYS = {
+    'ADD_COURTIER_TO_MY_COURT': TRAIT,  # add_courtier: "X will join your court"
+    'I_GET_A_VISITOR': GUEST_TRAIT,     # add_visiting_courtier: "X moves to stay at your court" (a guest)
+    'ENTERS_MY_SERVICE': TRAIT,         # "X joins your court"
+}
+# The Recruit to Court/Camp interaction (recruit_guest_interaction) for your
+# guests: its description gets the link and the cost.
+RECRUIT_DESC_KEY = 'recruit_guest_interaction_desc'
 
-# Text appended to the vanilla hire line.
-LINK = f' (#TOOLTIP:GAME_TRAIT,{TRAIT},[TARGET_CHARACTER.GetID] #L Aptitudes#!#!)'
+
+def link(trait, character):
+    """Text appended to a vanilla line: an underlined link opening the report."""
+    return f' (#TOOLTIP:GAME_TRAIT,{trait},[{character}.GetID] #L Aptitudes#!#!)'
 
 # In the trait description: the recruit, passed to every Custom2 call.
 RECRUIT_ARG = 'ROOT.GetCharacter.Self'
@@ -88,6 +93,7 @@ NL = '\\n'  # a literal \n inside a loc string
 
 OUT_TRIGGERS = os.path.join(MOD_ROOT, 'common', 'scripted_triggers', 'advhr_generated_triggers.txt')
 OUT_CUSTOM_LOC = os.path.join(MOD_ROOT, 'common', 'customizable_localization', 'advhr_generated_custom_loc.txt')
+OUT_VALUES = os.path.join(MOD_ROOT, 'common', 'script_values', 'advhr_values.txt')
 OUT_TRAIT = os.path.join(MOD_ROOT, 'common', 'traits', 'advhr_traits.txt')
 OUT_GUI = os.path.join(MOD_ROOT, 'gui', 'advhr_trait_tooltip.gui')
 OUT_LOC = os.path.join(MOD_ROOT, 'localization', 'english', 'advhr_generated_l_english.yml')
@@ -211,6 +217,16 @@ def gen_custom_loc(positions):
         (SETUP, ['advhr_any_filled_trigger = yes'], 'advhr_ctrl_hint')]))
     out.append(custom_loc('advhr_hdr_none', [
         (SETUP, ['NOR = { advhr_any_open_trigger = yes advhr_any_filled_trigger = yes }'], 'advhr_none')]))
+    # Gold it costs to recruit a guest (vanilla recruit_guest_interaction):
+    # free for close family and with the ritual hospitality tenet, half price
+    # with the frugal-blacksmith cultural parameter, else recruit_guest_interaction_cost.
+    out.append(custom_loc('advhr_guest_cost', [
+        (SETUP, ['scope:advhr_recruit = { is_close_family_of = root }'], 'advhr_guest_cost_free_family'),
+        (SETUP, ['has_personal_tenet_flag = tenet_ritual_hospitality_free_guest_recruitment'],
+         'advhr_guest_cost_free_tenet'),
+        (SETUP, ['culture ?= { has_cultural_parameter = frugal_blacksmith_cheaper_recruit_to_court }'],
+         'advhr_guest_cost_half'),
+        (SETUP, ['always = yes'], 'advhr_guest_cost_full')]))
     out.append('\n')
 
     for p in positions:
@@ -272,7 +288,14 @@ def gen_loc(positions):
            f' {TRAIT}_name:0 "Aptitudes"\n',
            f' {TRAIT}_label:0 "Recruit Preview"\n',
            f' {TRAIT}_desc:0 "A character\'s aptitude for each of your positions."\n',
-           f' {TRAIT}_character_desc:0 "{"".join(report)}"\n',
+           f' advhr_report:0 "{"".join(report)}"\n',
+           f' {TRAIT}_character_desc:0 "$advhr_report$"\n',
+           f' {GUEST_TRAIT}_character_desc:0 "#X @warning_icon! Arrives as a guest.#! '
+           f'Recruiting them costs {call("advhr_guest_cost")}{NL}{NL}$advhr_report$"\n',
+           ' advhr_guest_cost_full:0 "[gold_i][advhr_recruit.MakeScope.ScriptValue(\'recruit_guest_interaction_cost\')|0]"\n',
+           ' advhr_guest_cost_half:0 "[gold_i][advhr_recruit.MakeScope.ScriptValue(\'advhr_recruit_guest_cost_half\')|0]"\n',
+           ' advhr_guest_cost_free_family:0 "#P nothing#! #weak (close family)#!"\n',
+           ' advhr_guest_cost_free_tenet:0 "#P nothing#! #weak (ritual hospitality)#!"\n',
            ' advhr_empty:0 ""\n',
            ' advhr_open_header:0 "#bold Open positions#!"\n',
            f' advhr_filled_header:0 "#bold Filled positions#!"\n',
@@ -294,19 +317,30 @@ def gen_loc(positions):
     return ''.join(out)
 
 
+def find_loc(game, key):
+    """(key with version, vanilla text) from any English loc file."""
+    pat = re.compile(rf'^ ({re.escape(key)}:\d*) "(.*)"\s*$', re.M)
+    for path in glob.glob(os.path.join(game, 'localization', 'english', '**', '*.yml'), recursive=True):
+        m = pat.search(open(path, encoding='utf-8-sig').read())
+        if m:
+            return m.group(1), m.group(2)
+    sys.exit(f'{key} not found in the game localization')
+
+
 def gen_replace(game):
-    path = os.path.join(game, HIRE_KEY_FILE)
-    text = open(path, encoding='utf-8-sig').read()
     out = ['l_english:\n',
-           ' # GENERATED by tools/generate.py. Vanilla text (from ' + HIRE_KEY_FILE.replace(os.sep, '/') +
-           ') plus the Aptitudes link.\n']
-    for hire_key in HIRE_KEYS:
-        m = re.search(rf'^ ({hire_key}:\d*) "(.*)"\s*$', text, re.M)
-        if not m:
-            sys.exit(f'{hire_key} not found in {path}')
-        if 'TARGET_CHARACTER' not in m.group(2):
+           ' # GENERATED by tools/generate.py. Vanilla text plus the Aptitudes link.\n']
+    for hire_key, trait in HIRE_KEYS.items():
+        key, vanilla = find_loc(game, hire_key)
+        if 'TARGET_CHARACTER' not in vanilla:
             sys.exit(f'{hire_key} no longer uses TARGET_CHARACTER; the link needs it')
-        out.append(f' {m.group(1)} "{m.group(2)}{LINK}"\n')
+        out.append(f' {key} "{vanilla}{link(trait, "TARGET_CHARACTER")}"\n')
+    # Recruit to Camp/Court: vanilla description, the link, and the cost.
+    key, vanilla = find_loc(game, RECRUIT_DESC_KEY)
+    if 'recipient' not in vanilla:
+        sys.exit(f'{RECRUIT_DESC_KEY} no longer uses recipient; the link needs it')
+    cost = "[actor.Custom2('advhr_guest_cost', recipient.Self)]"
+    out.append(f' {key} "{vanilla}{link(TRAIT, "recipient")}{NL}#weak Costs#! {cost}"\n')
     return ''.join(out)
 
 
@@ -314,12 +348,22 @@ def gen_replace(game):
 # Trait and GUI
 # --------------------------------------------------------------------------
 
+def gen_values():
+    return HEADER + '''\
+# Half of vanilla's guest recruitment cost (root = the guest), for rulers whose
+# culture has frugal_blacksmith_cheaper_recruit_to_court, as in
+# recruit_guest_interaction_cost_with_list.
+advhr_recruit_guest_cost_half = {
+	value = recruit_guest_interaction_cost
+	multiply = 0.5
+}
+'''
+
+
 def gen_trait():
-    return HEADER + f'''\
-# Dummy trait, never given to anyone. Its tooltip is the nested "Aptitudes"
-# tooltip opened from the hire line: #TOOLTIP:GAME_TRAIT,{TRAIT},<character id>.
-# Root scope of the dynamic desc is the character from that link (the recruit).
-{TRAIT} = {{
+    def trait(key):
+        return f'''\
+{key} = {{
 	category = lifestyle
 	shown_in_encyclopedia = no
 	shown_in_ruler_designer = no
@@ -332,11 +376,17 @@ def gen_trait():
 				trigger = {{ NOT = {{ exists = this }} }}
 				desc = {TRAIT}_desc
 			}}
-			desc = {TRAIT}_character_desc
+			desc = {key}_character_desc
 		}}
 	}}
 }}
 '''
+    return (HEADER +
+            '# Dummy traits, never given to anyone. Their tooltips are the nested "Aptitudes"\n'
+            '# tooltip opened from a hire line: #TOOLTIP:GAME_TRAIT,<trait>,<character id>.\n'
+            '# Root scope of the dynamic desc is the character from that link (the recruit).\n'
+            f'# {GUEST_TRAIT} is used for guest arrivals and adds the guest warning and cost.\n\n'
+            + trait(TRAIT) + '\n' + trait(GUEST_TRAIT))
 
 
 def gen_gui(game):
@@ -449,11 +499,12 @@ def main():
 
     write(OUT_TRIGGERS, gen_triggers(positions))
     write(OUT_CUSTOM_LOC, gen_custom_loc(positions))
+    write(OUT_VALUES, gen_values())
     write(OUT_TRAIT, gen_trait())
     write(OUT_GUI, gen_gui(game))
     write(OUT_LOC, gen_loc(positions))
     write(OUT_REPLACE, gen_replace(game))
-    for path in (OUT_TRIGGERS, OUT_CUSTOM_LOC, OUT_TRAIT, OUT_GUI, OUT_LOC, OUT_REPLACE):
+    for path in (OUT_TRIGGERS, OUT_CUSTOM_LOC, OUT_VALUES, OUT_TRAIT, OUT_GUI, OUT_LOC, OUT_REPLACE):
         print('wrote', os.path.relpath(path, MOD_ROOT))
 
 

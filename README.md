@@ -12,6 +12,11 @@ Open positions are sorted best fit first. Filled positions only show up when the
 recruit would beat whoever has the job now; hold Ctrl to see the rest. Positions
 the recruit doesn't qualify for are left out.
 
+Some events bring people in as guests ("moves to stay at your camp") rather
+than hiring them. Their tooltip warns you of that and shows what recruiting them
+will cost. Guests already in your court get the link and the cost on their
+Recruit button too.
+
 ## Things to know
 
 - **Aptitude can end up a little higher once they're hired.** Bonuses from
@@ -19,9 +24,13 @@ the recruit doesn't qualify for are left out.
   party only kick in after they join.
 - **A few hires don't get the link.** Some events hire people without showing
   the usual "will join your court" line.
+- **Guest costs can come in slightly low before they arrive.** Part of the
+  price depends on claims tied to whoever hosts them, which isn't known until
+  they arrive.
 - **Compatibility.** The mod replaces the vanilla "will join your court",
-  "moves to stay at your court" and "joins your court" texts, and the trait
-  tooltip layout. Another mod that changes any of them will conflict with it.
+  "moves to stay at your court" and "joins your court" texts, the Recruit to
+  Court/Camp description and the trait tooltip layout. Another mod that changes
+  any of them will conflict with it.
 
 ## Positions from other mods
 

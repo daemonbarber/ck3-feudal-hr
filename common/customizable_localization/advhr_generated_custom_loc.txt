@@ -100,6 +100,41 @@ advhr_hdr_none = {
 		localization_key = advhr_empty
 	}
 }
+advhr_guest_cost = {
+	type = character
+	text = {
+		setup_scope = { scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { is_close_family_of = root }
+		}
+		localization_key = advhr_guest_cost_free_family
+	}
+	text = {
+		setup_scope = { scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			has_personal_tenet_flag = tenet_ritual_hospitality_free_guest_recruitment
+		}
+		localization_key = advhr_guest_cost_free_tenet
+	}
+	text = {
+		setup_scope = { scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			culture ?= { has_cultural_parameter = frugal_blacksmith_cheaper_recruit_to_court }
+		}
+		localization_key = advhr_guest_cost_half
+	}
+	text = {
+		setup_scope = { scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_guest_cost_full
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
 
 advhr_o4_favored_minister_court_position = {
 	type = character
