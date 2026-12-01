@@ -1,4 +1,4 @@
-"""Generate Adventurer HR from the game files.
+"""Generate Feudal HR from the game files.
 
 Every "X will join your court/camp" line in a tooltip (the game's own text for
 add_courtier, so it covers any event, decision or interaction that hires
@@ -29,12 +29,14 @@ Writes:
   localization/replace/english/advhr_replace_l_english.yml vanilla line + link
 
 Re-run after a game patch:
-  python tools/generate.py ["<CK3>/game"] [--mod <mod folder> ...]
+  python tools/generate.py ["<CK3>/game"]
 
---mod adds court position types from other mods you play with (a file with
-the same name as a vanilla one replaces it, as in the game). Only list mods
-you always run alongside this one: their position types are referenced by
-name, and the game logs errors for types that don't exist.
+Positions from other mods (writes a separate patch mod, see write_patch):
+  python tools/generate.py ["<CK3>/game"] --mod <mod folder> [--mod ...]
+
+A position file with the same name as a vanilla one replaces it, as in the
+game. The patch references those mods' positions by name, so it should only be
+enabled together with them.
 """
 import argparse
 import glob
@@ -46,7 +48,21 @@ sys.path.insert(0, os.path.dirname(__file__))
 import pdx  # noqa: E402
 
 MOD_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_GAME = r'D:\Steam\steamapps\common\Crusader Kings III\game'
+
+# Tried in order when no game folder is given.
+GAME_CANDIDATES = [
+    r'C:\Program Files (x86)\Steam\steamapps\common\Crusader Kings III\game',
+    r'C:\Program Files\Steam\steamapps\common\Crusader Kings III\game',
+    r'D:\Steam\steamapps\common\Crusader Kings III\game',
+    r'D:\SteamLibrary\steamapps\common\Crusader Kings III\game',
+    r'E:\SteamLibrary\steamapps\common\Crusader Kings III\game',
+]
+
+# Where the launcher looks for mods.
+USER_MOD_DIR = os.path.join(os.path.expanduser('~'), 'Documents', 'Paradox Interactive',
+                            'Crusader Kings III', 'mod')
+PATCH_FOLDER = 'adventurer_hr_extra_positions'
+PATCH_NAME = 'Feudal HR: Extra Positions'
 POSITIONS_DIR = os.path.join('common', 'court_positions', 'types')
 
 LEVELS = [4, 3, 2, 1, 0]  # aptitude levels, best first
@@ -338,28 +354,97 @@ def gen_gui(game):
 
 # --------------------------------------------------------------------------
 
-def write(path, text):
-    """All CK3 script/loc/gui files want UTF-8 with BOM."""
+def write(path, text, bom=True):
+    """CK3 script/loc/gui files want UTF-8 with BOM; .mod descriptors don't."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, 'w', encoding='utf-8-sig', newline='\n') as f:
+    with open(path, 'w', encoding='utf-8-sig' if bom else 'utf-8', newline='\n') as f:
         f.write(text)
+
+
+def find_game(path):
+    if path:
+        candidates = [path]
+    else:
+        candidates = GAME_CANDIDATES
+    for c in candidates:
+        if os.path.isdir(os.path.join(c, POSITIONS_DIR)):
+            return c
+    sys.exit('CK3 game folder not found. Pass it as the first argument, e.g.\n'
+             '  python tools/generate.py "<Steam>/steamapps/common/Crusader Kings III/game"')
+
+
+def descriptor_value(folder, key):
+    """A value from a mod folder's descriptor.mod, or None."""
+    path = os.path.join(folder, 'descriptor.mod')
+    if not os.path.isfile(path):
+        return None
+    m = re.search(rf'^{key}\s*=\s*"([^"]*)"', open(path, encoding='utf-8-sig').read(), re.M)
+    return m.group(1) if m else None
+
+
+def write_patch(out_dir, positions, mods):
+    """A small mod that replaces the position-list files of the main mod.
+
+    Only these three files depend on the list of positions. A file at the same
+    path in a mod that loads later replaces the main mod's copy; listing the
+    main mod as a dependency makes the launcher load the patch after it.
+    """
+    main_name = descriptor_value(MOD_ROOT, 'name')
+    version = descriptor_value(MOD_ROOT, 'version') or '0.1.0'
+    supported = descriptor_value(MOD_ROOT, 'supported_version') or '*'
+    included = [descriptor_value(m, 'name') or os.path.basename(os.path.normpath(m)) for m in mods]
+
+    files = {
+        os.path.relpath(OUT_TRIGGERS, MOD_ROOT): gen_triggers(positions),
+        os.path.relpath(OUT_CUSTOM_LOC, MOD_ROOT): gen_custom_loc(positions),
+        os.path.relpath(OUT_LOC, MOD_ROOT): gen_loc(positions),
+    }
+    for rel, text in files.items():
+        write(os.path.join(out_dir, rel), text)
+
+    descriptor = (f'version="{version}"\n'
+                  'tags={\n\t"Gameplay"\n\t"Interface"\n}\n'
+                  f'name="{PATCH_NAME}"\n'
+                  f'dependencies={{\n\t"{main_name}"\n}}\n'
+                  f'supported_version="{supported}"\n')
+    write(os.path.join(out_dir, 'descriptor.mod'), descriptor, bom=False)
+    # The launcher finds mods through a .mod file next to the mod folder.
+    launcher_file = os.path.join(os.path.dirname(os.path.abspath(out_dir)),
+                                 os.path.basename(os.path.normpath(out_dir)) + '.mod')
+    write(launcher_file, descriptor + f'path="{os.path.abspath(out_dir).replace(os.sep, "/")}"\n', bom=False)
+
+    print(f'Patch written to {os.path.abspath(out_dir)}')
+    print(f'  includes positions from: {", ".join(included)}')
+    print(f'Enable "{PATCH_NAME}" in the launcher, below "{main_name}".')
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('game', nargs='?', default=DEFAULT_GAME, help='CK3 game folder (the one containing common/)')
-    ap.add_argument('--mod', action='append', default=[], help='extra mod folder to read court positions from')
+    ap.add_argument('game', nargs='?', help='CK3 game folder (the one containing common/); found automatically '
+                                           'in the usual Steam locations')
+    ap.add_argument('--mod', action='append', default=[],
+                    help='other mod folder to add court positions from (repeatable); writes a patch mod')
+    ap.add_argument('--patch-dir', default=os.path.join(USER_MOD_DIR, PATCH_FOLDER),
+                    help=f'where to write the patch (default: {os.path.join(USER_MOD_DIR, PATCH_FOLDER)})')
     args = ap.parse_args()
 
-    positions = load_positions(args.game, args.mod)
-    print(f'{len(positions)} court position types')
+    game = find_game(args.game)
+    for m in args.mod:
+        if not os.path.isdir(m):
+            sys.exit(f'Mod folder not found: {m}')
+    positions = load_positions(game, args.mod)
+    print(f'{game}\n{len(positions)} court position types')
+
+    if args.mod:
+        write_patch(args.patch_dir, positions, args.mod)
+        return
 
     write(OUT_TRIGGERS, gen_triggers(positions))
     write(OUT_CUSTOM_LOC, gen_custom_loc(positions))
     write(OUT_TRAIT, gen_trait())
-    write(OUT_GUI, gen_gui(args.game))
+    write(OUT_GUI, gen_gui(game))
     write(OUT_LOC, gen_loc(positions))
-    write(OUT_REPLACE, gen_replace(args.game))
+    write(OUT_REPLACE, gen_replace(game))
     for path in (OUT_TRIGGERS, OUT_CUSTOM_LOC, OUT_TRAIT, OUT_GUI, OUT_LOC, OUT_REPLACE):
         print('wrote', os.path.relpath(path, MOD_ROOT))
 

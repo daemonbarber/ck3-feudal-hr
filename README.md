@@ -1,9 +1,10 @@
-# Adventurer HR: Recruit Aptitudes
+# Feudal HR: Recruit Aptitudes
 
-Whenever a tooltip says someone **will join your camp/court** (any event,
-decision or interaction that hires someone), the line gets an underlined
-**Aptitudes** link. Hover it (click-lock the tooltip first) to see how good that
-character would be in each of your positions:
+For Crusader Kings III 1.21.
+
+This mod adds an **Aptitudes** link to the "will join your camp" line of any
+hiring option. Hover it to see how the recruit would do in each of your
+positions:
 
 ```
 Aptitudes                              Recruit Preview
@@ -16,61 +17,68 @@ Filled positions
 Hold Ctrl to compare with all filled positions
 ```
 
-- **Open** lists positions you could appoint them to right now, best fit first.
-- **Filled** shows only positions where the recruit would be an upgrade over the
-  current holder. Hold **Ctrl** to also see the ones where they'd be worse or
-  equal. Filled positions are listed in court-window order.
-- Only positions the recruit is actually eligible for are listed, using vanilla's
-  own candidate check (`would_be_valid_for_court_position`), so qualification
-  gates such as the Quartermaster's Stewardship requirement apply.
-- Nothing is added to ordinary character tooltips, and no vanilla event files
-  are replaced.
+Open positions are sorted best fit first. Filled positions only show up when the
+recruit would beat whoever has the job now; hold Ctrl to see the rest. Positions
+the recruit doesn't qualify for are left out.
 
-## How it works
+## Things to know
 
-- Event option tooltips only render the game's built-in nested tooltip types
-  (`localization/english/tooltip_structs_l_english.yml`). One of them,
-  `GAME_TRAIT`, takes a character:
-  `#TOOLTIP:GAME_TRAIT,<trait>,<character id>`.
-- The mod adds a dummy trait, `advhr_aptitudes`. It is never given to anyone
-  and is hidden from the encyclopedia and ruler designer. Its dynamic
-  description is the report, with root = the recruit (`ROOT.GetCharacter`) and
-  `GetPlayer` = you.
-- Each report line is a customizable-localization check,
-  `[GetPlayer.Custom2('advhr_…', ROOT.GetCharacter.Self)]`. It returns the line,
-  or nothing.
-- The vanilla hire line `ADD_COURTIER_TO_MY_COURT` is replaced (in
-  `localization/replace/`) with the same text plus the link.
+- **Aptitude can end up a little higher once they're hired.** Bonuses from
+  your perks (Local Inspection, Professional Workforce and so on) and the camp
+  party only kick in after they join.
+- **A few hires don't get the link.** Some events hire people without showing
+  the usual "will join your camp" line.
+- **Compatibility.** The mod replaces the vanilla "will join your court" text
+  and the trait tooltip layout. Another mod that changes either will conflict
+  with it.
+
+## Positions from other mods
+
+Only vanilla positions are included. If another mod adds positions, you can
+build a small patch that adds them.
+You'll need [Python](https://www.python.org/downloads/) installed. From this
+mod's folder, run:
+
+```
+python tools/generate.py --mod "<path to the other mod>"
+```
+
+Repeat `--mod` for each mod you want to include. Workshop mods are in
+`steamapps/workshop/content/1158310/<mod id>`.
+
+This creates **Feudal HR: Extra Positions** in your CK3 mod folder. Enable
+it in the launcher below this mod, and only together with the mods it was built
+from. Rebuild it when you add or remove one of them.
+
+If CK3 isn't installed in the usual Steam folder, pass the game folder first:
+
+```
+python tools/generate.py "<Steam>/steamapps/common/Crusader Kings III/game" --mod "<path to the other mod>"
+```
+
+## For modders
+
+The mod is generated from the vanilla game files by `tools/generate.py`. After
+a game patch, re-run it with no `--mod` and commit the result:
+
+```
+python tools/generate.py
+```
+
+Everything outside `tools/` and `descriptor.mod` is generated and shouldn't be
+edited by hand. The patch replaces the three files that depend on the list of
+positions (`advhr_generated_triggers.txt`, `advhr_generated_custom_loc.txt` and
+`advhr_generated_l_english.yml`), and lists this mod as a dependency so it
+loads after it.
+
+A few details that aren't obvious from the code:
+
+- Event option tooltips only render the game's built-in nested tooltip types,
+  so the report is the tooltip of a dummy trait (`advhr_aptitudes`, never given
+  to anyone), opened with `#TOOLTIP:GAME_TRAIT,advhr_aptitudes,<character id>`.
 - `gui/advhr_trait_tooltip.gui` is a copy of vanilla's `character_trait_tooltip`
-  template. It hides the dummy trait's icon and shows "Recruit Preview" instead
-  of "Lifestyle Trait". Every other trait renders as in vanilla.
-
-## Caveats
-
-- Aptitude is shown **before** hiring. A few small bonuses only apply once the
-  character is in your court: the *Professional Workforce* perk's +5 skill on
-  hire, the camp party's recruitment boost, and employer-based aptitude perks
-  such as *Local Inspection*. The real aptitude after hiring can be slightly higher.
-- Hires that vanilla script performs inside a hidden block, or describes with
-  its own custom text, don't show the "will join" line, so they get no link.
-- Conflicts:
-  - another mod replacing the `ADD_COURTIER_TO_MY_COURT` text, or
-  - a UI mod whose own `character_trait_tooltip` template loads after this one.
-
-## Rebuilding after a game patch
-
-Everything except `tools/` and `descriptor.mod` is generated from the game files:
-
-```
-python tools/generate.py "D:/Steam/steamapps/common/Crusader Kings III/game"
-```
-
-Positions added by other mods can be included with `--mod <mod folder>`
-(repeatable). For example, Camp Legacy's Camp Elder:
-
-```
-python tools/generate.py --mod "D:/Steam/steamapps/workshop/content/1158310/3790532585"
-```
-
-Only do this for mods you always run alongside this one. Their position types
-are referenced by name, and the game logs errors if they are missing.
+  template that hides that trait's icon and category label. Other traits are
+  untouched.
+- Each line of the report is a customizable localization call on the player
+  with the recruit as the second scope. Eligibility uses vanilla's
+  `would_be_valid_for_court_position`.

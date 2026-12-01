@@ -3,5 +3,5 @@ tags={
 	"Gameplay"
 	"Interface"
 }
-name="Adventurer HR: Recruit Aptitudes"
+name="Feudal HR: Recruit Aptitudes"
 supported_version="1.21.*"
