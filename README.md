@@ -26,9 +26,9 @@ the recruit doesn't qualify for are left out.
 ## Positions from other mods
 
 Only vanilla positions are included. If another mod adds positions, you can
-build a small patch that adds them.
-You'll need [Python](https://www.python.org/downloads/) installed. From this
-mod's folder, run:
+build a small patch that adds them. You'll need
+[Python](https://www.python.org/downloads/) and a copy of this repository
+(**Code → Download ZIP** on GitHub). From the repository folder, run:
 
 ```
 python tools/generate.py --mod "<path to the other mod>"
@@ -61,6 +61,16 @@ edited by hand. The patch replaces the three files that depend on the list of
 positions (`advhr_generated_triggers.txt`, `advhr_generated_custom_loc.txt` and
 `advhr_generated_l_english.yml`), and lists this mod as a dependency so it
 loads after it.
+
+To upload, build a clean copy (only the game files and thumbnail) and upload
+"Feudal HR: Recruit Aptitudes" from the launcher:
+
+```
+python tools/build_release.py
+```
+
+After the first upload, run it again: it copies the Workshop id the launcher
+wrote back into `descriptor.mod`, which needs committing.
 
 A few details that aren't obvious from the code:
 

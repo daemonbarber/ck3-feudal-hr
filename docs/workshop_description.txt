@@ -1,0 +1,23 @@
+[h1]Feudal HR: Recruit Aptitudes[/h1]
+
+When you're recruiting, the game tells you who someone is but not what they'd be good at. You find out after you've paid for them.
+
+This mod adds an [b]Aptitudes[/b] link to the "will join your court" (or camp) line of any hiring option: tavern recruits, garrison guards, travel events, contracts, anything that hires someone. Hover it to see how the recruit would do in each of your positions.
+
+[list]
+[*][b]Open positions[/b], best fit first.
+[*][b]Filled positions[/b] where the recruit would be an upgrade over whoever has the job now. Hold [b]Ctrl[/b] to see the rest.
+[*]Positions the recruit doesn't qualify for are left out.
+[/list]
+
+Works for any ruler: landless adventurers, feudal lords, clans and the rest.
+
+[h2]Things to know[/h2]
+[list]
+[*][b]Aptitude can end up a little higher once they're hired.[/b] Bonuses from your perks (Local Inspection, Professional Workforce and so on) and the camp party only kick in after they join.
+[*][b]A few hires don't get the link.[/b] Some events hire people without showing the usual "will join your court" line.
+[*][b]Compatibility.[/b] The mod replaces the vanilla "will join your court" text and the trait tooltip layout. Another mod that changes either will conflict with it.
+[/list]
+
+[h2]Positions from other mods[/h2]
+Only vanilla positions are included. If another mod adds positions, you can build a small patch that adds them. It needs Python; instructions are on [url=https://github.com/daemonbarber/ck3-feudal-hr]GitHub[/url].
