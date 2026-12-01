@@ -130,16 +130,31 @@ def gen_values(positions, copier):
            '#   root = the recruit, scope:advhr_liege = you (the would-be employer).\n'
            '#   employer/liege links in vanilla point at scope:advhr_liege here, so your\n'
            '#   perks and relations count as they would once the recruit is hired.\n\n']
+    formulas = []
     for p in positions:
         k = p['key']
         apt = details.child_block(p['raw'], 'aptitude')
         p['breakpoints'] = details.breakpoints(p['raw'])
-        out.append(f'# {p["source"]}, breakpoints {p["breakpoints"]}\n'
-                   f'advhr_apt_{k} = {copier.rewrite(apt)}\n\n')
-    for name, body in copier.copies.items():
+        formulas.append(f'# {p["source"]}, breakpoints {p["breakpoints"]}\n'
+                        f'advhr_apt_{k} = {copier.rewrite(apt)}\n\n')
+    # Copied shared values first, dependencies before the values that use them.
+    ordered, seen = [], set()
+
+    def visit(name):
+        if name in seen:
+            return
+        seen.add(name)
+        for dep in re.findall(r'\badvhr_sv_\w+', copier.copies[name]):
+            if dep in copier.copies:
+                visit(dep)
+        ordered.append(name)
+
+    for name in sorted(copier.copies):
+        visit(name)
+    for name in ordered:
         out.append(f'# Copy of vanilla {name[len("advhr_sv_"):]} with employer/liege -> scope:advhr_liege\n'
-                   f'{name} = {body}\n\n')
-    return ''.join(out)
+                   f'{name} = {copier.copies[name]}\n\n')
+    return ''.join(out + formulas)
 
 
 def level_conditions(p, lvl):

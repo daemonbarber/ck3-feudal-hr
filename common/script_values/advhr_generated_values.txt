@@ -6,6 +6,366 @@
 #   employer/liege links in vanilla point at scope:advhr_liege here, so your
 #   perks and relations count as they would once the recruit is hired.
 
+# Copy of vanilla court_position_aptitude_boon_voyager_trait with employer/liege -> scope:advhr_liege
+advhr_sv_court_position_aptitude_boon_voyager_trait = {
+	if = {
+		limit = {
+			scope:advhr_liege ?= { 
+				is_landless_adventurer = no
+				has_perk = gracious_host_impeccable_guest_perk 
+			}
+		}
+		add = {
+			value = {
+				value = 3
+				multiply = scope:advhr_liege.num_of_known_languages
+			}
+			desc = gracious_host_impeccable_guest_perk_bonus
+		}
+	}
+}
+
+# Copy of vanilla court_position_aptitude_eunuch_tradition_value with employer/liege -> scope:advhr_liege
+advhr_sv_court_position_aptitude_eunuch_tradition_value = {
+	if = {
+		limit = {
+			has_trait = eunuch
+			scope:advhr_liege.culture ?= {
+				OR = {
+					has_cultural_parameter = eunuch_trait_bonuses
+					has_cultural_parameter = court_machinations_eunuch_trait_bonuses
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_trait = eunuch_1
+			}
+			add = {
+				value = 30
+				desc = court_position_eunuch_trait
+			}
+		}
+		else_if = {
+			limit = {
+				has_trait = beardless_eunuch
+			}
+			add = {
+				value = 30
+				desc = court_position_beardless_eunuch_trait
+			}
+		}
+	}
+}
+
+# Copy of vanilla court_position_aptitude_family_business_value with employer/liege -> scope:advhr_liege
+advhr_sv_court_position_aptitude_family_business_value = {
+	if = {
+		limit = {
+			scope:advhr_liege.culture ?= { has_cultural_parameter = close_family_better_court_positions }
+			is_close_family_of = scope:advhr_liege
+		}
+		add = {
+			value = 20
+			desc = tradition_family_entrepreneurship_name
+		}
+	}
+}
+
+# Copy of vanilla court_position_aptitude_traveling_friends_value with employer/liege -> scope:advhr_liege
+advhr_sv_court_position_aptitude_traveling_friends_value = {
+	if = {
+		limit = {
+			has_character_flag = travelling_friend
+			scope:advhr_liege ?= {
+				any_court_position_holder = {
+					has_relation_friend = root
+					has_character_flag = travelling_friend
+				}
+			}
+		}
+		add = {
+			value = 20
+			desc = court_position_traveling_friend
+		}
+	}
+}
+
+# Copy of vanilla merchant_inspiring_rule_court_position_aptitude_value with employer/liege -> scope:advhr_liege
+advhr_sv_merchant_inspiring_rule_court_position_aptitude_value = {
+	if = {
+		limit = {
+			exists = scope:advhr_liege # don't know why but scope:advhr_liege ?= not work in this case.
+			scope:advhr_liege = { government_has_flag = government_is_merchant }
+		}
+		scope:advhr_liege = {
+			if = {
+				limit = {
+					has_perk = inspiring_rule_perk
+				}
+				add = {
+					value = 10
+					desc = inspiring_rule_perk_merchant_name
+				}
+			}
+		}
+		if = {
+			limit = {
+				scope:advhr_liege = {
+					has_perk = meritocracy_perk
+					exists = house
+				}
+				house ?= scope:advhr_liege.house
+			}
+			add = {
+				value = merchant_meritocracy_house_court_position_aptitude_value
+				desc = merchant_meritocracy_house_court_position_aptitude_desc
+			}
+		}
+		if = {
+			limit = {
+				scope:advhr_liege = {
+					has_perk = positions_of_power_perk
+					exists = house
+				}
+				house ?= scope:advhr_liege.house
+			}
+			add = {
+				value = merchant_positions_of_power_house_court_position_aptitude_value
+				desc = merchant_positions_of_power_house_court_position_aptitude_desc
+			}
+		}
+		if = {
+			limit = {
+				scope:advhr_liege = {
+					has_perk = fear_tax_perk
+				}
+				has_opinion_modifier = {
+					modifier = merchant_driven_hard_opinion
+					target = scope:advhr_liege
+				}
+			}
+			add = {
+				value = merchant_drive_them_hard_court_position_aptitude_value
+				desc = merchant_drive_them_hard_court_position_aptitude_desc
+			}
+		}
+	}
+}
+
+# Copy of vanilla general_aptitude_bonus_exclude_other_court_position with employer/liege -> scope:advhr_liege
+advhr_sv_general_aptitude_bonus_exclude_other_court_position = {
+	if = {
+		limit = {
+			exists = scope:advhr_liege  # don't know why but ?= doesn't work in this case.
+		}
+		# to reduce scoping
+		scope:advhr_liege = {
+			if = {
+				limit = {
+					has_perk = meritocracy_perk
+					NOT = { government_has_flag = government_uses_landless_lifestyle_perks }
+				}
+				add = {
+					value = 10
+					desc = liege_has_meritocracy_perk
+				}
+			}
+			if = {
+				limit = {
+					government_has_flag = government_is_landless_adventurer
+				}
+				if = {
+					limit = { has_perk = soon_forgiven_perk }
+					add = {
+						value = 10
+						desc = court_position_soon_forgiven_perk
+					}
+				}
+				if = {
+					limit = {
+						has_perk = positions_of_power_perk
+						prev = { any_relation = { type = friend } }
+					}
+					add = {
+						value = 5
+						desc = court_position_positions_of_power_perk_friend
+					}
+				}
+				if = {
+					limit = {
+						has_perk = positions_of_power_perk
+						prev = { any_relation = { type = lover } }
+					}
+					add = {
+						value = 5
+						desc = court_position_positions_of_power_perk_lover
+					}
+				}
+				if = {
+					limit = {
+						has_perk = positions_of_power_perk
+						prev = { is_married = yes }
+					}
+					add = {
+						value = 10
+						desc = court_position_positions_of_power_perk_marriage
+					}
+				}
+				if = {
+					limit = {
+						has_perk = likable_perk
+						has_relation_best_friend = prev
+					}
+					add = {
+						value = 30
+						desc = court_position_best_friend
+					}
+				}
+				else_if = {
+					limit = {
+						has_perk = likable_perk
+						has_relation_friend = prev
+					}
+					add = {
+						value = 15
+						desc = court_position_friend
+					}
+				}
+			}
+		}
+		if = {
+			limit = { scope:advhr_liege ?= { has_perk = gracious_host_impeccable_guest_perk } }
+			add = advhr_sv_court_position_aptitude_boon_voyager_trait
+		}
+		if = {
+			limit = { has_character_flag = travelling_friend }
+			add = advhr_sv_court_position_aptitude_traveling_friends_value
+		}
+		if = {
+			limit = { has_trait = eunuch }
+			add = advhr_sv_court_position_aptitude_eunuch_tradition_value
+		}
+		if = {
+			limit = { scope:advhr_liege.culture ?= { has_cultural_parameter = close_family_better_court_positions } }
+			add = advhr_sv_court_position_aptitude_family_business_value
+		}
+
+		# PAM Celestial Hierarchy Tenet
+		if = {
+			limit = {
+				scope:advhr_liege.rite ?= { rite_has_parameter = tenet_celestial_hierarchy_court_aptitude_bonus }
+				faith = scope:advhr_liege.faith
+			}
+			add = {
+				value = piety_level
+				multiply = 3
+				min = 2
+				desc = court_position_tenet_celestial_hierarchy
+			}
+		}
+		if = {
+			limit = { scope:advhr_liege ?= { government_has_flag = government_is_merchant } }
+			add = advhr_sv_merchant_inspiring_rule_court_position_aptitude_value
+		}
+	}
+}
+
+# Copy of vanilla general_aptitude_bonus with employer/liege -> scope:advhr_liege
+advhr_sv_general_aptitude_bonus = {
+	add = advhr_sv_general_aptitude_bonus_exclude_other_court_position
+	# so they can not bonus on themselves recursively
+	if = {
+		limit = { exists = scope:advhr_liege }
+		scope:advhr_liege = {
+			# Seneschal
+			if = {
+				limit = {
+					court_position:seneschal_court_position ?= {
+						has_variable = performing_improve_court
+					}
+				}
+				add = {
+					value = court_position:seneschal_court_position.seneschal_improve_court_value
+					desc = seneschal_improve_court_aptitude_desc
+				}
+			}
+			# Yeke Jarquchi
+			if = {
+				limit = {
+					court_position:yeke_jarquchi_court_position ?= {
+						has_variable = performing_improve_court
+					}
+				}
+				add = {
+					value = court_position:yeke_jarquchi_court_position.yeke_jarquchi_improve_court_value
+					desc = yeke_jarquchi_improve_court_aptitude_desc
+				}
+			}
+			if = {
+				limit = {
+					court_position:khlon_glan_court_position ?= {
+						has_variable = performing_improve_court
+					}
+				}
+				add = {
+					value = court_position:khlon_glan_court_position.khlon_glan_improve_court_value
+					desc = khlon_glan_improve_court_aptitude_desc
+				}
+			}
+		}
+	}
+	# House Unity
+	if = {
+		limit = { court_position_liege_has_consulted_house_bonus = yes }
+		add = {
+			value = court_position_consulted_house_bonus_aptitude_value
+			desc = unity_consulted_house_member_desc
+		}
+	}
+}
+
+# Copy of vanilla kurultai_task_value with employer/liege -> scope:advhr_liege
+advhr_sv_kurultai_task_value = {
+	if = {
+		limit = {
+			OR = {
+				scope:advhr_liege.cp:councillor_kurultai_1 ?= { is_performing_council_task = task_kurultai_court_astrologer_1 }
+				scope:advhr_liege.cp:councillor_kurultai_2 ?= { is_performing_council_task = task_kurultai_court_astrologer_2 }
+				scope:advhr_liege.cp:councillor_kurultai_3 ?= { is_performing_council_task = task_kurultai_court_astrologer_3 }
+				scope:advhr_liege.cp:councillor_kurultai_4 ?= { is_performing_council_task = task_kurultai_court_astrologer_4 }
+			}
+		}
+		add = {
+			if = {
+				limit = {
+					scope:advhr_liege.cp:councillor_kurultai_1 ?= { is_performing_council_task = task_kurultai_court_astrologer_1 }
+				}
+				add = scope:advhr_liege.cp:councillor_kurultai_1.kurultai_court_astrologer_aptitude_final_value
+			}
+			if = {
+				limit = {
+					scope:advhr_liege.cp:councillor_kurultai_2 ?= { is_performing_council_task = task_kurultai_court_astrologer_2 }
+				}
+				add = scope:advhr_liege.cp:councillor_kurultai_2.kurultai_court_astrologer_aptitude_final_value
+			}
+			if = {
+				limit = {
+					scope:advhr_liege.cp:councillor_kurultai_3 ?= { is_performing_council_task = task_kurultai_court_astrologer_3 }
+				}
+				add = scope:advhr_liege.cp:councillor_kurultai_3.kurultai_court_astrologer_aptitude_final_value
+			}
+			if = {
+				limit = {
+					scope:advhr_liege.cp:councillor_kurultai_4 ?= { is_performing_council_task = task_kurultai_court_astrologer_4 }
+				}
+				add = scope:advhr_liege.cp:councillor_kurultai_4.kurultai_court_astrologer_aptitude_final_value
+			}
+			desc = task_kurultai_court_astrologer_modifier
+		}
+	}
+}
+
 # common\court_positions\types\00_celestial_court_positions.txt, breakpoints [20, 40, 60, 80]
 advhr_apt_favored_minister_court_position = {
 		value = 1
@@ -9253,364 +9613,4 @@ advhr_apt_camp_priest_camp_officer = {
 		add = court_position_aptitude_high_penalty_value
 		add = advhr_sv_general_aptitude_bonus
 	}
-
-# Copy of vanilla general_aptitude_bonus with employer/liege -> scope:advhr_liege
-advhr_sv_general_aptitude_bonus = {
-	add = advhr_sv_general_aptitude_bonus_exclude_other_court_position
-	# so they can not bonus on themselves recursively
-	if = {
-		limit = { exists = scope:advhr_liege }
-		scope:advhr_liege = {
-			# Seneschal
-			if = {
-				limit = {
-					court_position:seneschal_court_position ?= {
-						has_variable = performing_improve_court
-					}
-				}
-				add = {
-					value = court_position:seneschal_court_position.seneschal_improve_court_value
-					desc = seneschal_improve_court_aptitude_desc
-				}
-			}
-			# Yeke Jarquchi
-			if = {
-				limit = {
-					court_position:yeke_jarquchi_court_position ?= {
-						has_variable = performing_improve_court
-					}
-				}
-				add = {
-					value = court_position:yeke_jarquchi_court_position.yeke_jarquchi_improve_court_value
-					desc = yeke_jarquchi_improve_court_aptitude_desc
-				}
-			}
-			if = {
-				limit = {
-					court_position:khlon_glan_court_position ?= {
-						has_variable = performing_improve_court
-					}
-				}
-				add = {
-					value = court_position:khlon_glan_court_position.khlon_glan_improve_court_value
-					desc = khlon_glan_improve_court_aptitude_desc
-				}
-			}
-		}
-	}
-	# House Unity
-	if = {
-		limit = { court_position_liege_has_consulted_house_bonus = yes }
-		add = {
-			value = court_position_consulted_house_bonus_aptitude_value
-			desc = unity_consulted_house_member_desc
-		}
-	}
-}
-
-# Copy of vanilla general_aptitude_bonus_exclude_other_court_position with employer/liege -> scope:advhr_liege
-advhr_sv_general_aptitude_bonus_exclude_other_court_position = {
-	if = {
-		limit = {
-			exists = scope:advhr_liege  # don't know why but ?= doesn't work in this case.
-		}
-		# to reduce scoping
-		scope:advhr_liege = {
-			if = {
-				limit = {
-					has_perk = meritocracy_perk
-					NOT = { government_has_flag = government_uses_landless_lifestyle_perks }
-				}
-				add = {
-					value = 10
-					desc = liege_has_meritocracy_perk
-				}
-			}
-			if = {
-				limit = {
-					government_has_flag = government_is_landless_adventurer
-				}
-				if = {
-					limit = { has_perk = soon_forgiven_perk }
-					add = {
-						value = 10
-						desc = court_position_soon_forgiven_perk
-					}
-				}
-				if = {
-					limit = {
-						has_perk = positions_of_power_perk
-						prev = { any_relation = { type = friend } }
-					}
-					add = {
-						value = 5
-						desc = court_position_positions_of_power_perk_friend
-					}
-				}
-				if = {
-					limit = {
-						has_perk = positions_of_power_perk
-						prev = { any_relation = { type = lover } }
-					}
-					add = {
-						value = 5
-						desc = court_position_positions_of_power_perk_lover
-					}
-				}
-				if = {
-					limit = {
-						has_perk = positions_of_power_perk
-						prev = { is_married = yes }
-					}
-					add = {
-						value = 10
-						desc = court_position_positions_of_power_perk_marriage
-					}
-				}
-				if = {
-					limit = {
-						has_perk = likable_perk
-						has_relation_best_friend = prev
-					}
-					add = {
-						value = 30
-						desc = court_position_best_friend
-					}
-				}
-				else_if = {
-					limit = {
-						has_perk = likable_perk
-						has_relation_friend = prev
-					}
-					add = {
-						value = 15
-						desc = court_position_friend
-					}
-				}
-			}
-		}
-		if = {
-			limit = { scope:advhr_liege ?= { has_perk = gracious_host_impeccable_guest_perk } }
-			add = advhr_sv_court_position_aptitude_boon_voyager_trait
-		}
-		if = {
-			limit = { has_character_flag = travelling_friend }
-			add = advhr_sv_court_position_aptitude_traveling_friends_value
-		}
-		if = {
-			limit = { has_trait = eunuch }
-			add = advhr_sv_court_position_aptitude_eunuch_tradition_value
-		}
-		if = {
-			limit = { scope:advhr_liege.culture ?= { has_cultural_parameter = close_family_better_court_positions } }
-			add = advhr_sv_court_position_aptitude_family_business_value
-		}
-
-		# PAM Celestial Hierarchy Tenet
-		if = {
-			limit = {
-				scope:advhr_liege.rite ?= { rite_has_parameter = tenet_celestial_hierarchy_court_aptitude_bonus }
-				faith = scope:advhr_liege.faith
-			}
-			add = {
-				value = piety_level
-				multiply = 3
-				min = 2
-				desc = court_position_tenet_celestial_hierarchy
-			}
-		}
-		if = {
-			limit = { scope:advhr_liege ?= { government_has_flag = government_is_merchant } }
-			add = advhr_sv_merchant_inspiring_rule_court_position_aptitude_value
-		}
-	}
-}
-
-# Copy of vanilla merchant_inspiring_rule_court_position_aptitude_value with employer/liege -> scope:advhr_liege
-advhr_sv_merchant_inspiring_rule_court_position_aptitude_value = {
-	if = {
-		limit = {
-			exists = scope:advhr_liege # don't know why but scope:advhr_liege ?= not work in this case.
-			scope:advhr_liege = { government_has_flag = government_is_merchant }
-		}
-		scope:advhr_liege = {
-			if = {
-				limit = {
-					has_perk = inspiring_rule_perk
-				}
-				add = {
-					value = 10
-					desc = inspiring_rule_perk_merchant_name
-				}
-			}
-		}
-		if = {
-			limit = {
-				scope:advhr_liege = {
-					has_perk = meritocracy_perk
-					exists = house
-				}
-				house ?= scope:advhr_liege.house
-			}
-			add = {
-				value = merchant_meritocracy_house_court_position_aptitude_value
-				desc = merchant_meritocracy_house_court_position_aptitude_desc
-			}
-		}
-		if = {
-			limit = {
-				scope:advhr_liege = {
-					has_perk = positions_of_power_perk
-					exists = house
-				}
-				house ?= scope:advhr_liege.house
-			}
-			add = {
-				value = merchant_positions_of_power_house_court_position_aptitude_value
-				desc = merchant_positions_of_power_house_court_position_aptitude_desc
-			}
-		}
-		if = {
-			limit = {
-				scope:advhr_liege = {
-					has_perk = fear_tax_perk
-				}
-				has_opinion_modifier = {
-					modifier = merchant_driven_hard_opinion
-					target = scope:advhr_liege
-				}
-			}
-			add = {
-				value = merchant_drive_them_hard_court_position_aptitude_value
-				desc = merchant_drive_them_hard_court_position_aptitude_desc
-			}
-		}
-	}
-}
-
-# Copy of vanilla court_position_aptitude_family_business_value with employer/liege -> scope:advhr_liege
-advhr_sv_court_position_aptitude_family_business_value = {
-	if = {
-		limit = {
-			scope:advhr_liege.culture ?= { has_cultural_parameter = close_family_better_court_positions }
-			is_close_family_of = scope:advhr_liege
-		}
-		add = {
-			value = 20
-			desc = tradition_family_entrepreneurship_name
-		}
-	}
-}
-
-# Copy of vanilla court_position_aptitude_boon_voyager_trait with employer/liege -> scope:advhr_liege
-advhr_sv_court_position_aptitude_boon_voyager_trait = {
-	if = {
-		limit = {
-			scope:advhr_liege ?= { 
-				is_landless_adventurer = no
-				has_perk = gracious_host_impeccable_guest_perk 
-			}
-		}
-		add = {
-			value = {
-				value = 3
-				multiply = scope:advhr_liege.num_of_known_languages
-			}
-			desc = gracious_host_impeccable_guest_perk_bonus
-		}
-	}
-}
-
-# Copy of vanilla court_position_aptitude_eunuch_tradition_value with employer/liege -> scope:advhr_liege
-advhr_sv_court_position_aptitude_eunuch_tradition_value = {
-	if = {
-		limit = {
-			has_trait = eunuch
-			scope:advhr_liege.culture ?= {
-				OR = {
-					has_cultural_parameter = eunuch_trait_bonuses
-					has_cultural_parameter = court_machinations_eunuch_trait_bonuses
-				}
-			}
-		}
-		if = {
-			limit = {
-				has_trait = eunuch_1
-			}
-			add = {
-				value = 30
-				desc = court_position_eunuch_trait
-			}
-		}
-		else_if = {
-			limit = {
-				has_trait = beardless_eunuch
-			}
-			add = {
-				value = 30
-				desc = court_position_beardless_eunuch_trait
-			}
-		}
-	}
-}
-
-# Copy of vanilla court_position_aptitude_traveling_friends_value with employer/liege -> scope:advhr_liege
-advhr_sv_court_position_aptitude_traveling_friends_value = {
-	if = {
-		limit = {
-			has_character_flag = travelling_friend
-			scope:advhr_liege ?= {
-				any_court_position_holder = {
-					has_relation_friend = root
-					has_character_flag = travelling_friend
-				}
-			}
-		}
-		add = {
-			value = 20
-			desc = court_position_traveling_friend
-		}
-	}
-}
-
-# Copy of vanilla kurultai_task_value with employer/liege -> scope:advhr_liege
-advhr_sv_kurultai_task_value = {
-	if = {
-		limit = {
-			OR = {
-				scope:advhr_liege.cp:councillor_kurultai_1 ?= { is_performing_council_task = task_kurultai_court_astrologer_1 }
-				scope:advhr_liege.cp:councillor_kurultai_2 ?= { is_performing_council_task = task_kurultai_court_astrologer_2 }
-				scope:advhr_liege.cp:councillor_kurultai_3 ?= { is_performing_council_task = task_kurultai_court_astrologer_3 }
-				scope:advhr_liege.cp:councillor_kurultai_4 ?= { is_performing_council_task = task_kurultai_court_astrologer_4 }
-			}
-		}
-		add = {
-			if = {
-				limit = {
-					scope:advhr_liege.cp:councillor_kurultai_1 ?= { is_performing_council_task = task_kurultai_court_astrologer_1 }
-				}
-				add = scope:advhr_liege.cp:councillor_kurultai_1.kurultai_court_astrologer_aptitude_final_value
-			}
-			if = {
-				limit = {
-					scope:advhr_liege.cp:councillor_kurultai_2 ?= { is_performing_council_task = task_kurultai_court_astrologer_2 }
-				}
-				add = scope:advhr_liege.cp:councillor_kurultai_2.kurultai_court_astrologer_aptitude_final_value
-			}
-			if = {
-				limit = {
-					scope:advhr_liege.cp:councillor_kurultai_3 ?= { is_performing_council_task = task_kurultai_court_astrologer_3 }
-				}
-				add = scope:advhr_liege.cp:councillor_kurultai_3.kurultai_court_astrologer_aptitude_final_value
-			}
-			if = {
-				limit = {
-					scope:advhr_liege.cp:councillor_kurultai_4 ?= { is_performing_council_task = task_kurultai_court_astrologer_4 }
-				}
-				add = scope:advhr_liege.cp:councillor_kurultai_4.kurultai_court_astrologer_aptitude_final_value
-			}
-			desc = task_kurultai_court_astrologer_modifier
-		}
-	}
-}
 
