@@ -2457,13 +2457,22 @@ advhr_jb_travel_leader_court_position_0 = {
 		value = 0
 		if = {
 			limit = {
-				scope:advhr_employer ?= {
-					has_perk = travel_companion_perk
+				NOR = {
+					AND = {
+						has_trait = incapable
+					}
 				}
 			}
-			add = {
-				value = 15
-				desc = court_position_travel_companion_liege_modifier
+			if = {
+				limit = {
+					scope:advhr_employer ?= {
+						has_perk = travel_companion_perk
+					}
+				}
+				add = {
+					value = 15
+					desc = court_position_travel_companion_liege_modifier
+				}
 			}
 		}
 	}
@@ -2471,13 +2480,22 @@ advhr_jb_travel_leader_court_position_0 = {
 		value = 0
 		if = {
 			limit = {
-				liege ?= {
-					has_perk = travel_companion_perk
+				NOR = {
+					AND = {
+						has_trait = incapable
+					}
 				}
 			}
-			add = {
-				value = 15
-				desc = court_position_travel_companion_liege_modifier
+			if = {
+				limit = {
+					liege ?= {
+						has_perk = travel_companion_perk
+					}
+				}
+				add = {
+					value = 15
+					desc = court_position_travel_companion_liege_modifier
+				}
 			}
 		}
 	}
@@ -6202,50 +6220,6 @@ advhr_jb_master_bard_camp_officer_0 = {
 advhr_jb_master_bard_camp_officer = {
 	value = 0
 	add = advhr_jb_master_bard_camp_officer_0
-}
-
-# common\court_positions\types\00_camp_officers.txt
-advhr_jb_stooge_camp_officer_0 = {
-	add = {
-		value = 0
-		if = {
-			limit = {
-				scope:advhr_employer ?= {
-					has_government = landless_adventurer_government
-					has_perk = positions_of_power_perk
-				}
-				any_relation = {
-					type = friend
-				}
-			}
-			add = {
-				value = 5
-				desc = court_position_positions_of_power_perk_friend
-			}
-		}
-	}
-	subtract = {
-		value = 0
-		if = {
-			limit = {
-				employer ?= {
-					has_government = landless_adventurer_government
-					has_perk = positions_of_power_perk
-				}
-				any_relation = {
-					type = friend
-				}
-			}
-			add = {
-				value = 5
-				desc = court_position_positions_of_power_perk_friend
-			}
-		}
-	}
-}
-advhr_jb_stooge_camp_officer = {
-	value = 0
-	add = advhr_jb_stooge_camp_officer_0
 }
 
 # common\court_positions\types\00_camp_officers.txt

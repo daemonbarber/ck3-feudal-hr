@@ -4000,69 +4000,9 @@ advhr_filled_stooge_camp_officer_trigger = {
 	NOT = { can_employ_court_position_type = stooge_camp_officer }
 	advhr_cand_stooge_camp_officer_trigger = yes
 }
-advhr_eff0_stooge_camp_officer_trigger = {
-	OR = {
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 0 }
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 1 scope:advhr_recruit = { advhr_jb_stooge_camp_officer <= -20 } }
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 2 scope:advhr_recruit = { advhr_jb_stooge_camp_officer <= -40 } }
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 3 scope:advhr_recruit = { advhr_jb_stooge_camp_officer <= -60 } }
-	}
-}
-advhr_eff1_stooge_camp_officer_trigger = {
-	OR = {
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 1 scope:advhr_recruit = { AND = { advhr_jb_stooge_camp_officer > -20 advhr_jb_stooge_camp_officer < 20 } } }
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 2 scope:advhr_recruit = { AND = { advhr_jb_stooge_camp_officer > -40 advhr_jb_stooge_camp_officer <= -20 } } }
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 3 scope:advhr_recruit = { AND = { advhr_jb_stooge_camp_officer > -60 advhr_jb_stooge_camp_officer <= -40 } } }
-	}
-}
-advhr_eff2_stooge_camp_officer_trigger = {
-	OR = {
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 1 scope:advhr_recruit = { AND = { advhr_jb_stooge_camp_officer >= 20 advhr_jb_stooge_camp_officer < 40 } } }
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 2 scope:advhr_recruit = { AND = { advhr_jb_stooge_camp_officer > -20 advhr_jb_stooge_camp_officer < 20 } } }
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 3 scope:advhr_recruit = { AND = { advhr_jb_stooge_camp_officer > -40 advhr_jb_stooge_camp_officer <= -20 } } }
-	}
-}
-advhr_eff3_stooge_camp_officer_trigger = {
-	OR = {
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 1 scope:advhr_recruit = { AND = { advhr_jb_stooge_camp_officer >= 40 advhr_jb_stooge_camp_officer < 60 } } }
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 2 scope:advhr_recruit = { AND = { advhr_jb_stooge_camp_officer >= 20 advhr_jb_stooge_camp_officer < 40 } } }
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 3 scope:advhr_recruit = { AND = { advhr_jb_stooge_camp_officer > -20 advhr_jb_stooge_camp_officer < 20 } } }
-	}
-}
-advhr_eff4_stooge_camp_officer_trigger = {
-	OR = {
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 1 scope:advhr_recruit = { advhr_jb_stooge_camp_officer >= 60 } }
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 2 scope:advhr_recruit = { advhr_jb_stooge_camp_officer >= 40 } }
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 3 scope:advhr_recruit = { advhr_jb_stooge_camp_officer >= 20 } }
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 4 }
-	}
-}
-advhr_chg_stooge_camp_officer_trigger = {
-	OR = {
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 1 scope:advhr_recruit = { OR = { advhr_jb_stooge_camp_officer <= -20 advhr_jb_stooge_camp_officer >= 20 } } }
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 2 scope:advhr_recruit = { OR = { advhr_jb_stooge_camp_officer <= -20 advhr_jb_stooge_camp_officer >= 20 } } }
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 3 scope:advhr_recruit = { OR = { advhr_jb_stooge_camp_officer <= -20 advhr_jb_stooge_camp_officer >= 20 } } }
-	}
-}
-advhr_may_stooge_camp_officer_trigger = {
-	OR = {
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 0 scope:advhr_recruit = { advhr_jb_stooge_camp_officer > 0 } }
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 1 scope:advhr_recruit = { OR = { AND = { advhr_jb_stooge_camp_officer > -20 advhr_jb_stooge_camp_officer < 0 } AND = { advhr_jb_stooge_camp_officer > 0 advhr_jb_stooge_camp_officer < 20 } AND = { advhr_jb_stooge_camp_officer > 20 advhr_jb_stooge_camp_officer < 40 } AND = { advhr_jb_stooge_camp_officer > 40 advhr_jb_stooge_camp_officer < 60 } } } }
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 2 scope:advhr_recruit = { OR = { AND = { advhr_jb_stooge_camp_officer > -40 advhr_jb_stooge_camp_officer < -20 } AND = { advhr_jb_stooge_camp_officer > -20 advhr_jb_stooge_camp_officer < 0 } AND = { advhr_jb_stooge_camp_officer > 0 advhr_jb_stooge_camp_officer < 20 } AND = { advhr_jb_stooge_camp_officer > 20 advhr_jb_stooge_camp_officer < 40 } } } }
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 3 scope:advhr_recruit = { OR = { AND = { advhr_jb_stooge_camp_officer > -60 advhr_jb_stooge_camp_officer < -40 } AND = { advhr_jb_stooge_camp_officer > -40 advhr_jb_stooge_camp_officer < -20 } AND = { advhr_jb_stooge_camp_officer > -20 advhr_jb_stooge_camp_officer < 0 } AND = { advhr_jb_stooge_camp_officer > 0 advhr_jb_stooge_camp_officer < 20 } } } }
-		AND = { scope:advhr_recruit.aptitude:stooge_camp_officer = 4 scope:advhr_recruit = { advhr_jb_stooge_camp_officer < 0 } }
-	}
-}
-advhr_jup_stooge_camp_officer_trigger = { scope:advhr_recruit = { advhr_jb_stooge_camp_officer > 0 } }
-advhr_jdown_stooge_camp_officer_trigger = { scope:advhr_recruit = { advhr_jb_stooge_camp_officer < 0 } }
 advhr_better_stooge_camp_officer_trigger = {
 	advhr_filled_stooge_camp_officer_trigger = yes
-	OR = {
-		AND = { advhr_eff1_stooge_camp_officer_trigger = yes court_position:stooge_camp_officer = { aptitude:stooge_camp_officer < 1 } }
-		AND = { advhr_eff2_stooge_camp_officer_trigger = yes court_position:stooge_camp_officer = { aptitude:stooge_camp_officer < 2 } }
-		AND = { advhr_eff3_stooge_camp_officer_trigger = yes court_position:stooge_camp_officer = { aptitude:stooge_camp_officer < 3 } }
-		AND = { advhr_eff4_stooge_camp_officer_trigger = yes court_position:stooge_camp_officer = { aptitude:stooge_camp_officer < 4 } }
-	}
+	court_position:stooge_camp_officer = { aptitude:stooge_camp_officer < scope:advhr_recruit.aptitude:stooge_camp_officer }
 }
 
 # common\court_positions\types\00_camp_officers.txt
@@ -5425,7 +5365,6 @@ advhr_any_jb_trigger = {
 		AND = { scope:advhr_recruit = { NOT = { advhr_jb_person_haggler_camp_officer = 0 } } OR = { advhr_open_person_haggler_camp_officer_trigger = yes advhr_filled_person_haggler_camp_officer_trigger = yes } }
 		AND = { scope:advhr_recruit = { NOT = { advhr_jb_camp_cook_camp_officer = 0 } } OR = { advhr_open_camp_cook_camp_officer_trigger = yes advhr_filled_camp_cook_camp_officer_trigger = yes } }
 		AND = { scope:advhr_recruit = { NOT = { advhr_jb_master_bard_camp_officer = 0 } } OR = { advhr_open_master_bard_camp_officer_trigger = yes advhr_filled_master_bard_camp_officer_trigger = yes } }
-		AND = { scope:advhr_recruit = { NOT = { advhr_jb_stooge_camp_officer = 0 } } OR = { advhr_open_stooge_camp_officer_trigger = yes advhr_filled_stooge_camp_officer_trigger = yes } }
 		AND = { scope:advhr_recruit = { NOT = { advhr_jb_master_of_arms_camp_officer = 0 } } OR = { advhr_open_master_of_arms_camp_officer_trigger = yes advhr_filled_master_of_arms_camp_officer_trigger = yes } }
 		AND = { scope:advhr_recruit = { NOT = { advhr_jb_light_cavalry_captain_camp_officer = 0 } } OR = { advhr_open_light_cavalry_captain_camp_officer_trigger = yes advhr_filled_light_cavalry_captain_camp_officer_trigger = yes } }
 		AND = { scope:advhr_recruit = { NOT = { advhr_jb_camelry_captain_camp_officer = 0 } } OR = { advhr_open_camelry_captain_camp_officer_trigger = yes advhr_filled_camelry_captain_camp_officer_trigger = yes } }

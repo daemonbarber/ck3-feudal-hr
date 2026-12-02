@@ -16982,7 +16982,7 @@ advhr_o4_stooge_camp_officer = {
 		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
 		trigger = {
 			can_employ_court_position_type = stooge_camp_officer
-			advhr_eff4_stooge_camp_officer_trigger = yes
+			scope:advhr_recruit.aptitude:stooge_camp_officer = 4
 			advhr_cand_stooge_camp_officer_trigger = yes
 		}
 		localization_key = advhr_open_stooge_camp_officer
@@ -16998,7 +16998,7 @@ advhr_o3_stooge_camp_officer = {
 		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
 		trigger = {
 			can_employ_court_position_type = stooge_camp_officer
-			advhr_eff3_stooge_camp_officer_trigger = yes
+			scope:advhr_recruit.aptitude:stooge_camp_officer = 3
 			advhr_cand_stooge_camp_officer_trigger = yes
 		}
 		localization_key = advhr_open_stooge_camp_officer
@@ -17014,7 +17014,7 @@ advhr_o2_stooge_camp_officer = {
 		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
 		trigger = {
 			can_employ_court_position_type = stooge_camp_officer
-			advhr_eff2_stooge_camp_officer_trigger = yes
+			scope:advhr_recruit.aptitude:stooge_camp_officer = 2
 			advhr_cand_stooge_camp_officer_trigger = yes
 		}
 		localization_key = advhr_open_stooge_camp_officer
@@ -17030,7 +17030,7 @@ advhr_o1_stooge_camp_officer = {
 		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
 		trigger = {
 			can_employ_court_position_type = stooge_camp_officer
-			advhr_eff1_stooge_camp_officer_trigger = yes
+			scope:advhr_recruit.aptitude:stooge_camp_officer = 1
 			advhr_cand_stooge_camp_officer_trigger = yes
 		}
 		localization_key = advhr_open_stooge_camp_officer
@@ -17046,7 +17046,7 @@ advhr_o0_stooge_camp_officer = {
 		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
 		trigger = {
 			can_employ_court_position_type = stooge_camp_officer
-			advhr_eff0_stooge_camp_officer_trigger = yes
+			scope:advhr_recruit.aptitude:stooge_camp_officer = 0
 			advhr_cand_stooge_camp_officer_trigger = yes
 		}
 		localization_key = advhr_open_stooge_camp_officer
@@ -17064,7 +17064,7 @@ advhr_fb_stooge_camp_officer = {
 			employs_court_position = stooge_camp_officer
 			advhr_filled_stooge_camp_officer_trigger = yes
 			exists = scope:advhr_holder
-			OR = { AND = { advhr_eff0_stooge_camp_officer_trigger = yes scope:advhr_holder.aptitude:stooge_camp_officer < 0 } AND = { advhr_eff1_stooge_camp_officer_trigger = yes scope:advhr_holder.aptitude:stooge_camp_officer < 1 } AND = { advhr_eff2_stooge_camp_officer_trigger = yes scope:advhr_holder.aptitude:stooge_camp_officer < 2 } AND = { advhr_eff3_stooge_camp_officer_trigger = yes scope:advhr_holder.aptitude:stooge_camp_officer < 3 } AND = { advhr_eff4_stooge_camp_officer_trigger = yes scope:advhr_holder.aptitude:stooge_camp_officer < 4 } }
+			scope:advhr_recruit.aptitude:stooge_camp_officer > scope:advhr_holder.aptitude:stooge_camp_officer
 		}
 		localization_key = advhr_filled_better_stooge_camp_officer
 	}
@@ -17081,7 +17081,7 @@ advhr_fx_stooge_camp_officer = {
 			employs_court_position = stooge_camp_officer
 			advhr_filled_stooge_camp_officer_trigger = yes
 			exists = scope:advhr_holder
-			OR = { AND = { advhr_eff0_stooge_camp_officer_trigger = yes scope:advhr_holder.aptitude:stooge_camp_officer > 0 } AND = { advhr_eff1_stooge_camp_officer_trigger = yes scope:advhr_holder.aptitude:stooge_camp_officer > 1 } AND = { advhr_eff2_stooge_camp_officer_trigger = yes scope:advhr_holder.aptitude:stooge_camp_officer > 2 } AND = { advhr_eff3_stooge_camp_officer_trigger = yes scope:advhr_holder.aptitude:stooge_camp_officer > 3 } AND = { advhr_eff4_stooge_camp_officer_trigger = yes scope:advhr_holder.aptitude:stooge_camp_officer > 4 } }
+			scope:advhr_recruit.aptitude:stooge_camp_officer < scope:advhr_holder.aptitude:stooge_camp_officer
 		}
 		localization_key = advhr_filled_worse_stooge_camp_officer
 	}
@@ -17091,172 +17091,9 @@ advhr_fx_stooge_camp_officer = {
 			employs_court_position = stooge_camp_officer
 			advhr_filled_stooge_camp_officer_trigger = yes
 			exists = scope:advhr_holder
-			OR = { AND = { advhr_eff0_stooge_camp_officer_trigger = yes scope:advhr_holder.aptitude:stooge_camp_officer = 0 } AND = { advhr_eff1_stooge_camp_officer_trigger = yes scope:advhr_holder.aptitude:stooge_camp_officer = 1 } AND = { advhr_eff2_stooge_camp_officer_trigger = yes scope:advhr_holder.aptitude:stooge_camp_officer = 2 } AND = { advhr_eff3_stooge_camp_officer_trigger = yes scope:advhr_holder.aptitude:stooge_camp_officer = 3 } AND = { advhr_eff4_stooge_camp_officer_trigger = yes scope:advhr_holder.aptitude:stooge_camp_officer = 4 } }
+			scope:advhr_recruit.aptitude:stooge_camp_officer = scope:advhr_holder.aptitude:stooge_camp_officer
 		}
 		localization_key = advhr_filled_same_stooge_camp_officer
-	}
-	text = {
-		fallback = yes
-		localization_key = advhr_empty
-	}
-}
-advhr_lv_stooge_camp_officer = {
-	type = character
-	text = {
-		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
-		trigger = {
-			advhr_eff4_stooge_camp_officer_trigger = yes
-		}
-		localization_key = advhr_lv4
-	}
-	text = {
-		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
-		trigger = {
-			advhr_eff3_stooge_camp_officer_trigger = yes
-		}
-		localization_key = advhr_lv3
-	}
-	text = {
-		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
-		trigger = {
-			advhr_eff2_stooge_camp_officer_trigger = yes
-		}
-		localization_key = advhr_lv2
-	}
-	text = {
-		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
-		trigger = {
-			advhr_eff1_stooge_camp_officer_trigger = yes
-		}
-		localization_key = advhr_lv1
-	}
-	text = {
-		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
-		trigger = {
-			advhr_eff0_stooge_camp_officer_trigger = yes
-		}
-		localization_key = advhr_lv0
-	}
-	text = {
-		fallback = yes
-		localization_key = advhr_empty
-	}
-}
-advhr_sx_stooge_camp_officer = {
-	type = character
-	text = {
-		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_stooge_camp_officer } } }
-		trigger = {
-			advhr_jup_stooge_camp_officer_trigger = yes
-			advhr_chg_stooge_camp_officer_trigger = yes
-			advhr_may_stooge_camp_officer_trigger = yes
-		}
-		localization_key = advhr_sx_stooge_camp_officer_up_now_may
-	}
-	text = {
-		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_stooge_camp_officer } } }
-		trigger = {
-			advhr_jup_stooge_camp_officer_trigger = yes
-			advhr_chg_stooge_camp_officer_trigger = yes
-			advhr_may_stooge_camp_officer_trigger = no
-		}
-		localization_key = advhr_sx_stooge_camp_officer_up_now
-	}
-	text = {
-		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_stooge_camp_officer } } }
-		trigger = {
-			advhr_jup_stooge_camp_officer_trigger = yes
-			advhr_chg_stooge_camp_officer_trigger = no
-			advhr_may_stooge_camp_officer_trigger = yes
-		}
-		localization_key = advhr_sx_stooge_camp_officer_up_may
-	}
-	text = {
-		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_stooge_camp_officer } } }
-		trigger = {
-			advhr_jup_stooge_camp_officer_trigger = yes
-			advhr_chg_stooge_camp_officer_trigger = no
-			advhr_may_stooge_camp_officer_trigger = no
-		}
-		localization_key = advhr_sx_stooge_camp_officer_up
-	}
-	text = {
-		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_stooge_camp_officer } } }
-		trigger = {
-			advhr_jdown_stooge_camp_officer_trigger = yes
-			advhr_chg_stooge_camp_officer_trigger = yes
-			advhr_may_stooge_camp_officer_trigger = yes
-		}
-		localization_key = advhr_sx_stooge_camp_officer_down_now_may
-	}
-	text = {
-		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_stooge_camp_officer } } }
-		trigger = {
-			advhr_jdown_stooge_camp_officer_trigger = yes
-			advhr_chg_stooge_camp_officer_trigger = yes
-			advhr_may_stooge_camp_officer_trigger = no
-		}
-		localization_key = advhr_sx_stooge_camp_officer_down_now
-	}
-	text = {
-		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_stooge_camp_officer } } }
-		trigger = {
-			advhr_jdown_stooge_camp_officer_trigger = yes
-			advhr_chg_stooge_camp_officer_trigger = no
-			advhr_may_stooge_camp_officer_trigger = yes
-		}
-		localization_key = advhr_sx_stooge_camp_officer_down_may
-	}
-	text = {
-		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_stooge_camp_officer } } }
-		trigger = {
-			advhr_jdown_stooge_camp_officer_trigger = yes
-			advhr_chg_stooge_camp_officer_trigger = no
-			advhr_may_stooge_camp_officer_trigger = no
-		}
-		localization_key = advhr_sx_stooge_camp_officer_down
-	}
-	text = {
-		fallback = yes
-		localization_key = advhr_empty
-	}
-}
-advhr_sxc_stooge_camp_officer = {
-	type = character
-	text = {
-		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
-		trigger = {
-			advhr_jup_stooge_camp_officer_trigger = yes
-		}
-		localization_key = advhr_sxc_stooge_camp_officer_up
-	}
-	text = {
-		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
-		trigger = {
-			advhr_jdown_stooge_camp_officer_trigger = yes
-		}
-		localization_key = advhr_sxc_stooge_camp_officer_down
-	}
-	text = {
-		fallback = yes
-		localization_key = advhr_empty
-	}
-}
-advhr_src_stooge_camp_officer_0 = {
-	type = character
-	text = {
-		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_stooge_camp_officer_0 } } }
-		trigger = {
-			scope:advhr_recruit = { advhr_jb_stooge_camp_officer_0 > 0 }
-		}
-		localization_key = advhr_src_gain_stooge_camp_officer_0
-	}
-	text = {
-		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_stooge_camp_officer_0 } } }
-		trigger = {
-			scope:advhr_recruit = { advhr_jb_stooge_camp_officer_0 < 0 }
-		}
-		localization_key = advhr_src_loss_stooge_camp_officer_0
 	}
 	text = {
 		fallback = yes

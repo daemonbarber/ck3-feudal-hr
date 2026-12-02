@@ -163,11 +163,49 @@ def extract(aptitude):
             warnings.append('a term uses prev; skipped')
             continue
         # Anything after it that rescales the total would rescale the bonus too.
-        if any(g[0][0] in ('multiply', 'divide') for g in groups[i + 1:]):
+        # The one case we can follow: "if <recruit-only condition>: multiply by
+        # 0" (e.g. incapable), which just zeroes the bonus when it applies.
+        later = [g for g in groups[i + 1:] if _rescales(g)]
+        zeroes = [_zeroing_limit(g) for g in later]
+        if any(z is None for z in zeroes):
             warnings.append('the total is multiplied after a term; skipped')
             continue
-        terms += split_by_desc(group)
+        for part in split_by_desc(group):
+            if zeroes:
+                part['block'] = [('if', '=', [('limit', '=', [('NOR', '=', [x for z in zeroes for x in z])])]
+                                  + part['block'])]
+            terms.append(part)
     return terms, warnings
+
+
+def _zeroing_limit(group):
+    """The condition of 'if = { limit = {...} multiply = 0 }' when it doesn't
+    involve the employer, as a list of AND-ed triggers; else None."""
+    if len(group) != 1 or group[0][0] != 'if' or not isinstance(group[0][2], list):
+        return None
+    body = group[0][2]
+    limit = pdx.get(body, 'limit')
+    rest = [s for s in body if s[0] != 'limit']
+    if not isinstance(limit, list) or mentions_employer(limit) or len(rest) != 1:
+        return None
+    key, _, val = rest[0]
+    value = pdx.get(val, 'value') if isinstance(val, list) else val
+    if key != 'multiply' or value not in ('0', '0.0'):
+        return None
+    return [('AND', '=', limit)]
+
+
+def _rescales(group):
+    """A top-level statement that multiplies or divides the running total,
+    directly or inside an if/else (e.g. the Stooge's camp building x1.25)."""
+    def inner(block):
+        for key, _, val in block:
+            if key in ('multiply', 'divide'):
+                return True
+            if key in CHAIN and isinstance(val, list) and inner(val):
+                return True
+        return False
+    return inner(group)
 
 
 def split_by_desc(block):
