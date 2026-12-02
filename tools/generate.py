@@ -35,7 +35,9 @@ Positions from other mods (writes a separate patch mod, see write_patch):
   python tools/generate.py ["<CK3>/game"] --mod <mod folder> [--mod ...]
 
 A position file with the same name as a vanilla one replaces it, as in the
-game. The patch references those mods' positions by name, so it should only be
+game. The patch also rebuilds the appoint window, so full-time positions the
+mods add to court_position_does_not_already_have_a_job_trigger show up under
+Current officers. The patch references those mods' positions by name, so it should only be
 enabled together with them.
 """
 import argparse
@@ -419,10 +421,12 @@ def descriptor_value(folder, key):
     return m.group(1) if m else None
 
 
-def write_patch(out_dir, positions, mods):
+def write_patch(out_dir, game, positions, mods):
     """A small mod that replaces the position-list files of the main mod.
 
-    Only these three files depend on the list of positions. A file at the same
+    Only these four files depend on the list of positions: three for the
+    Aptitudes report, and the appoint window, which lists full-time positions
+    (including any the other mods add) for Current officers. A file at the same
     path in a mod that loads later replaces the main mod's copy; listing the
     main mod as a dependency makes the launcher load the patch after it.
     """
@@ -435,6 +439,7 @@ def write_patch(out_dir, positions, mods):
         os.path.relpath(OUT_TRIGGERS, MOD_ROOT): gen_triggers(positions),
         os.path.relpath(OUT_CUSTOM_LOC, MOD_ROOT): gen_custom_loc(positions),
         os.path.relpath(OUT_LOC, MOD_ROOT): gen_loc(positions),
+        os.path.relpath(OUT_APPOINT_GUI, MOD_ROOT): appoint.gen_window(game, appoint.job_positions(game, mods)),
     }
     for rel, text in files.items():
         write(os.path.join(out_dir, rel), text)
@@ -473,7 +478,7 @@ def main():
     print(f'{game}\n{len(positions)} court position types')
 
     if args.mod:
-        write_patch(args.patch_dir, positions, args.mod)
+        write_patch(args.patch_dir, game, positions, args.mod)
         return
 
     write(OUT_TRIGGERS, gen_triggers(positions))
