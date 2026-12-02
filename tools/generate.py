@@ -137,19 +137,46 @@ def sort_order(block):
         return 0
 
 
+# Domicile building -> the game concept naming its kind ("Camp Upgrade",
+# "Estate Building"...), shown after the building's name in the breakdown.
+BUILDING_CONCEPT = {}
+# Domicile types whose building concept isn't simply <type>_building.
+DOMICILE_CONCEPT_ALIASES = {'merchant_company': 'company_building'}
+
+
+def game_concepts(game):
+    """Names of the game concepts in the English loc (game_concept_<name>)."""
+    names = set()
+    pat = re.compile(r'^ game_concept_([a-z_]+):', re.M)
+    for path in glob.glob(os.path.join(game, 'localization', 'english', '**', '*.yml'), recursive=True):
+        names.update(pat.findall(open(path, encoding='utf-8-sig').read()))
+    return names
+
+
 def load_positions(game, mods):
     positions = {}
+    buildings, types = joinbonus.domicile_buildings([game] + mods)
+    concepts = game_concepts(game)
+    for b, t in types.items():
+        concept = DOMICILE_CONCEPT_ALIASES.get(t, f'{t}_building')
+        BUILDING_CONCEPT[b] = concept if concept in concepts else 'domicile_building'
     for path in collect_position_files(game, mods):
         for key, op, val in pdx.parse_file(path):
             if op != '=' or not isinstance(val, list):
                 continue
             apt = pdx.get(val, 'aptitude')
-            terms, warnings = joinbonus.extract(apt) if isinstance(apt, list) else ([], [])
+            groups, terms, flags, warnings = (joinbonus.extract(apt) if isinstance(apt, list)
+                                              else ([], [], [], []))
+            for t in terms + flags:
+                kind, ident = t['ident'] or (None, None)
+                t['candidates'] = buildings.get(ident, []) if kind == 'domicile' else []
             positions[key] = {  # later definitions replace earlier ones
                 'key': key,
                 'sort_order': sort_order(val),
                 'source': os.path.relpath(path, os.path.dirname(path) + '/../../..'),
-                'terms': terms,
+                'groups': groups,  # whole terms, summed into the join bonus
+                'terms': terms,    # one per bonus, for the breakdown
+                'flags': flags,
                 'bp': joinbonus.breakpoints(val),
                 'warnings': warnings,
             }
@@ -188,6 +215,8 @@ def gen_triggers(positions):
                        f'\tadvhr_filled_{k}_trigger = yes\n'
                        f'\tOR = {{\n{better}\t}}\n}}\n\n')
         else:
+            if p['flags']:
+                out.append(flag_triggers(p))
             out.append(f'advhr_better_{k}_trigger = {{\n'
                        f'\tadvhr_filled_{k}_trigger = yes\n'
                        f'\tcourt_position:{k} = {{ aptitude:{k} < scope:advhr_recruit.aptitude:{k} }}\n}}\n\n')
@@ -202,6 +231,10 @@ def gen_triggers(positions):
             k = p['key']
             out.append(f'\t\tAND = {{ scope:advhr_recruit = {{ NOT = {{ {jb_value(k)} = 0 }} }} '
                        f'OR = {{ advhr_open_{k}_trigger = yes advhr_filled_{k}_trigger = yes }} }}\n')
+        elif p['flags']:
+            k = p['key']
+            out.append(f'\t\tAND = {{ advhr_jbx_{k}_trigger = yes '
+                       f'OR = {{ advhr_open_{k}_trigger = yes advhr_filled_{k}_trigger = yes }} }}\n')
     out.append('\t}\n}\n\n')
     return ''.join(out)
 
@@ -209,6 +242,25 @@ def gen_triggers(positions):
 # --------------------------------------------------------------------------
 # Join bonuses (see tools/joinbonus.py)
 # --------------------------------------------------------------------------
+
+def flag_triggers(p):
+    """Joining changes something we can't put a number on: per term, whether
+    its conditions hold for you but not for their current employer (gain) or
+    the other way round (loss)."""
+    k = p['key']
+    out = []
+    for i, f in enumerate(p['flags']):
+        mine = joinbonus.flag_condition(f['limits'], mine=True)
+        theirs = joinbonus.flag_condition(f['limits'], mine=False)
+        out.append(f'advhr_jbx_{k}_{i}_gain_trigger = {{\n\tscope:advhr_recruit = {{\n{mine}\n'
+                   f'NOT = {{\n{theirs}\n}}\n\t}}\n}}\n')
+        out.append(f'advhr_jbx_{k}_{i}_loss_trigger = {{\n\tscope:advhr_recruit = {{\n{theirs}\n'
+                   f'NOT = {{\n{mine}\n}}\n\t}}\n}}\n')
+    alts = ''.join(f'\t\tadvhr_jbx_{k}_{i}_{d}_trigger = yes\n'
+                   for i in range(len(p['flags'])) for d in ('gain', 'loss'))
+    out.append(f'advhr_jbx_{k}_trigger = {{\n\tOR = {{\n{alts}\t}}\n}}\n')
+    return ''.join(out)
+
 
 def jb_value(k, i=None):
     return f'advhr_jb_{k}' if i is None else f'advhr_jb_{k}_{i}'
@@ -219,21 +271,30 @@ def gen_values(positions):
            '# Aptitude bonuses that depend on the employer, copied from each position\'s\n'
            '# aptitude formula by tools/joinbonus.py. Evaluated in the recruit\'s scope, with\n'
            '# scope:advhr_employer = you and scope:advhr_recruit = the recruit saved.\n'
-           '# advhr_jb_<position>_<n> = that term with you as employer, minus the same term\n'
-           '# as it applies to the recruit now. advhr_jb_<position> = the sum.\n\n']
+           '# Each value is a copied term with you as employer, minus the same term as it\n'
+           '# applies to the recruit now.\n'
+           '#   advhr_jbg_<position>_<n>  one term (if/else chain); advhr_jb_<position> = their sum\n'
+           '#   advhr_jb_<position>_<n>   one bonus of a term, for the breakdown lines\n\n']
+
+    def diff(name, block):
+        mine = joinbonus.serialize(joinbonus.rewrite(block, mine=True), 2)
+        theirs = joinbonus.serialize(joinbonus.rewrite(block, mine=False), 2)
+        return (f'{name} = {{\n'
+                f'\tadd = {{\n\t\tvalue = 0\n{mine}\t}}\n'
+                f'\tsubtract = {{\n\t\tvalue = 0\n{theirs}\t}}\n}}\n')
+
     for p in positions:
         k = p['key']
         if not p['terms']:
             continue
         out.append(f'# {p["source"]}\n')
+        for j, group in enumerate(p['groups']):
+            out.append(diff(f'advhr_jbg_{k}_{j}', group))
+        total = ''.join(f'\tadd = advhr_jbg_{k}_{j}\n' for j in range(len(p['groups'])))
+        out.append(f'{jb_value(k)} = {{\n\tvalue = 0\n{total}}}\n')
         for i, term in enumerate(p['terms']):
-            mine = joinbonus.serialize(joinbonus.rewrite(term['block'], mine=True), 2)
-            theirs = joinbonus.serialize(joinbonus.rewrite(term['block'], mine=False), 2)
-            out.append(f'{jb_value(k, i)} = {{\n'
-                       f'\tadd = {{\n\t\tvalue = 0\n{mine}\t}}\n'
-                       f'\tsubtract = {{\n\t\tvalue = 0\n{theirs}\t}}\n}}\n')
-        total = ''.join(f'\tadd = {jb_value(k, i)}\n' for i in range(len(p['terms'])))
-        out.append(f'{jb_value(k)} = {{\n\tvalue = 0\n{total}}}\n\n')
+            out.append(diff(jb_value(k, i), term['block']))
+        out.append('\n')
     return ''.join(out)
 
 
@@ -353,6 +414,40 @@ def gen_custom_loc(positions):
             (setup, base + [same], f'advhr_filled_same_{k}')]))
         if p['terms']:
             out.append(join_custom_loc(p))
+        elif p['flags']:
+            out.append(flag_custom_loc(p))
+    return ''.join(out)
+
+
+def label_custom_locs(k, items):
+    """Labels naming the domicile building behind a bonus: the one your
+    domicile (gain) or the recruit's current lord's (loss) actually has."""
+    out = []
+    for i, item in enumerate(items):
+        if not item['candidates']:
+            continue
+        fallback = (SETUP, ['always = yes'], f'advhr_lblfb_{k}_{i}')
+        out.append(custom_loc(f'advhr_lblg_{k}_{i}', [
+            (SETUP, [f'scope:advhr_employer.domicile ?= {{ has_domicile_building = {b} }}'], f'advhr_dbl_{b}')
+            for b in item['candidates']] + [fallback]))
+        out.append(custom_loc(f'advhr_lbll_{k}_{i}', [
+            (SETUP, [f'scope:advhr_recruit = {{ OR = {{ employer.domicile ?= {{ has_domicile_building = {b} }} '
+                     f'liege.domicile ?= {{ has_domicile_building = {b} }} }} }}'], f'advhr_dbl_{b}')
+            for b in item['candidates']] + [fallback]))
+    return ''.join(out)
+
+
+def flag_custom_loc(p):
+    """Positions whose join bonus can't be computed: a marker (Ctrl: a short
+    note) and, in the breakdown, which sources are gained or lost."""
+    k = p['key']
+    out = [custom_loc(f'advhr_sx_{k}', [(SETUP, [f'advhr_jbx_{k}_trigger = yes'], f'advhr_sx_{k}_flag')]),
+           custom_loc(f'advhr_sxc_{k}', [(SETUP, [f'advhr_jbx_{k}_trigger = yes'], f'advhr_sxc_{k}_up')]),
+           label_custom_locs(k, p['flags'])]
+    for i in range(len(p['flags'])):
+        out.append(custom_loc(f'advhr_src_{k}_{i}', [
+            (SETUP, [f'advhr_jbx_{k}_{i}_gain_trigger = yes'], f'advhr_src_gain_{k}_{i}'),
+            (SETUP, [f'advhr_jbx_{k}_{i}_loss_trigger = yes'], f'advhr_src_loss_{k}_{i}')]))
     return ''.join(out)
 
 
@@ -389,6 +484,7 @@ def join_custom_loc(p):
     out.append(custom_loc(f'advhr_sxc_{k}', [
         (SETUP, [f'advhr_jup_{k}_trigger = yes'], f'advhr_sxc_{k}_up'),
         (SETUP, [f'advhr_jdown_{k}_trigger = yes'], f'advhr_sxc_{k}_down')]))
+    out.append(label_custom_locs(k, p['terms']))
     for i in range(len(p['terms'])):
         v = jb_value(k, i)
         out.append(custom_loc(f'advhr_src_{k}_{i}', [
@@ -457,6 +553,10 @@ def gen_loc(positions):
             mine = (f"[GetPlayer.Custom2('advhr_lv_{k}', advhr_recruit.Self)]"
                     f"[Select_CString( IsCtrlDown, GetPlayer.Custom2('advhr_sx_{k}', advhr_recruit.Self), "
                     f"GetPlayer.Custom2('advhr_sxc_{k}', advhr_recruit.Self) )]")
+        elif p['flags']:
+            # Level stays the game's own; only a marker / note is added.
+            mine += (f"[Select_CString( IsCtrlDown, GetPlayer.Custom2('advhr_sx_{k}', advhr_recruit.Self), "
+                     f"GetPlayer.Custom2('advhr_sxc_{k}', advhr_recruit.Self) )]")
         theirs = (f"[advhr_holder.GetShortUIName] "
                   f"([advhr_holder.GetCourtPositionAptitude( GetCourtPositionType('{k}') )])")
         out.append(f' advhr_open_{k}:0 "{bullet}{name}: {mine}"\n')
@@ -483,6 +583,22 @@ def join_loc(positions):
     out += [f' advhr_lv{t}:0 "$aptitude_{LEVEL_NAMES[t]}$"\n' for t in range(5)]
     for p in positions:
         k = p['key']
+        if p['flags']:
+            link_ = f"#TOOLTIP:GAME_TRAIT,{jb_trait(k)},[advhr_recruit.GetID] #L may change#!#! after joining"
+            out.append(f' advhr_sx_{k}_flag:0 " #weak (#!{link_}#weak )#!"\n')
+            out.append(f' advhr_sxc_{k}_up:0 " #TOOLTIP:GAME_TRAIT,{jb_trait(k)},[advhr_recruit.GetID] '
+                       f'@{MARKER_ICON}!#!"\n')
+            name = f"[GetCourtPositionType('{k}').GetName]"
+            body = f'#bold {name} after joining your court#!'
+            body += ''.join(f"[GetPlayer.Custom2('advhr_src_{k}_{i}', {RECRUIT_ARG})]" for i in range(len(p['flags'])))
+            out.append(f' {jb_trait(k)}_character_desc:0 "{body}{NL}{NL}$advhr_jb_footer$"\n')
+            for i, f in enumerate(p['flags']):
+                gain, loss = term_labels(k, i, f)
+                out.append(f' advhr_src_gain_{k}_{i}:0 "{NL}$EFFECT_LIST_BULLET$#P Gains#! {gain}"\n')
+                out.append(f' advhr_src_loss_{k}_{i}:0 "{NL}$EFFECT_LIST_BULLET$#N Loses#! {loss}"\n')
+                if f['candidates']:
+                    out.append(f' advhr_lblfb_{k}_{i}:0 "{desc_text(f)}"\n')
+            continue
         if not p['terms']:
             continue
         now = f"[advhr_recruit.GetCourtPositionAptitude( GetCourtPositionType('{k}') )]"
@@ -506,10 +622,52 @@ def join_loc(positions):
         body += ''.join(f"[GetPlayer.Custom2('advhr_src_{k}_{i}', {RECRUIT_ARG})]" for i in range(len(p['terms'])))
         out.append(f' {jb_trait(k)}_character_desc:0 "{body}{NL}{NL}$advhr_jb_footer$"\n')
         for i, term in enumerate(p['terms']):
-            label = f'${term["descs"][0]}$' if term['descs'] else 'Other'
-            out.append(f' advhr_src_gain_{k}_{i}:0 "{NL}$EFFECT_LIST_BULLET${GAIN_TEXT} {label}"\n')
-            out.append(f' advhr_src_loss_{k}_{i}:0 "{NL}$EFFECT_LIST_BULLET${LOSS_TEXT} {label}"\n')
+            gain, loss = term_labels(k, i, term)
+            out.append(f' advhr_src_gain_{k}_{i}:0 "{NL}$EFFECT_LIST_BULLET${GAIN_TEXT} {gain}"\n')
+            out.append(f' advhr_src_loss_{k}_{i}:0 "{NL}$EFFECT_LIST_BULLET${LOSS_TEXT} {loss}"\n')
+            if term['candidates']:
+                out.append(f' advhr_lblfb_{k}_{i}:0 "{desc_text(term)}"\n')
+    for b in sorted({b for p in positions for t in p['terms'] + p['flags'] for b in t['candidates']}):
+        out.append(f' advhr_dbl_{b}:0 "{building_label(b)}"\n')
     return out
+
+
+def desc_text(term):
+    return f'${term["descs"][0]}$' if term['descs'] else 'Other'
+
+
+def building_label(b):
+    """Linked domicile building name, then its kind as plain text."""
+    concept = BUILDING_CONCEPT.get(b, 'domicile_building')
+    return f'{link_text("domicile_building", b)} $game_concept_{concept}$'
+
+
+def link_text(kind, key):
+    """A link to the game's own tooltip for what grants a bonus."""
+    if kind == 'perk':
+        return f"#TOOLTIP:PERK,{key} #L [GetPerk('{key}').GetName( GetPlayer )]#!#!"
+    if kind == 'dynasty_perk':
+        return f"#TOOLTIP:DYNASTY_PERK,{key} #L [GetDynastyPerk('{key}').GetName]#!#!"
+    if kind == 'building':
+        return f"#TOOLTIP:BUILDING,{key} #L [GetBuildingType('{key}').GetTypeName]#!#!"
+    if kind == 'domicile_building':
+        return f"#TOOLTIP:DOMICILE_BUILDING,{key} #L [GetDomicileBuilding('{key}').GetName]#!#!"
+    return None
+
+
+def term_labels(k, i, term):
+    """Label text for a gained and a lost bonus. A domicile parameter can come
+    from several buildings, so its label is a custom loc that picks the one
+    your domicile (gain) or their employer's (loss) actually has."""
+    if term['candidates']:
+        return (f"[GetPlayer.Custom2('advhr_lblg_{k}_{i}', advhr_recruit.Self)]",
+                f"[GetPlayer.Custom2('advhr_lbll_{k}_{i}', advhr_recruit.Self)]")
+    kind, key = term['ident'] or (None, None)
+    if kind == 'domicile_building':
+        text = building_label(key)
+    else:
+        text = link_text(kind, key) if kind != 'domicile' else None
+    return (text or desc_text(term),) * 2
 
 
 def find_loc(game, key):
@@ -571,7 +729,7 @@ def gen_trait(positions):
             + trait(TRAIT) + '\n' + trait(GUEST_TRAIT) + '\n'
             + '# advhr_jb_<position>: nested breakdown of the join bonus for one position.\n\n'
             + '\n'.join(trait(jb_trait(p['key']), 'advhr_jb_name', 'advhr_jb_desc')
-                        for p in positions if p['terms']))
+                        for p in positions if p['terms'] or p['flags']))
 
 
 def gen_gui(game):

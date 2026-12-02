@@ -150,17 +150,31 @@ def chains(aptitude):
 
 
 def extract(aptitude):
-    """(terms, warnings) for one aptitude block. Each term: {'block', 'descs'}."""
-    terms, warnings = [], []
+    """(groups, lines, flags, warnings) for one aptitude block.
+
+    groups: employer-dependent terms (if/else chains) whose amount can be
+      computed; copied into script values, their sum is the join bonus.
+    lines: the same groups split into one entry per bonus (add block), for the
+      breakdown: {'block', 'descs', 'ident'}. ident names what grants it
+      (domicile parameter, perk, holding building, dynasty perk) if found.
+    flags: {'limits', 'descs'} - used instead when any of the position's terms
+      can't be computed (e.g. a camp building that multiplies the whole score):
+      the report then only marks that joining changes something, by comparing
+      each term's conditions for you and for the recruit's current employer.
+    """
+    out, lines, warnings, groups_used, failed = [], [], [], [], False
     groups = chains(aptitude)
     for i, group in enumerate(groups):
         if not mentions_employer(group):
             continue
+        groups_used.append(group)
         if group[0][0] in SCALING or scales_running_total(group):
-            warnings.append('a term scales the running total; skipped')
+            warnings.append('a term scales the running total; marked only')
+            failed = True
             continue
         if uses_prev_at_root(group):
-            warnings.append('a term uses prev; skipped')
+            warnings.append('a term uses prev; marked only')
+            failed = True
             continue
         # Anything after it that rescales the total would rescale the bonus too.
         # The one case we can follow: "if <recruit-only condition>: multiply by
@@ -168,14 +182,30 @@ def extract(aptitude):
         later = [g for g in groups[i + 1:] if _rescales(g)]
         zeroes = [_zeroing_limit(g) for g in later]
         if any(z is None for z in zeroes):
-            warnings.append('the total is multiplied after a term; skipped')
+            warnings.append('the total is multiplied after a term; marked only')
+            failed = True
             continue
-        for part in split_by_desc(group):
-            if zeroes:
-                part['block'] = [('if', '=', [('limit', '=', [('NOR', '=', [x for z in zeroes for x in z])])]
-                                  + part['block'])]
-            terms.append(part)
-    return terms, warnings
+        if zeroes:
+            group = [('if', '=', [('limit', '=', [('NOR', '=', [x for z in zeroes for x in z])])] + group)]
+        out.append(group)
+        lines += split_by_add(group)
+    if not failed:
+        return out, lines, [], warnings
+    flags = []
+    for group in groups_used:
+        limits = [pdx.get(v, 'limit') for k, _, v in group if k in ('if', 'else_if') and isinstance(v, list)]
+        limits = [lim for lim in limits if isinstance(lim, list) and mentions_employer(lim)]
+        if limits:
+            flags.append({'limits': limits, 'descs': descs(group), 'ident': _ident(limits[::-1])})
+        else:
+            warnings.append('a term has no employer condition to compare; ignored')
+    return [], [], flags, warnings
+
+
+def flag_condition(limits, mine):
+    """Trigger text (in the recruit's scope): any of the term's conditions holds."""
+    alts = ''.join('AND = {\n' + serialize(rewrite(lim, mine), 1) + '}\n' for lim in limits)
+    return 'OR = {\n' + alts + '}'
 
 
 def _zeroing_limit(group):
@@ -208,39 +238,132 @@ def _rescales(group):
     return inner(group)
 
 
-def split_by_desc(block):
-    """One term per desc (source label) in the block, so each report line is
-    labelled by the bonus that actually applies (a friend / best friend /
-    soulmate chain is three lines, not one labelled with the first).
+def split_by_add(group):
+    """One line per bonus (add/subtract block) in a term, so the breakdown can
+    name the bonus that actually applies (friend / best friend / soulmate are
+    three lines; so are the six levels of an estate upgrade).
 
-    Each copy keeps the whole if/else structure but only the add/subtract
-    blocks carrying that desc; adds without a desc go with the first one. The
-    copies sum to the original, since aptitude terms are plain additions."""
-    labels = descs(block)
-    if len(labels) <= 1:
-        return [{'block': block, 'descs': labels}]
-    return [{'block': _keep_desc(block, d, d == labels[0]), 'descs': [d]} for d in labels]
+    Each copy keeps the whole if/else structure but only one add block, so
+    exactly the same conditions decide it; the copies sum to the original."""
+    count = _count_adds(group)
+    lines = []
+    for target in range(count):
+        state = {'n': 0, 'limits': None}
+        block = _keep_add(group, target, state, [])
+        add = state['add']
+        own = pdx.get(add[2], 'desc') if isinstance(add[2], list) else None
+        labels = [own] if own else descs(group)[:1]
+        ident = _ident(state['limits'][::-1])
+        if ident is None and isinstance(add[2], list):
+            inside = _all_idents(add[2])  # only if the add itself names one thing
+            ident = inside[0] if len(inside) == 1 else None
+        lines.append({'block': block, 'descs': labels, 'ident': ident})
+    return lines
 
 
-def _keep_desc(block, label, is_default):
-    out = []
-    for key, op, val in block:
-        if key in ('add', 'subtract'):
-            own = pdx.get(val, 'desc') if isinstance(val, list) else None
-            if own is not None:
-                keep = own == label
-            elif isinstance(val, list) and descs(val):
-                out.append((key, op, _keep_desc(val, label, is_default)))
-                continue
-            else:
-                keep = is_default
-            if keep:
-                out.append((key, op, val))
+def _all_idents(block):
+    found = []
+    for key, _, val in block:
+        if key in IDENT_KEYS and isinstance(val, str) and (IDENT_KEYS[key], val) not in found:
+            found.append((IDENT_KEYS[key], val))
+        elif isinstance(val, list):
+            found += [f for f in _all_idents(val) if f not in found]
+    return found
+
+
+def _is_bonus(key, val):
+    """An add/subtract that is one bonus (not a wrapper around several)."""
+    if key not in ('add', 'subtract'):
+        return False
+    if not isinstance(val, list):
+        return True
+    return pdx.get(val, 'desc') is not None or not descs(val)
+
+
+def _count_adds(block):
+    n = 0
+    for key, _, val in block:
+        if _is_bonus(key, val):
+            n += 1
         elif isinstance(val, list) and key != 'limit':
-            out.append((key, op, _keep_desc(val, label, is_default)))
+            n += _count_adds(val)
+    return n
+
+
+def _keep_add(block, target, state, limits):
+    """Copy of block keeping only bonus number `target`; records its enclosing
+    limits (outermost first) and the add itself in state."""
+    out = []
+    here = limits + [v for k, _, v in block if k == 'limit' and isinstance(v, list)]
+    for key, op, val in block:
+        if _is_bonus(key, val):
+            if state['n'] == target:
+                out.append((key, op, val))
+                state['limits'] = here
+                state['add'] = (key, op, val)
+            state['n'] += 1
+        elif isinstance(val, list) and key != 'limit':
+            out.append((key, op, _keep_add(val, target, state, here)))
         else:
             out.append((key, op, val))
     return out
+
+
+IDENT_KEYS = {
+    'has_domicile_parameter': 'domicile',
+    'has_domicile_building': 'domicile_building',
+    'has_domicile_building_or_higher': 'domicile_building',
+    'has_perk': 'perk',
+    'has_building_or_higher': 'building',
+    'has_building': 'building',
+    'has_dynasty_perk': 'dynasty_perk',
+}
+
+
+def _ident(blocks):
+    """(kind, key) of the first thing that grants the bonus, searching the
+    given blocks in order (innermost condition first), or None."""
+    for block in blocks:
+        found = _find_ident(block)
+        if found:
+            return found
+    return None
+
+
+def _find_ident(block):
+    for key, _, val in block:
+        if key in IDENT_KEYS and isinstance(val, str):
+            return IDENT_KEYS[key], val
+        if isinstance(val, list):
+            found = _find_ident(val)
+            if found:
+                return found
+    return None
+
+
+def domicile_buildings(game_dirs):
+    """(domicile parameter -> buildings that grant it, building -> its domicile
+    type), from common/domiciles/buildings."""
+    import glob
+    import os
+    files = {}
+    for root in game_dirs:
+        for path in glob.glob(os.path.join(root, 'common', 'domiciles', 'buildings', '*.txt')):
+            files[os.path.basename(path)] = path
+    out, types = {}, {}
+    for name in sorted(files):
+        for key, op, val in pdx.parse_file(files[name]):
+            if not isinstance(val, list):
+                continue
+            allowed = pdx.get(val, 'allowed_domicile_types')
+            if isinstance(allowed, list) and allowed and allowed[0][0]:
+                types[key] = allowed[0][0]
+            params = pdx.get(val, 'parameters')
+            if isinstance(params, list):
+                for param, _, v in params:
+                    if v == 'yes':
+                        out.setdefault(param, []).append(key)
+    return out, types
 
 
 def serialize(block, indent=1):

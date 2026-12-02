@@ -800,6 +800,24 @@ advhr_jb_master_bard_camp_officer = {
 	}
 }
 
+advhr_jb_stooge_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_stooge_camp_officer_character_desc
+		}
+	}
+}
+
 advhr_jb_master_of_arms_camp_officer = {
 	category = lifestyle
 	shown_in_encyclopedia = no

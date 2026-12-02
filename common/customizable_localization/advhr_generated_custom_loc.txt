@@ -523,6 +523,48 @@ advhr_sxc_minister_bureaucrat_court_position = {
 		localization_key = advhr_empty
 	}
 }
+advhr_lblg_minister_bureaucrat_court_position_7 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_minister_office_01 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_minister_office_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_minister_bureaucrat_court_position_7
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_minister_bureaucrat_court_position_7 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_minister_office_01 } liege.domicile ?= { has_domicile_building = east_asian_estate_minister_office_01 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_minister_office_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_minister_bureaucrat_court_position_7
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
 advhr_src_minister_bureaucrat_court_position_0 = {
 	type = character
 	text = {
@@ -1577,6 +1619,818 @@ advhr_sxc_court_physician_court_position = {
 		localization_key = advhr_empty
 	}
 }
+advhr_lblg_court_physician_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = barber_tent_surgeons_tools }
+		}
+		localization_key = advhr_dbl_barber_tent_surgeons_tools
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_physician_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = barber_tent_surgeons_tools } liege.domicile ?= { has_domicile_building = barber_tent_surgeons_tools } } }
+		}
+		localization_key = advhr_dbl_barber_tent_surgeons_tools
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_physician_court_position_1 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = merchant_company_infirmary_05 }
+		}
+		localization_key = advhr_dbl_merchant_company_infirmary_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = merchant_company_infirmary_06 }
+		}
+		localization_key = advhr_dbl_merchant_company_infirmary_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_physician_court_position_1 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = merchant_company_infirmary_05 } liege.domicile ?= { has_domicile_building = merchant_company_infirmary_05 } } }
+		}
+		localization_key = advhr_dbl_merchant_company_infirmary_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = merchant_company_infirmary_06 } liege.domicile ?= { has_domicile_building = merchant_company_infirmary_06 } } }
+		}
+		localization_key = advhr_dbl_merchant_company_infirmary_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_physician_court_position_2 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = merchant_company_infirmary_04 }
+		}
+		localization_key = advhr_dbl_merchant_company_infirmary_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_2
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_physician_court_position_2 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = merchant_company_infirmary_04 } liege.domicile ?= { has_domicile_building = merchant_company_infirmary_04 } } }
+		}
+		localization_key = advhr_dbl_merchant_company_infirmary_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_2
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_physician_court_position_3 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = merchant_company_infirmary_03 }
+		}
+		localization_key = advhr_dbl_merchant_company_infirmary_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_3
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_physician_court_position_3 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = merchant_company_infirmary_03 } liege.domicile ?= { has_domicile_building = merchant_company_infirmary_03 } } }
+		}
+		localization_key = advhr_dbl_merchant_company_infirmary_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_3
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_physician_court_position_4 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = merchant_company_infirmary_02 }
+		}
+		localization_key = advhr_dbl_merchant_company_infirmary_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_4
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_physician_court_position_4 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = merchant_company_infirmary_02 } liege.domicile ?= { has_domicile_building = merchant_company_infirmary_02 } } }
+		}
+		localization_key = advhr_dbl_merchant_company_infirmary_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_4
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_physician_court_position_5 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = merchant_company_infirmary_01 }
+		}
+		localization_key = advhr_dbl_merchant_company_infirmary_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_5
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_physician_court_position_5 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = merchant_company_infirmary_01 } liege.domicile ?= { has_domicile_building = merchant_company_infirmary_01 } } }
+		}
+		localization_key = advhr_dbl_merchant_company_infirmary_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_5
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_physician_court_position_6 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_health_01 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_health_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = library_01 }
+		}
+		localization_key = advhr_dbl_library_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = physician_yurt_01 }
+		}
+		localization_key = advhr_dbl_physician_yurt_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_medicine_house_01 }
+		}
+		localization_key = advhr_dbl_japanese_medicine_house_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = cloister_01 }
+		}
+		localization_key = advhr_dbl_cloister_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_6
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_physician_court_position_6 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_health_01 } liege.domicile ?= { has_domicile_building = east_asian_estate_health_01 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_health_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = library_01 } liege.domicile ?= { has_domicile_building = library_01 } } }
+		}
+		localization_key = advhr_dbl_library_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = physician_yurt_01 } liege.domicile ?= { has_domicile_building = physician_yurt_01 } } }
+		}
+		localization_key = advhr_dbl_physician_yurt_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_medicine_house_01 } liege.domicile ?= { has_domicile_building = japanese_medicine_house_01 } } }
+		}
+		localization_key = advhr_dbl_japanese_medicine_house_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = cloister_01 } liege.domicile ?= { has_domicile_building = cloister_01 } } }
+		}
+		localization_key = advhr_dbl_cloister_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_6
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_physician_court_position_7 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_health_02 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_health_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = library_02 }
+		}
+		localization_key = advhr_dbl_library_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = physician_yurt_02 }
+		}
+		localization_key = advhr_dbl_physician_yurt_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_medicine_house_02 }
+		}
+		localization_key = advhr_dbl_japanese_medicine_house_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = cloister_02 }
+		}
+		localization_key = advhr_dbl_cloister_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_7
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_physician_court_position_7 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_health_02 } liege.domicile ?= { has_domicile_building = east_asian_estate_health_02 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_health_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = library_02 } liege.domicile ?= { has_domicile_building = library_02 } } }
+		}
+		localization_key = advhr_dbl_library_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = physician_yurt_02 } liege.domicile ?= { has_domicile_building = physician_yurt_02 } } }
+		}
+		localization_key = advhr_dbl_physician_yurt_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_medicine_house_02 } liege.domicile ?= { has_domicile_building = japanese_medicine_house_02 } } }
+		}
+		localization_key = advhr_dbl_japanese_medicine_house_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = cloister_02 } liege.domicile ?= { has_domicile_building = cloister_02 } } }
+		}
+		localization_key = advhr_dbl_cloister_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_7
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_physician_court_position_8 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_health_03 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_health_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = library_observatory_03 }
+		}
+		localization_key = advhr_dbl_library_observatory_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = library_education_03 }
+		}
+		localization_key = advhr_dbl_library_education_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = physician_yurt_03 }
+		}
+		localization_key = advhr_dbl_physician_yurt_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_medicine_house_03 }
+		}
+		localization_key = advhr_dbl_japanese_medicine_house_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = cloister_03 }
+		}
+		localization_key = advhr_dbl_cloister_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_8
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_physician_court_position_8 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_health_03 } liege.domicile ?= { has_domicile_building = east_asian_estate_health_03 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_health_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = library_observatory_03 } liege.domicile ?= { has_domicile_building = library_observatory_03 } } }
+		}
+		localization_key = advhr_dbl_library_observatory_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = library_education_03 } liege.domicile ?= { has_domicile_building = library_education_03 } } }
+		}
+		localization_key = advhr_dbl_library_education_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = physician_yurt_03 } liege.domicile ?= { has_domicile_building = physician_yurt_03 } } }
+		}
+		localization_key = advhr_dbl_physician_yurt_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_medicine_house_03 } liege.domicile ?= { has_domicile_building = japanese_medicine_house_03 } } }
+		}
+		localization_key = advhr_dbl_japanese_medicine_house_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = cloister_03 } liege.domicile ?= { has_domicile_building = cloister_03 } } }
+		}
+		localization_key = advhr_dbl_cloister_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_8
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_physician_court_position_9 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_health_04 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_health_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = library_observatory_04 }
+		}
+		localization_key = advhr_dbl_library_observatory_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = library_education_04 }
+		}
+		localization_key = advhr_dbl_library_education_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = physician_yurt_04 }
+		}
+		localization_key = advhr_dbl_physician_yurt_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_medicine_house_04 }
+		}
+		localization_key = advhr_dbl_japanese_medicine_house_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_9
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_physician_court_position_9 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_health_04 } liege.domicile ?= { has_domicile_building = east_asian_estate_health_04 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_health_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = library_observatory_04 } liege.domicile ?= { has_domicile_building = library_observatory_04 } } }
+		}
+		localization_key = advhr_dbl_library_observatory_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = library_education_04 } liege.domicile ?= { has_domicile_building = library_education_04 } } }
+		}
+		localization_key = advhr_dbl_library_education_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = physician_yurt_04 } liege.domicile ?= { has_domicile_building = physician_yurt_04 } } }
+		}
+		localization_key = advhr_dbl_physician_yurt_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_medicine_house_04 } liege.domicile ?= { has_domicile_building = japanese_medicine_house_04 } } }
+		}
+		localization_key = advhr_dbl_japanese_medicine_house_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_9
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_physician_court_position_10 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_health_05 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_health_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = physician_yurt_05 }
+		}
+		localization_key = advhr_dbl_physician_yurt_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_medicine_house_05 }
+		}
+		localization_key = advhr_dbl_japanese_medicine_house_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_10
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_physician_court_position_10 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_health_05 } liege.domicile ?= { has_domicile_building = east_asian_estate_health_05 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_health_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = physician_yurt_05 } liege.domicile ?= { has_domicile_building = physician_yurt_05 } } }
+		}
+		localization_key = advhr_dbl_physician_yurt_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_medicine_house_05 } liege.domicile ?= { has_domicile_building = japanese_medicine_house_05 } } }
+		}
+		localization_key = advhr_dbl_japanese_medicine_house_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_10
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_physician_court_position_11 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_health_06 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_health_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = physician_yurt_06 }
+		}
+		localization_key = advhr_dbl_physician_yurt_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_medicine_house_06 }
+		}
+		localization_key = advhr_dbl_japanese_medicine_house_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_11
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_physician_court_position_11 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_health_06 } liege.domicile ?= { has_domicile_building = east_asian_estate_health_06 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_health_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = physician_yurt_06 } liege.domicile ?= { has_domicile_building = physician_yurt_06 } } }
+		}
+		localization_key = advhr_dbl_physician_yurt_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_medicine_house_06 } liege.domicile ?= { has_domicile_building = japanese_medicine_house_06 } } }
+		}
+		localization_key = advhr_dbl_japanese_medicine_house_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_physician_court_position_11
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
 advhr_src_court_physician_court_position_0 = {
 	type = character
 	text = {
@@ -1739,6 +2593,111 @@ advhr_src_court_physician_court_position_7 = {
 			scope:advhr_recruit = { advhr_jb_court_physician_court_position_7 < 0 }
 		}
 		localization_key = advhr_src_loss_court_physician_court_position_7
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_court_physician_court_position_8 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_physician_court_position_8 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_physician_court_position_8 > 0 }
+		}
+		localization_key = advhr_src_gain_court_physician_court_position_8
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_physician_court_position_8 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_physician_court_position_8 < 0 }
+		}
+		localization_key = advhr_src_loss_court_physician_court_position_8
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_court_physician_court_position_9 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_physician_court_position_9 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_physician_court_position_9 > 0 }
+		}
+		localization_key = advhr_src_gain_court_physician_court_position_9
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_physician_court_position_9 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_physician_court_position_9 < 0 }
+		}
+		localization_key = advhr_src_loss_court_physician_court_position_9
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_court_physician_court_position_10 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_physician_court_position_10 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_physician_court_position_10 > 0 }
+		}
+		localization_key = advhr_src_gain_court_physician_court_position_10
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_physician_court_position_10 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_physician_court_position_10 < 0 }
+		}
+		localization_key = advhr_src_loss_court_physician_court_position_10
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_court_physician_court_position_11 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_physician_court_position_11 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_physician_court_position_11 > 0 }
+		}
+		localization_key = advhr_src_gain_court_physician_court_position_11
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_physician_court_position_11 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_physician_court_position_11 < 0 }
+		}
+		localization_key = advhr_src_loss_court_physician_court_position_11
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_court_physician_court_position_12 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_physician_court_position_12 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_physician_court_position_12 > 0 }
+		}
+		localization_key = advhr_src_gain_court_physician_court_position_12
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_physician_court_position_12 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_physician_court_position_12 < 0 }
+		}
+		localization_key = advhr_src_loss_court_physician_court_position_12
 	}
 	text = {
 		fallback = yes
@@ -2005,6 +2964,104 @@ advhr_sxc_partner_court_position = {
 			advhr_jdown_partner_court_position_trigger = yes
 		}
 		localization_key = advhr_sxc_partner_court_position_down
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_partner_court_position_1 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = merchant_company_study_05_stewardship }
+		}
+		localization_key = advhr_dbl_merchant_company_study_05_stewardship
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = merchant_company_study_06_stewardship }
+		}
+		localization_key = advhr_dbl_merchant_company_study_06_stewardship
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_partner_court_position_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_partner_court_position_1 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = merchant_company_study_05_stewardship } liege.domicile ?= { has_domicile_building = merchant_company_study_05_stewardship } } }
+		}
+		localization_key = advhr_dbl_merchant_company_study_05_stewardship
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = merchant_company_study_06_stewardship } liege.domicile ?= { has_domicile_building = merchant_company_study_06_stewardship } } }
+		}
+		localization_key = advhr_dbl_merchant_company_study_06_stewardship
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_partner_court_position_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_partner_court_position_2 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = merchant_company_study_04_stewardship }
+		}
+		localization_key = advhr_dbl_merchant_company_study_04_stewardship
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_partner_court_position_2
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_partner_court_position_2 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = merchant_company_study_04_stewardship } liege.domicile ?= { has_domicile_building = merchant_company_study_04_stewardship } } }
+		}
+		localization_key = advhr_dbl_merchant_company_study_04_stewardship
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_partner_court_position_2
 	}
 	text = {
 		fallback = yes
@@ -3412,6 +4469,160 @@ advhr_sxc_antiquarian_court_position = {
 		localization_key = advhr_empty
 	}
 }
+advhr_lblg_antiquarian_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_cabinet_of_curiosities_02 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_cabinet_of_curiosities_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_cabinet_of_curiosities_03 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_cabinet_of_curiosities_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_workshop_carpenter_06 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_workshop_carpenter_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = cabinet_of_curiosities_02 }
+		}
+		localization_key = advhr_dbl_cabinet_of_curiosities_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = cabinet_of_curiosities_03 }
+		}
+		localization_key = advhr_dbl_cabinet_of_curiosities_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = workshop_carpenter_06 }
+		}
+		localization_key = advhr_dbl_workshop_carpenter_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = church_treasury_01 }
+		}
+		localization_key = advhr_dbl_church_treasury_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = church_treasury_02 }
+		}
+		localization_key = advhr_dbl_church_treasury_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = church_treasury_03 }
+		}
+		localization_key = advhr_dbl_church_treasury_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_antiquarian_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_antiquarian_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_cabinet_of_curiosities_02 } liege.domicile ?= { has_domicile_building = east_asian_estate_cabinet_of_curiosities_02 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_cabinet_of_curiosities_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_cabinet_of_curiosities_03 } liege.domicile ?= { has_domicile_building = east_asian_estate_cabinet_of_curiosities_03 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_cabinet_of_curiosities_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_workshop_carpenter_06 } liege.domicile ?= { has_domicile_building = east_asian_estate_workshop_carpenter_06 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_workshop_carpenter_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = cabinet_of_curiosities_02 } liege.domicile ?= { has_domicile_building = cabinet_of_curiosities_02 } } }
+		}
+		localization_key = advhr_dbl_cabinet_of_curiosities_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = cabinet_of_curiosities_03 } liege.domicile ?= { has_domicile_building = cabinet_of_curiosities_03 } } }
+		}
+		localization_key = advhr_dbl_cabinet_of_curiosities_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = workshop_carpenter_06 } liege.domicile ?= { has_domicile_building = workshop_carpenter_06 } } }
+		}
+		localization_key = advhr_dbl_workshop_carpenter_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = church_treasury_01 } liege.domicile ?= { has_domicile_building = church_treasury_01 } } }
+		}
+		localization_key = advhr_dbl_church_treasury_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = church_treasury_02 } liege.domicile ?= { has_domicile_building = church_treasury_02 } } }
+		}
+		localization_key = advhr_dbl_church_treasury_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = church_treasury_03 } liege.domicile ?= { has_domicile_building = church_treasury_03 } } }
+		}
+		localization_key = advhr_dbl_church_treasury_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_antiquarian_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
 advhr_src_antiquarian_court_position_0 = {
 	type = character
 	text = {
@@ -4007,6 +5218,482 @@ advhr_sxc_court_tutor_court_position = {
 		localization_key = advhr_empty
 	}
 }
+advhr_lblg_court_tutor_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = wet_nurse_yurt_06 }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_schoolhouse_06 }
+		}
+		localization_key = advhr_dbl_japanese_schoolhouse_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_tutor_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_tutor_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = wet_nurse_yurt_06 } liege.domicile ?= { has_domicile_building = wet_nurse_yurt_06 } } }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_schoolhouse_06 } liege.domicile ?= { has_domicile_building = japanese_schoolhouse_06 } } }
+		}
+		localization_key = advhr_dbl_japanese_schoolhouse_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_tutor_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_tutor_court_position_1 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = wet_nurse_yurt_05 }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_schoolhouse_05 }
+		}
+		localization_key = advhr_dbl_japanese_schoolhouse_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_tutor_court_position_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_tutor_court_position_1 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = wet_nurse_yurt_05 } liege.domicile ?= { has_domicile_building = wet_nurse_yurt_05 } } }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_schoolhouse_05 } liege.domicile ?= { has_domicile_building = japanese_schoolhouse_05 } } }
+		}
+		localization_key = advhr_dbl_japanese_schoolhouse_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_tutor_court_position_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_tutor_court_position_2 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_library_education_04 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_library_education_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_history_school_04 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_history_school_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = library_education_04 }
+		}
+		localization_key = advhr_dbl_library_education_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = wet_nurse_yurt_04 }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_schoolhouse_04 }
+		}
+		localization_key = advhr_dbl_japanese_schoolhouse_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_tutor_court_position_2
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_tutor_court_position_2 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_library_education_04 } liege.domicile ?= { has_domicile_building = east_asian_estate_library_education_04 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_library_education_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_history_school_04 } liege.domicile ?= { has_domicile_building = east_asian_estate_history_school_04 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_history_school_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = library_education_04 } liege.domicile ?= { has_domicile_building = library_education_04 } } }
+		}
+		localization_key = advhr_dbl_library_education_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = wet_nurse_yurt_04 } liege.domicile ?= { has_domicile_building = wet_nurse_yurt_04 } } }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_schoolhouse_04 } liege.domicile ?= { has_domicile_building = japanese_schoolhouse_04 } } }
+		}
+		localization_key = advhr_dbl_japanese_schoolhouse_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_tutor_court_position_2
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_tutor_court_position_3 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_library_education_03 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_library_education_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_history_school_03 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_history_school_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = wet_nurse_yurt_03 }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_schoolhouse_03 }
+		}
+		localization_key = advhr_dbl_japanese_schoolhouse_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_tutor_court_position_3
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_tutor_court_position_3 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_library_education_03 } liege.domicile ?= { has_domicile_building = east_asian_estate_library_education_03 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_library_education_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_history_school_03 } liege.domicile ?= { has_domicile_building = east_asian_estate_history_school_03 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_history_school_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = wet_nurse_yurt_03 } liege.domicile ?= { has_domicile_building = wet_nurse_yurt_03 } } }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_schoolhouse_03 } liege.domicile ?= { has_domicile_building = japanese_schoolhouse_03 } } }
+		}
+		localization_key = advhr_dbl_japanese_schoolhouse_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_tutor_court_position_3
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_tutor_court_position_4 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_library_02 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_library_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_history_school_02 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_history_school_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = library_education_03 }
+		}
+		localization_key = advhr_dbl_library_education_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = wet_nurse_yurt_02 }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_schoolhouse_02 }
+		}
+		localization_key = advhr_dbl_japanese_schoolhouse_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_tutor_court_position_4
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_tutor_court_position_4 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_library_02 } liege.domicile ?= { has_domicile_building = east_asian_estate_library_02 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_library_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_history_school_02 } liege.domicile ?= { has_domicile_building = east_asian_estate_history_school_02 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_history_school_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = library_education_03 } liege.domicile ?= { has_domicile_building = library_education_03 } } }
+		}
+		localization_key = advhr_dbl_library_education_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = wet_nurse_yurt_02 } liege.domicile ?= { has_domicile_building = wet_nurse_yurt_02 } } }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_schoolhouse_02 } liege.domicile ?= { has_domicile_building = japanese_schoolhouse_02 } } }
+		}
+		localization_key = advhr_dbl_japanese_schoolhouse_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_tutor_court_position_4
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_tutor_court_position_5 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_library_01 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_library_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_history_school_01 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_history_school_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = wet_nurse_yurt_01 }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_schoolhouse_01 }
+		}
+		localization_key = advhr_dbl_japanese_schoolhouse_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_tutor_court_position_5
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_tutor_court_position_5 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_library_01 } liege.domicile ?= { has_domicile_building = east_asian_estate_library_01 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_library_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_history_school_01 } liege.domicile ?= { has_domicile_building = east_asian_estate_history_school_01 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_history_school_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = wet_nurse_yurt_01 } liege.domicile ?= { has_domicile_building = wet_nurse_yurt_01 } } }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_schoolhouse_01 } liege.domicile ?= { has_domicile_building = japanese_schoolhouse_01 } } }
+		}
+		localization_key = advhr_dbl_japanese_schoolhouse_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_tutor_court_position_5
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
 advhr_src_court_tutor_court_position_0 = {
 	type = character
 	text = {
@@ -4043,6 +5730,111 @@ advhr_src_court_tutor_court_position_1 = {
 			scope:advhr_recruit = { advhr_jb_court_tutor_court_position_1 < 0 }
 		}
 		localization_key = advhr_src_loss_court_tutor_court_position_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_court_tutor_court_position_2 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_tutor_court_position_2 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_tutor_court_position_2 > 0 }
+		}
+		localization_key = advhr_src_gain_court_tutor_court_position_2
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_tutor_court_position_2 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_tutor_court_position_2 < 0 }
+		}
+		localization_key = advhr_src_loss_court_tutor_court_position_2
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_court_tutor_court_position_3 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_tutor_court_position_3 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_tutor_court_position_3 > 0 }
+		}
+		localization_key = advhr_src_gain_court_tutor_court_position_3
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_tutor_court_position_3 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_tutor_court_position_3 < 0 }
+		}
+		localization_key = advhr_src_loss_court_tutor_court_position_3
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_court_tutor_court_position_4 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_tutor_court_position_4 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_tutor_court_position_4 > 0 }
+		}
+		localization_key = advhr_src_gain_court_tutor_court_position_4
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_tutor_court_position_4 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_tutor_court_position_4 < 0 }
+		}
+		localization_key = advhr_src_loss_court_tutor_court_position_4
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_court_tutor_court_position_5 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_tutor_court_position_5 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_tutor_court_position_5 > 0 }
+		}
+		localization_key = advhr_src_gain_court_tutor_court_position_5
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_tutor_court_position_5 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_tutor_court_position_5 < 0 }
+		}
+		localization_key = advhr_src_loss_court_tutor_court_position_5
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_court_tutor_court_position_6 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_tutor_court_position_6 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_tutor_court_position_6 > 0 }
+		}
+		localization_key = advhr_src_gain_court_tutor_court_position_6
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_tutor_court_position_6 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_tutor_court_position_6 < 0 }
+		}
+		localization_key = advhr_src_loss_court_tutor_court_position_6
 	}
 	text = {
 		fallback = yes
@@ -4315,6 +6107,258 @@ advhr_sxc_wet_nurse_court_position = {
 		localization_key = advhr_empty
 	}
 }
+advhr_lblg_wet_nurse_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = wet_nurse_yurt_06 }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_wet_nurse_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_wet_nurse_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = wet_nurse_yurt_06 } liege.domicile ?= { has_domicile_building = wet_nurse_yurt_06 } } }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_wet_nurse_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_wet_nurse_court_position_1 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = wet_nurse_yurt_05 }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_wet_nurse_court_position_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_wet_nurse_court_position_1 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = wet_nurse_yurt_05 } liege.domicile ?= { has_domicile_building = wet_nurse_yurt_05 } } }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_wet_nurse_court_position_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_wet_nurse_court_position_2 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = wet_nurse_yurt_04 }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_wet_nurse_court_position_2
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_wet_nurse_court_position_2 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = wet_nurse_yurt_04 } liege.domicile ?= { has_domicile_building = wet_nurse_yurt_04 } } }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_wet_nurse_court_position_2
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_wet_nurse_court_position_3 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = wet_nurse_yurt_03 }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_wet_nurse_court_position_3
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_wet_nurse_court_position_3 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = wet_nurse_yurt_03 } liege.domicile ?= { has_domicile_building = wet_nurse_yurt_03 } } }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_wet_nurse_court_position_3
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_wet_nurse_court_position_4 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = wet_nurse_yurt_02 }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_wet_nurse_court_position_4
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_wet_nurse_court_position_4 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = wet_nurse_yurt_02 } liege.domicile ?= { has_domicile_building = wet_nurse_yurt_02 } } }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_wet_nurse_court_position_4
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_wet_nurse_court_position_5 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = wet_nurse_yurt_01 }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_wet_nurse_court_position_5
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_wet_nurse_court_position_5 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = wet_nurse_yurt_01 } liege.domicile ?= { has_domicile_building = wet_nurse_yurt_01 } } }
+		}
+		localization_key = advhr_dbl_wet_nurse_yurt_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_wet_nurse_court_position_5
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
 advhr_src_wet_nurse_court_position_0 = {
 	type = character
 	text = {
@@ -4330,6 +6374,111 @@ advhr_src_wet_nurse_court_position_0 = {
 			scope:advhr_recruit = { advhr_jb_wet_nurse_court_position_0 < 0 }
 		}
 		localization_key = advhr_src_loss_wet_nurse_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_wet_nurse_court_position_1 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_wet_nurse_court_position_1 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_wet_nurse_court_position_1 > 0 }
+		}
+		localization_key = advhr_src_gain_wet_nurse_court_position_1
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_wet_nurse_court_position_1 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_wet_nurse_court_position_1 < 0 }
+		}
+		localization_key = advhr_src_loss_wet_nurse_court_position_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_wet_nurse_court_position_2 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_wet_nurse_court_position_2 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_wet_nurse_court_position_2 > 0 }
+		}
+		localization_key = advhr_src_gain_wet_nurse_court_position_2
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_wet_nurse_court_position_2 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_wet_nurse_court_position_2 < 0 }
+		}
+		localization_key = advhr_src_loss_wet_nurse_court_position_2
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_wet_nurse_court_position_3 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_wet_nurse_court_position_3 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_wet_nurse_court_position_3 > 0 }
+		}
+		localization_key = advhr_src_gain_wet_nurse_court_position_3
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_wet_nurse_court_position_3 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_wet_nurse_court_position_3 < 0 }
+		}
+		localization_key = advhr_src_loss_wet_nurse_court_position_3
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_wet_nurse_court_position_4 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_wet_nurse_court_position_4 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_wet_nurse_court_position_4 > 0 }
+		}
+		localization_key = advhr_src_gain_wet_nurse_court_position_4
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_wet_nurse_court_position_4 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_wet_nurse_court_position_4 < 0 }
+		}
+		localization_key = advhr_src_loss_wet_nurse_court_position_4
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_wet_nurse_court_position_5 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_wet_nurse_court_position_5 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_wet_nurse_court_position_5 > 0 }
+		}
+		localization_key = advhr_src_gain_wet_nurse_court_position_5
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_wet_nurse_court_position_5 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_wet_nurse_court_position_5 < 0 }
+		}
+		localization_key = advhr_src_loss_wet_nurse_court_position_5
 	}
 	text = {
 		fallback = yes
@@ -4596,6 +6745,62 @@ advhr_sxc_charioteer_court_position = {
 			advhr_jdown_charioteer_court_position_trigger = yes
 		}
 		localization_key = advhr_sxc_charioteer_court_position_down
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_charioteer_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = stable_chariot_05 }
+		}
+		localization_key = advhr_dbl_stable_chariot_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = stable_chariot_06 }
+		}
+		localization_key = advhr_dbl_stable_chariot_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_charioteer_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_charioteer_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = stable_chariot_05 } liege.domicile ?= { has_domicile_building = stable_chariot_05 } } }
+		}
+		localization_key = advhr_dbl_stable_chariot_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = stable_chariot_06 } liege.domicile ?= { has_domicile_building = stable_chariot_06 } } }
+		}
+		localization_key = advhr_dbl_stable_chariot_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_charioteer_court_position_0
 	}
 	text = {
 		fallback = yes
@@ -5424,6 +7629,90 @@ advhr_sxc_master_of_horse_court_position = {
 		localization_key = advhr_empty
 	}
 }
+advhr_lblg_master_of_horse_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_stable_grand_05 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_stable_grand_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_stable_grand_06 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_stable_grand_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = stable_grand_05 }
+		}
+		localization_key = advhr_dbl_stable_grand_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = stable_grand_06 }
+		}
+		localization_key = advhr_dbl_stable_grand_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_master_of_horse_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_master_of_horse_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_stable_grand_05 } liege.domicile ?= { has_domicile_building = east_asian_estate_stable_grand_05 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_stable_grand_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_stable_grand_06 } liege.domicile ?= { has_domicile_building = east_asian_estate_stable_grand_06 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_stable_grand_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = stable_grand_05 } liege.domicile ?= { has_domicile_building = stable_grand_05 } } }
+		}
+		localization_key = advhr_dbl_stable_grand_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = stable_grand_06 } liege.domicile ?= { has_domicile_building = stable_grand_06 } } }
+		}
+		localization_key = advhr_dbl_stable_grand_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_master_of_horse_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
 advhr_src_master_of_horse_court_position_0 = {
 	type = character
 	text = {
@@ -5705,6 +7994,62 @@ advhr_sxc_master_of_hunt_court_position = {
 			advhr_jdown_master_of_hunt_court_position_trigger = yes
 		}
 		localization_key = advhr_sxc_master_of_hunt_court_position_down
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_master_of_hunt_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_stable_kennel_06 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_stable_kennel_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = stable_kennel_06 }
+		}
+		localization_key = advhr_dbl_stable_kennel_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_master_of_hunt_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_master_of_hunt_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_stable_kennel_06 } liege.domicile ?= { has_domicile_building = east_asian_estate_stable_kennel_06 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_stable_kennel_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = stable_kennel_06 } liege.domicile ?= { has_domicile_building = stable_kennel_06 } } }
+		}
+		localization_key = advhr_dbl_stable_kennel_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_master_of_hunt_court_position_0
 	}
 	text = {
 		fallback = yes
@@ -6536,6 +8881,510 @@ advhr_sxc_court_gardener_court_position = {
 		localization_key = advhr_empty
 	}
 }
+advhr_lblg_court_gardener_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_garden_leisure_06 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_garden_leisure_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_garden_fruit_06 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_garden_fruit_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = garden_leisure_06 }
+		}
+		localization_key = advhr_dbl_garden_leisure_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = garden_fruit_06 }
+		}
+		localization_key = advhr_dbl_garden_fruit_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_garden_06 }
+		}
+		localization_key = advhr_dbl_japanese_garden_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_gardener_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_gardener_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_garden_leisure_06 } liege.domicile ?= { has_domicile_building = east_asian_estate_garden_leisure_06 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_garden_leisure_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_garden_fruit_06 } liege.domicile ?= { has_domicile_building = east_asian_estate_garden_fruit_06 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_garden_fruit_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = garden_leisure_06 } liege.domicile ?= { has_domicile_building = garden_leisure_06 } } }
+		}
+		localization_key = advhr_dbl_garden_leisure_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = garden_fruit_06 } liege.domicile ?= { has_domicile_building = garden_fruit_06 } } }
+		}
+		localization_key = advhr_dbl_garden_fruit_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_garden_06 } liege.domicile ?= { has_domicile_building = japanese_garden_06 } } }
+		}
+		localization_key = advhr_dbl_japanese_garden_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_gardener_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_gardener_court_position_1 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_garden_leisure_05 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_garden_leisure_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_garden_fruit_05 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_garden_fruit_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = garden_leisure_05 }
+		}
+		localization_key = advhr_dbl_garden_leisure_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = garden_fruit_05 }
+		}
+		localization_key = advhr_dbl_garden_fruit_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_garden_05 }
+		}
+		localization_key = advhr_dbl_japanese_garden_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_gardener_court_position_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_gardener_court_position_1 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_garden_leisure_05 } liege.domicile ?= { has_domicile_building = east_asian_estate_garden_leisure_05 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_garden_leisure_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_garden_fruit_05 } liege.domicile ?= { has_domicile_building = east_asian_estate_garden_fruit_05 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_garden_fruit_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = garden_leisure_05 } liege.domicile ?= { has_domicile_building = garden_leisure_05 } } }
+		}
+		localization_key = advhr_dbl_garden_leisure_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = garden_fruit_05 } liege.domicile ?= { has_domicile_building = garden_fruit_05 } } }
+		}
+		localization_key = advhr_dbl_garden_fruit_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_garden_05 } liege.domicile ?= { has_domicile_building = japanese_garden_05 } } }
+		}
+		localization_key = advhr_dbl_japanese_garden_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_gardener_court_position_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_gardener_court_position_2 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_garden_leisure_04 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_garden_leisure_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_garden_fruit_04 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_garden_fruit_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = garden_leisure_04 }
+		}
+		localization_key = advhr_dbl_garden_leisure_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = garden_fruit_04 }
+		}
+		localization_key = advhr_dbl_garden_fruit_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_garden_04 }
+		}
+		localization_key = advhr_dbl_japanese_garden_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_gardener_court_position_2
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_gardener_court_position_2 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_garden_leisure_04 } liege.domicile ?= { has_domicile_building = east_asian_estate_garden_leisure_04 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_garden_leisure_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_garden_fruit_04 } liege.domicile ?= { has_domicile_building = east_asian_estate_garden_fruit_04 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_garden_fruit_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = garden_leisure_04 } liege.domicile ?= { has_domicile_building = garden_leisure_04 } } }
+		}
+		localization_key = advhr_dbl_garden_leisure_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = garden_fruit_04 } liege.domicile ?= { has_domicile_building = garden_fruit_04 } } }
+		}
+		localization_key = advhr_dbl_garden_fruit_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_garden_04 } liege.domicile ?= { has_domicile_building = japanese_garden_04 } } }
+		}
+		localization_key = advhr_dbl_japanese_garden_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_gardener_court_position_2
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_gardener_court_position_3 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_garden_03 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_garden_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = garden_03 }
+		}
+		localization_key = advhr_dbl_garden_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_garden_03 }
+		}
+		localization_key = advhr_dbl_japanese_garden_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_gardener_court_position_3
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_gardener_court_position_3 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_garden_03 } liege.domicile ?= { has_domicile_building = east_asian_estate_garden_03 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_garden_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = garden_03 } liege.domicile ?= { has_domicile_building = garden_03 } } }
+		}
+		localization_key = advhr_dbl_garden_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_garden_03 } liege.domicile ?= { has_domicile_building = japanese_garden_03 } } }
+		}
+		localization_key = advhr_dbl_japanese_garden_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_gardener_court_position_3
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_gardener_court_position_4 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_garden_02 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_garden_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = garden_02 }
+		}
+		localization_key = advhr_dbl_garden_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_garden_02 }
+		}
+		localization_key = advhr_dbl_japanese_garden_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_gardener_court_position_4
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_gardener_court_position_4 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_garden_02 } liege.domicile ?= { has_domicile_building = east_asian_estate_garden_02 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_garden_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = garden_02 } liege.domicile ?= { has_domicile_building = garden_02 } } }
+		}
+		localization_key = advhr_dbl_garden_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_garden_02 } liege.domicile ?= { has_domicile_building = japanese_garden_02 } } }
+		}
+		localization_key = advhr_dbl_japanese_garden_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_gardener_court_position_4
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_court_gardener_court_position_5 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_garden_01 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_garden_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = garden_01 }
+		}
+		localization_key = advhr_dbl_garden_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_garden_01 }
+		}
+		localization_key = advhr_dbl_japanese_garden_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_gardener_court_position_5
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_court_gardener_court_position_5 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_garden_01 } liege.domicile ?= { has_domicile_building = east_asian_estate_garden_01 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_garden_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = garden_01 } liege.domicile ?= { has_domicile_building = garden_01 } } }
+		}
+		localization_key = advhr_dbl_garden_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_garden_01 } liege.domicile ?= { has_domicile_building = japanese_garden_01 } } }
+		}
+		localization_key = advhr_dbl_japanese_garden_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_court_gardener_court_position_5
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
 advhr_src_court_gardener_court_position_0 = {
 	type = character
 	text = {
@@ -6572,6 +9421,111 @@ advhr_src_court_gardener_court_position_1 = {
 			scope:advhr_recruit = { advhr_jb_court_gardener_court_position_1 < 0 }
 		}
 		localization_key = advhr_src_loss_court_gardener_court_position_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_court_gardener_court_position_2 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_gardener_court_position_2 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_gardener_court_position_2 > 0 }
+		}
+		localization_key = advhr_src_gain_court_gardener_court_position_2
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_gardener_court_position_2 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_gardener_court_position_2 < 0 }
+		}
+		localization_key = advhr_src_loss_court_gardener_court_position_2
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_court_gardener_court_position_3 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_gardener_court_position_3 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_gardener_court_position_3 > 0 }
+		}
+		localization_key = advhr_src_gain_court_gardener_court_position_3
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_gardener_court_position_3 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_gardener_court_position_3 < 0 }
+		}
+		localization_key = advhr_src_loss_court_gardener_court_position_3
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_court_gardener_court_position_4 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_gardener_court_position_4 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_gardener_court_position_4 > 0 }
+		}
+		localization_key = advhr_src_gain_court_gardener_court_position_4
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_gardener_court_position_4 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_gardener_court_position_4 < 0 }
+		}
+		localization_key = advhr_src_loss_court_gardener_court_position_4
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_court_gardener_court_position_5 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_gardener_court_position_5 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_gardener_court_position_5 > 0 }
+		}
+		localization_key = advhr_src_gain_court_gardener_court_position_5
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_gardener_court_position_5 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_gardener_court_position_5 < 0 }
+		}
+		localization_key = advhr_src_loss_court_gardener_court_position_5
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_court_gardener_court_position_6 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_gardener_court_position_6 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_gardener_court_position_6 > 0 }
+		}
+		localization_key = advhr_src_gain_court_gardener_court_position_6
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_court_gardener_court_position_6 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_court_gardener_court_position_6 < 0 }
+		}
+		localization_key = advhr_src_loss_court_gardener_court_position_6
 	}
 	text = {
 		fallback = yes
@@ -6968,6 +9922,132 @@ advhr_sxc_chronicler_court_position = {
 		localization_key = advhr_empty
 	}
 }
+advhr_lblg_chronicler_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = church_archives_01 }
+		}
+		localization_key = advhr_dbl_church_archives_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_chronicler_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_chronicler_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = church_archives_01 } liege.domicile ?= { has_domicile_building = church_archives_01 } } }
+		}
+		localization_key = advhr_dbl_church_archives_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_chronicler_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_chronicler_court_position_1 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = church_archives_02 }
+		}
+		localization_key = advhr_dbl_church_archives_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_chronicler_court_position_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_chronicler_court_position_1 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = church_archives_02 } liege.domicile ?= { has_domicile_building = church_archives_02 } } }
+		}
+		localization_key = advhr_dbl_church_archives_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_chronicler_court_position_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_chronicler_court_position_2 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = church_archives_03 }
+		}
+		localization_key = advhr_dbl_church_archives_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_chronicler_court_position_2
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_chronicler_court_position_2 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = church_archives_03 } liege.domicile ?= { has_domicile_building = church_archives_03 } } }
+		}
+		localization_key = advhr_dbl_church_archives_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_chronicler_court_position_2
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
 advhr_src_chronicler_court_position_0 = {
 	type = character
 	text = {
@@ -7004,6 +10084,48 @@ advhr_src_chronicler_court_position_1 = {
 			scope:advhr_recruit = { advhr_jb_chronicler_court_position_1 < 0 }
 		}
 		localization_key = advhr_src_loss_chronicler_court_position_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_chronicler_court_position_2 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_chronicler_court_position_2 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_chronicler_court_position_2 > 0 }
+		}
+		localization_key = advhr_src_gain_chronicler_court_position_2
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_chronicler_court_position_2 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_chronicler_court_position_2 < 0 }
+		}
+		localization_key = advhr_src_loss_chronicler_court_position_2
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_chronicler_court_position_3 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_chronicler_court_position_3 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_chronicler_court_position_3 > 0 }
+		}
+		localization_key = advhr_src_gain_chronicler_court_position_3
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_chronicler_court_position_3 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_chronicler_court_position_3 < 0 }
+		}
+		localization_key = advhr_src_loss_chronicler_court_position_3
 	}
 	text = {
 		fallback = yes
@@ -8962,6 +12084,104 @@ advhr_sxc_fixer_court_position = {
 		localization_key = advhr_empty
 	}
 }
+advhr_lblg_fixer_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = merchant_company_study_05_intrigue }
+		}
+		localization_key = advhr_dbl_merchant_company_study_05_intrigue
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = merchant_company_study_06_intrigue }
+		}
+		localization_key = advhr_dbl_merchant_company_study_06_intrigue
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_fixer_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_fixer_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = merchant_company_study_05_intrigue } liege.domicile ?= { has_domicile_building = merchant_company_study_05_intrigue } } }
+		}
+		localization_key = advhr_dbl_merchant_company_study_05_intrigue
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = merchant_company_study_06_intrigue } liege.domicile ?= { has_domicile_building = merchant_company_study_06_intrigue } } }
+		}
+		localization_key = advhr_dbl_merchant_company_study_06_intrigue
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_fixer_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_fixer_court_position_1 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = merchant_company_study_04_intrigue }
+		}
+		localization_key = advhr_dbl_merchant_company_study_04_intrigue
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_fixer_court_position_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_fixer_court_position_1 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = merchant_company_study_04_intrigue } liege.domicile ?= { has_domicile_building = merchant_company_study_04_intrigue } } }
+		}
+		localization_key = advhr_dbl_merchant_company_study_04_intrigue
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_fixer_court_position_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
 advhr_src_fixer_court_position_0 = {
 	type = character
 	text = {
@@ -9551,6 +12771,104 @@ advhr_sxc_translator_court_position = {
 			advhr_jdown_translator_court_position_trigger = yes
 		}
 		localization_key = advhr_sxc_translator_court_position_down
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_translator_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = merchant_company_study_05_diplomacy }
+		}
+		localization_key = advhr_dbl_merchant_company_study_05_diplomacy
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = merchant_company_study_06_diplomacy }
+		}
+		localization_key = advhr_dbl_merchant_company_study_06_diplomacy
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_translator_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_translator_court_position_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = merchant_company_study_05_diplomacy } liege.domicile ?= { has_domicile_building = merchant_company_study_05_diplomacy } } }
+		}
+		localization_key = advhr_dbl_merchant_company_study_05_diplomacy
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = merchant_company_study_06_diplomacy } liege.domicile ?= { has_domicile_building = merchant_company_study_06_diplomacy } } }
+		}
+		localization_key = advhr_dbl_merchant_company_study_06_diplomacy
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_translator_court_position_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_translator_court_position_1 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = merchant_company_study_04_diplomacy }
+		}
+		localization_key = advhr_dbl_merchant_company_study_04_diplomacy
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_translator_court_position_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_translator_court_position_1 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = merchant_company_study_04_diplomacy } liege.domicile ?= { has_domicile_building = merchant_company_study_04_diplomacy } } }
+		}
+		localization_key = advhr_dbl_merchant_company_study_04_diplomacy
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_translator_court_position_1
 	}
 	text = {
 		fallback = yes
@@ -10956,6 +14274,510 @@ advhr_sxc_bodyguard_court_position = {
 		localization_key = advhr_empty
 	}
 }
+advhr_lblg_bodyguard_court_position_7 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_watchtower_01 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_watchtower_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = guardhouse_01 }
+		}
+		localization_key = advhr_dbl_guardhouse_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = bodyguard_yurt_01 }
+		}
+		localization_key = advhr_dbl_bodyguard_yurt_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_manor_retainer_accomodations_01 }
+		}
+		localization_key = advhr_dbl_japanese_manor_retainer_accomodations_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = church_guard_tower_01 }
+		}
+		localization_key = advhr_dbl_church_guard_tower_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_bodyguard_court_position_7
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_bodyguard_court_position_7 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_watchtower_01 } liege.domicile ?= { has_domicile_building = east_asian_estate_watchtower_01 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_watchtower_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = guardhouse_01 } liege.domicile ?= { has_domicile_building = guardhouse_01 } } }
+		}
+		localization_key = advhr_dbl_guardhouse_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = bodyguard_yurt_01 } liege.domicile ?= { has_domicile_building = bodyguard_yurt_01 } } }
+		}
+		localization_key = advhr_dbl_bodyguard_yurt_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_manor_retainer_accomodations_01 } liege.domicile ?= { has_domicile_building = japanese_manor_retainer_accomodations_01 } } }
+		}
+		localization_key = advhr_dbl_japanese_manor_retainer_accomodations_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = church_guard_tower_01 } liege.domicile ?= { has_domicile_building = church_guard_tower_01 } } }
+		}
+		localization_key = advhr_dbl_church_guard_tower_01
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_bodyguard_court_position_7
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_bodyguard_court_position_8 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_watchtower_02 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_watchtower_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = guardhouse_02 }
+		}
+		localization_key = advhr_dbl_guardhouse_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = bodyguard_yurt_02 }
+		}
+		localization_key = advhr_dbl_bodyguard_yurt_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_manor_retainer_accomodations_02 }
+		}
+		localization_key = advhr_dbl_japanese_manor_retainer_accomodations_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = church_guard_tower_02 }
+		}
+		localization_key = advhr_dbl_church_guard_tower_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_bodyguard_court_position_8
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_bodyguard_court_position_8 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_watchtower_02 } liege.domicile ?= { has_domicile_building = east_asian_estate_watchtower_02 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_watchtower_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = guardhouse_02 } liege.domicile ?= { has_domicile_building = guardhouse_02 } } }
+		}
+		localization_key = advhr_dbl_guardhouse_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = bodyguard_yurt_02 } liege.domicile ?= { has_domicile_building = bodyguard_yurt_02 } } }
+		}
+		localization_key = advhr_dbl_bodyguard_yurt_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_manor_retainer_accomodations_02 } liege.domicile ?= { has_domicile_building = japanese_manor_retainer_accomodations_02 } } }
+		}
+		localization_key = advhr_dbl_japanese_manor_retainer_accomodations_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = church_guard_tower_02 } liege.domicile ?= { has_domicile_building = church_guard_tower_02 } } }
+		}
+		localization_key = advhr_dbl_church_guard_tower_02
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_bodyguard_court_position_8
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_bodyguard_court_position_9 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_watchtower_03 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_watchtower_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = guardhouse_03 }
+		}
+		localization_key = advhr_dbl_guardhouse_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = bodyguard_yurt_03 }
+		}
+		localization_key = advhr_dbl_bodyguard_yurt_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_manor_retainer_accomodations_03 }
+		}
+		localization_key = advhr_dbl_japanese_manor_retainer_accomodations_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = church_guard_tower_03 }
+		}
+		localization_key = advhr_dbl_church_guard_tower_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_bodyguard_court_position_9
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_bodyguard_court_position_9 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_watchtower_03 } liege.domicile ?= { has_domicile_building = east_asian_estate_watchtower_03 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_watchtower_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = guardhouse_03 } liege.domicile ?= { has_domicile_building = guardhouse_03 } } }
+		}
+		localization_key = advhr_dbl_guardhouse_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = bodyguard_yurt_03 } liege.domicile ?= { has_domicile_building = bodyguard_yurt_03 } } }
+		}
+		localization_key = advhr_dbl_bodyguard_yurt_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_manor_retainer_accomodations_03 } liege.domicile ?= { has_domicile_building = japanese_manor_retainer_accomodations_03 } } }
+		}
+		localization_key = advhr_dbl_japanese_manor_retainer_accomodations_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = church_guard_tower_03 } liege.domicile ?= { has_domicile_building = church_guard_tower_03 } } }
+		}
+		localization_key = advhr_dbl_church_guard_tower_03
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_bodyguard_court_position_9
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_bodyguard_court_position_10 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_watchtower_04 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_watchtower_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = guardhouse_04 }
+		}
+		localization_key = advhr_dbl_guardhouse_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = bodyguard_yurt_04 }
+		}
+		localization_key = advhr_dbl_bodyguard_yurt_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_manor_retainer_accomodations_04 }
+		}
+		localization_key = advhr_dbl_japanese_manor_retainer_accomodations_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_bodyguard_court_position_10
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_bodyguard_court_position_10 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_watchtower_04 } liege.domicile ?= { has_domicile_building = east_asian_estate_watchtower_04 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_watchtower_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = guardhouse_04 } liege.domicile ?= { has_domicile_building = guardhouse_04 } } }
+		}
+		localization_key = advhr_dbl_guardhouse_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = bodyguard_yurt_04 } liege.domicile ?= { has_domicile_building = bodyguard_yurt_04 } } }
+		}
+		localization_key = advhr_dbl_bodyguard_yurt_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_manor_retainer_accomodations_04 } liege.domicile ?= { has_domicile_building = japanese_manor_retainer_accomodations_04 } } }
+		}
+		localization_key = advhr_dbl_japanese_manor_retainer_accomodations_04
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_bodyguard_court_position_10
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_bodyguard_court_position_11 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_watchtower_05 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_watchtower_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = bodyguard_yurt_05 }
+		}
+		localization_key = advhr_dbl_bodyguard_yurt_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = japanese_manor_retainer_accomodations_05 }
+		}
+		localization_key = advhr_dbl_japanese_manor_retainer_accomodations_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_bodyguard_court_position_11
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_bodyguard_court_position_11 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_watchtower_05 } liege.domicile ?= { has_domicile_building = east_asian_estate_watchtower_05 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_watchtower_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = bodyguard_yurt_05 } liege.domicile ?= { has_domicile_building = bodyguard_yurt_05 } } }
+		}
+		localization_key = advhr_dbl_bodyguard_yurt_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = japanese_manor_retainer_accomodations_05 } liege.domicile ?= { has_domicile_building = japanese_manor_retainer_accomodations_05 } } }
+		}
+		localization_key = advhr_dbl_japanese_manor_retainer_accomodations_05
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_bodyguard_court_position_11
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_bodyguard_court_position_12 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = east_asian_estate_watchtower_06 }
+		}
+		localization_key = advhr_dbl_east_asian_estate_watchtower_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = bodyguard_yurt_06 }
+		}
+		localization_key = advhr_dbl_bodyguard_yurt_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_bodyguard_court_position_12
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_bodyguard_court_position_12 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = east_asian_estate_watchtower_06 } liege.domicile ?= { has_domicile_building = east_asian_estate_watchtower_06 } } }
+		}
+		localization_key = advhr_dbl_east_asian_estate_watchtower_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = bodyguard_yurt_06 } liege.domicile ?= { has_domicile_building = bodyguard_yurt_06 } } }
+		}
+		localization_key = advhr_dbl_bodyguard_yurt_06
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_bodyguard_court_position_12
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
 advhr_src_bodyguard_court_position_0 = {
 	type = character
 	text = {
@@ -11160,6 +14982,195 @@ advhr_src_bodyguard_court_position_9 = {
 			scope:advhr_recruit = { advhr_jb_bodyguard_court_position_9 < 0 }
 		}
 		localization_key = advhr_src_loss_bodyguard_court_position_9
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_bodyguard_court_position_10 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_bodyguard_court_position_10 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_bodyguard_court_position_10 > 0 }
+		}
+		localization_key = advhr_src_gain_bodyguard_court_position_10
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_bodyguard_court_position_10 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_bodyguard_court_position_10 < 0 }
+		}
+		localization_key = advhr_src_loss_bodyguard_court_position_10
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_bodyguard_court_position_11 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_bodyguard_court_position_11 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_bodyguard_court_position_11 > 0 }
+		}
+		localization_key = advhr_src_gain_bodyguard_court_position_11
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_bodyguard_court_position_11 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_bodyguard_court_position_11 < 0 }
+		}
+		localization_key = advhr_src_loss_bodyguard_court_position_11
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_bodyguard_court_position_12 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_bodyguard_court_position_12 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_bodyguard_court_position_12 > 0 }
+		}
+		localization_key = advhr_src_gain_bodyguard_court_position_12
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_bodyguard_court_position_12 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_bodyguard_court_position_12 < 0 }
+		}
+		localization_key = advhr_src_loss_bodyguard_court_position_12
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_bodyguard_court_position_13 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_bodyguard_court_position_13 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_bodyguard_court_position_13 > 0 }
+		}
+		localization_key = advhr_src_gain_bodyguard_court_position_13
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_bodyguard_court_position_13 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_bodyguard_court_position_13 < 0 }
+		}
+		localization_key = advhr_src_loss_bodyguard_court_position_13
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_bodyguard_court_position_14 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_bodyguard_court_position_14 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_bodyguard_court_position_14 > 0 }
+		}
+		localization_key = advhr_src_gain_bodyguard_court_position_14
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_bodyguard_court_position_14 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_bodyguard_court_position_14 < 0 }
+		}
+		localization_key = advhr_src_loss_bodyguard_court_position_14
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_bodyguard_court_position_15 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_bodyguard_court_position_15 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_bodyguard_court_position_15 > 0 }
+		}
+		localization_key = advhr_src_gain_bodyguard_court_position_15
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_bodyguard_court_position_15 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_bodyguard_court_position_15 < 0 }
+		}
+		localization_key = advhr_src_loss_bodyguard_court_position_15
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_bodyguard_court_position_16 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_bodyguard_court_position_16 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_bodyguard_court_position_16 > 0 }
+		}
+		localization_key = advhr_src_gain_bodyguard_court_position_16
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_bodyguard_court_position_16 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_bodyguard_court_position_16 < 0 }
+		}
+		localization_key = advhr_src_loss_bodyguard_court_position_16
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_bodyguard_court_position_17 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_bodyguard_court_position_17 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_bodyguard_court_position_17 > 0 }
+		}
+		localization_key = advhr_src_gain_bodyguard_court_position_17
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_bodyguard_court_position_17 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_bodyguard_court_position_17 < 0 }
+		}
+		localization_key = advhr_src_loss_bodyguard_court_position_17
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_bodyguard_court_position_18 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_bodyguard_court_position_18 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_bodyguard_court_position_18 > 0 }
+		}
+		localization_key = advhr_src_gain_bodyguard_court_position_18
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit save_scope_value_as = { name = advhr_value value = advhr_jb_bodyguard_court_position_18 } } }
+		trigger = {
+			scope:advhr_recruit = { advhr_jb_bodyguard_court_position_18 < 0 }
+		}
+		localization_key = advhr_src_loss_bodyguard_court_position_18
 	}
 	text = {
 		fallback = yes
@@ -17094,6 +21105,118 @@ advhr_fx_stooge_camp_officer = {
 			scope:advhr_recruit.aptitude:stooge_camp_officer = scope:advhr_holder.aptitude:stooge_camp_officer
 		}
 		localization_key = advhr_filled_same_stooge_camp_officer
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_sx_stooge_camp_officer = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			advhr_jbx_stooge_camp_officer_trigger = yes
+		}
+		localization_key = advhr_sx_stooge_camp_officer_flag
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_sxc_stooge_camp_officer = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			advhr_jbx_stooge_camp_officer_trigger = yes
+		}
+		localization_key = advhr_sxc_stooge_camp_officer_up
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lblg_stooge_camp_officer_1 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_employer.domicile ?= { has_domicile_building = camp_fire_capering_fools }
+		}
+		localization_key = advhr_dbl_camp_fire_capering_fools
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_stooge_camp_officer_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_lbll_stooge_camp_officer_1 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			scope:advhr_recruit = { OR = { employer.domicile ?= { has_domicile_building = camp_fire_capering_fools } liege.domicile ?= { has_domicile_building = camp_fire_capering_fools } } }
+		}
+		localization_key = advhr_dbl_camp_fire_capering_fools
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			always = yes
+		}
+		localization_key = advhr_lblfb_stooge_camp_officer_1
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_stooge_camp_officer_0 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			advhr_jbx_stooge_camp_officer_0_gain_trigger = yes
+		}
+		localization_key = advhr_src_gain_stooge_camp_officer_0
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			advhr_jbx_stooge_camp_officer_0_loss_trigger = yes
+		}
+		localization_key = advhr_src_loss_stooge_camp_officer_0
+	}
+	text = {
+		fallback = yes
+		localization_key = advhr_empty
+	}
+}
+advhr_src_stooge_camp_officer_1 = {
+	type = character
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			advhr_jbx_stooge_camp_officer_1_gain_trigger = yes
+		}
+		localization_key = advhr_src_gain_stooge_camp_officer_1
+	}
+	text = {
+		setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }
+		trigger = {
+			advhr_jbx_stooge_camp_officer_1_loss_trigger = yes
+		}
+		localization_key = advhr_src_loss_stooge_camp_officer_1
 	}
 	text = {
 		fallback = yes
