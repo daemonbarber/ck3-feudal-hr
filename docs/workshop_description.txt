@@ -26,4 +26,4 @@ Works for any ruler: landless adventurers, feudal lords, clans and the rest.
 [/list]
 
 [h2]Positions from other mods[/h2]
-Only vanilla positions are included. If another mod adds positions, you can build a small patch that adds them. It needs Python; instructions are on [url=https://github.com/daemonbarber/ck3-feudal-hr]GitHub[/url]. The patch only covers the Aptitudes list: full-time positions from other mods don't show up under Current officers.
+Only vanilla positions are included. If another mod adds positions, you can build a small patch that adds them. It needs Python; instructions are on [url=https://github.com/daemonbarber/ck3-feudal-hr]GitHub[/url].

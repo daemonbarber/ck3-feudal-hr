@@ -54,10 +54,6 @@ This creates **Feudal HR: Extra Positions** in your CK3 mod folder. Enable
 it in the launcher below this mod, and only together with the mods it was built
 from. Rebuild it when you add or remove one of them.
 
-The patch only covers the Aptitudes list. Current officers uses vanilla's list
-of full-time positions, so full-time positions from other mods don't show up
-there.
-
 If CK3 isn't installed in the usual Steam folder, pass the game folder first:
 
 ```
@@ -92,7 +88,11 @@ docstrings in `tools/` explain each part. A few details that aren't obvious:
 - Each line of the report is a customizable localization call on the player
   with the recruit as the second scope. Eligibility uses vanilla's
   `would_be_valid_for_court_position`.
-- The Extra Positions patch replaces the three files that depend on the list
+- The Extra Positions patch replaces the four files that depend on the list
   of positions (`advhr_generated_triggers.txt`,
-  `advhr_generated_custom_loc.txt` and `advhr_generated_l_english.yml`) and
-  depends on this mod so it loads after it.
+  `advhr_generated_custom_loc.txt`, `advhr_generated_l_english.yml` and the
+  appoint window) and depends on this mod so it loads after it.
+- GUI files can't call scripted triggers, so the appoint window has the list
+  of full-time positions written into it. The generator reads it from
+  vanilla's `court_position_does_not_already_have_a_job_trigger`, or from the
+  other mods' versions of it when building the patch.

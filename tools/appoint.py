@@ -10,16 +10,21 @@ their aptitude for the position being filled:
 The aptitude is the appoint window's own AppointCourtPositionView
 .GetAptitudeTextFor(Character), the same figure the candidate list shows.
 
-Which positions count as full-time comes from vanilla's
-court_position_does_not_already_have_a_job_trigger. The window is a full copy
+Which positions count as full-time comes from
+court_position_does_not_already_have_a_job_trigger, read from vanilla and, for
+the Extra Positions patch, the other mods (a mod adding a full-time position
+adds it there). The window is a full copy
 of vanilla's gui/window_court_position_appoint.gui with the link inserted.
 """
+import glob
 import os
-import re
 import sys
 
+sys.path.insert(0, os.path.dirname(__file__))
+import pdx  # noqa: E402
+
 JOB_TRIGGER = 'court_position_does_not_already_have_a_job_trigger'
-TRIGGER_FILE = os.path.join('common', 'scripted_triggers', '00_court_position_triggers.txt')
+TRIGGERS_DIR = os.path.join('common', 'scripted_triggers')
 WINDOW_FILE = os.path.join('gui', 'window_court_position_appoint.gui')
 
 ANCHOR = '''\
@@ -36,12 +41,35 @@ def read(path):
         return f.read()
 
 
-def job_positions(game):
-    """Position types vanilla treats as a full-time job."""
-    text = read(os.path.join(game, TRIGGER_FILE))
-    start = text.index(f'{JOB_TRIGGER} = {{')
-    end = text.index('\n}\n', start)
-    jobs = re.findall(r'has_court_position\s*=\s*(\w+)', text[start:end])
+def _court_positions_in(block):
+    """Every has_court_position value inside a parsed block, in order."""
+    out = []
+    for key, _, val in block:
+        if isinstance(val, list):
+            out += _court_positions_in(val)
+        elif key == 'has_court_position' and val not in out:
+            out.append(val)
+    return out
+
+
+def job_positions(game, mods=()):
+    """Position types treated as a full-time job.
+
+    Read from the job trigger in vanilla and the given mods. Files load in
+    filename order, a mod file replaces a vanilla file with the same name, and
+    a later definition of the trigger replaces an earlier one.
+    """
+    files = {}
+    for root in [game, *mods]:
+        for path in glob.glob(os.path.join(root, TRIGGERS_DIR, '*.txt')):
+            files[os.path.basename(path)] = path
+    jobs = None
+    for name in sorted(files):
+        if JOB_TRIGGER not in read(files[name]):
+            continue
+        for key, _, val in pdx.parse_file(files[name]):
+            if key == JOB_TRIGGER and isinstance(val, list):
+                jobs = _court_positions_in(val)
     if not jobs:
         sys.exit(f'No positions found in {JOB_TRIGGER}; update tools/appoint.py')
     return jobs
