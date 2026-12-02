@@ -31,9 +31,10 @@ removed from their current position first.
 - **A few hires don't get the link.** Some events hire people without showing
   the usual "will join your court" line.
 - **Compatibility.** The mod replaces the vanilla "will join your court",
-  "moves to stay at your court" and "joins your court" texts, the Recruit to
-  Court/Camp description, the trait tooltip layout and the court position
-  appoint window. Another mod that changes any of them will conflict with it.
+  "moves to stay at your court", "joins your court" and travel entourage
+  recruit texts, the Recruit to Court/Camp description, the trait tooltip
+  layout and the court position appoint window. Another mod that changes any
+  of them will conflict with it.
 
 ## Positions from other mods
 
@@ -53,6 +54,10 @@ This creates **Feudal HR: Extra Positions** in your CK3 mod folder. Enable
 it in the launcher below this mod, and only together with the mods it was built
 from. Rebuild it when you add or remove one of them.
 
+The patch only covers the Aptitudes list. Current officers uses vanilla's list
+of full-time positions, so full-time positions from other mods don't show up
+there.
+
 If CK3 isn't installed in the usual Steam folder, pass the game folder first:
 
 ```
@@ -61,30 +66,22 @@ python tools/generate.py "<Steam>/steamapps/common/Crusader Kings III/game" --mo
 
 ## For modders
 
-The mod is generated from the vanilla game files by `tools/generate.py`. After
-a game patch, re-run it with no `--mod` and commit the result:
+### What the mod overrides
 
-```
-python tools/generate.py
-```
+Most of the mod lives in its own files with an `advhr_` prefix and can't
+conflict with anything. These are the parts that replace vanilla content, and
+so can clash with other mods:
 
-Everything outside `tools/` and `descriptor.mod` is generated and shouldn't be
-edited by hand. The patch replaces the three files that depend on the list of
-positions (`advhr_generated_triggers.txt`, `advhr_generated_custom_loc.txt` and
-`advhr_generated_l_english.yml`), and lists this mod as a dependency so it
-loads after it.
+| What | Where | Vanilla source |
+| --- | --- | --- |
+| Hire lines with the Aptitudes link: `ADD_COURTIER_TO_MY_COURT`, `I_GET_A_VISITOR`, `ENTERS_MY_SERVICE`, `ADD_COMPANION_EFFECT`, `I_ADD_COMPANION_EFFECT`, `recruit_guest_interaction_desc` | `localization/replace/english/advhr_replace_l_english.yml` | the same keys in `localization/english` |
+| `character_trait_tooltip` template | `gui/advhr_trait_tooltip.gui` | `gui/shared/cooltip.gui` |
+| Court position appoint window (whole file) | `gui/window_court_position_appoint.gui` | the same file |
 
-To upload, build a clean copy (only the game files and thumbnail) and upload
-"Feudal HR: Recruit Aptitudes" from the launcher:
+### How it works
 
-```
-python tools/build_release.py
-```
-
-After the first upload, run it again: it copies the Workshop id the launcher
-wrote back into `descriptor.mod`, which needs committing.
-
-A few details that aren't obvious from the code:
+The game files are generated from vanilla by `tools/generate.py`; the
+docstrings in `tools/` explain each part. A few details that aren't obvious:
 
 - Event option tooltips only render the game's built-in nested tooltip types,
   so the report is the tooltip of a dummy trait (`advhr_aptitudes`, never given
@@ -95,3 +92,7 @@ A few details that aren't obvious from the code:
 - Each line of the report is a customizable localization call on the player
   with the recruit as the second scope. Eligibility uses vanilla's
   `would_be_valid_for_court_position`.
+- The Extra Positions patch replaces the three files that depend on the list
+  of positions (`advhr_generated_triggers.txt`,
+  `advhr_generated_custom_loc.txt` and `advhr_generated_l_english.yml`) and
+  depends on this mod so it loads after it.
