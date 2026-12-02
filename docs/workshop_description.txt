@@ -10,9 +10,9 @@ This mod adds an [b]Aptitudes[/b] link to the "will join your court" (or camp) l
 [*]Positions the recruit doesn't qualify for are left out.
 [/list]
 
-Some aptitude bonuses come from the employer: your estate or camp upgrades, perks, house aspirations, or being your friend. A recruit only gets yours once they join (and loses their current lord's). Positions where that changes anything are marked with an alert icon. Hover it for the list of bonuses, or hold [b]Ctrl[/b] to see the change on every line, e.g. "Good (Average now, +30 after joining)". The game only tells mods a character's aptitude level, not their exact score, so a new level is only shown when it is certain; otherwise the line says it may be higher or lower.
+Aptitude bonuses the recruit gains or loses by joining you (your estate or camp upgrades, perks, house aspirations, being your friend, minus anything their current lord gives them) are marked with an alert icon. Hover the icon for the list of bonuses, or hold [b]Ctrl[/b] to see the change on every line, e.g. "Good (Average now, +30 after joining)". A new level is only shown when it is certain; otherwise the line says the level may be higher or lower.
 
-Some events bring people in as guests ("moves to stay at your camp") rather than hiring them, and recruiting a guest costs gold. Their tooltip warns you of that. Guests already in your court get the link on their Recruit button too.
+Recruits who arrive as guests ("moves to stay at your camp") get a warning that recruiting a guest costs gold. Guests already in your court get the link on their Recruit button too.
 
 When you appoint someone to a position, a [b]Current officers[/b] link next to the sort button lists the people already holding a full-time position, with their current role and aptitude and how they'd do in the new one. They'd have to be removed from their current position first.
 
@@ -23,7 +23,7 @@ Works for any ruler: landless adventurers, feudal lords, clans and the rest.
 [h2]Things to know[/h2]
 [list]
 [*][b]Bonuses after joining are read from the position formulas.[/b] If another mod changes how a position's aptitude works, the note can be off; the level before the bonus is always the game's own. The Stooge camp officer only gets the marker, with no amount, since the Capering Fools camp building multiplies its whole score. Skill changes a recruit gets from joining aren't counted.
-[*][b]A few hires don't get the link.[/b] Some events hire people without showing the usual "will join your court" line.
+[*][b]Hires without a "will join your court" line don't get the link.[/b]
 [*][b]Compatibility.[/b] The mod replaces the vanilla "will join your court", "moves to stay at your court", "joins your court" and travel entourage recruit texts, the Recruit to Court/Camp description, the trait tooltip layout and the court position appoint window. Another mod that changes any of them will conflict with it.
 [/list]
 

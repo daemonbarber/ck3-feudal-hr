@@ -12,18 +12,16 @@ Open positions are sorted best fit first. Filled positions only show up when the
 recruit would beat whoever has the job now; hold Ctrl to see the rest. Positions
 the recruit doesn't qualify for are left out.
 
-Some aptitude bonuses come from the employer: your estate or camp upgrades,
-perks, house aspirations, or being your friend. A recruit only gets yours once
-they join (and loses their current lord's). Positions where that changes
-anything are marked with an alert icon; hover it for the list of bonuses, or
-hold Ctrl to see the change on every line, e.g. "Good (Average now, +30 after
-joining)". The game only tells mods a character's aptitude level, not their
-exact score, so a new level is only shown when it is certain; otherwise the
-line says the level may be higher or lower.
+Aptitude bonuses the recruit gains or loses by joining you (your estate or
+camp upgrades, perks, house aspirations, being your friend, minus anything
+their current lord gives them) are marked with an alert icon. Hover the icon
+for the list of bonuses, or hold Ctrl to see the change on every line, e.g.
+"Good (Average now, +30 after joining)". A new level is only shown when it is
+certain; otherwise the line says the level may be higher or lower.
 
-Some events bring people in as guests ("moves to stay at your camp") rather
-than hiring them, and recruiting a guest costs gold. Their tooltip warns you of
-that. Guests already in your court get the link on their Recruit button too.
+Recruits who arrive as guests ("moves to stay at your camp") get a warning that
+recruiting a guest costs gold. Guests already in your court get the link on
+their Recruit button too.
 
 When you appoint someone to a position, a **Current officers** link next to the
 sort button lists the people already holding a full-time position, with their
@@ -41,8 +39,7 @@ removed from their current position first.
   only gets the marker, with no amount: the Capering Fools camp building
   multiplies its whole score, which the game doesn't show. Skill changes a
   recruit gets from joining aren't counted.
-- **A few hires don't get the link.** Some events hire people without showing
-  the usual "will join your court" line.
+- **Hires without a "will join your court" line don't get the link.**
 - **Compatibility.** The mod replaces the vanilla "will join your court",
   "moves to stay at your court", "joins your court" and travel entourage
   recruit texts, the Recruit to Court/Camp description, the trait tooltip
