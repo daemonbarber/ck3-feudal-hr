@@ -41,3 +41,1013 @@ advhr_aptitudes_guest = {
 		}
 	}
 }
+
+# advhr_jb_<position>: nested breakdown of the join bonus for one position.
+
+advhr_jb_minister_bureaucrat_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_minister_bureaucrat_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_court_physician_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_court_physician_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_partner_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_partner_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_travel_leader_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_travel_leader_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_eparch_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_eparch_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_antiquarian_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_antiquarian_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_seneschal_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_seneschal_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_court_tutor_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_court_tutor_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_wet_nurse_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_wet_nurse_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_charioteer_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_charioteer_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_akolouthos_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_akolouthos_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_master_of_horse_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_master_of_horse_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_master_of_hunt_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_master_of_hunt_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_court_gardener_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_court_gardener_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_chronicler_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_chronicler_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_champion_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_champion_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_royal_architect_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_royal_architect_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_bailiff_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_bailiff_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_court_poet_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_court_poet_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_fixer_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_fixer_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_market_agent_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_market_agent_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_translator_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_translator_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_court_musician_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_court_musician_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_keeper_of_swans_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_keeper_of_swans_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_bodyguard_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_bodyguard_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_boyan_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_boyan_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_cherbi_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_cherbi_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_court_astrologer_court_position = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_court_astrologer_court_position_character_desc
+		}
+	}
+}
+
+advhr_jb_second_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_second_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_quartermaster_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_quartermaster_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_armorer_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_armorer_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_chief_forager_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_chief_forager_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_master_thief_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_master_thief_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_head_porter_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_head_porter_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_head_groom_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_head_groom_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_huntperson_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_huntperson_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_kennelperson_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_kennelperson_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_chief_engineer_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_chief_engineer_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_witness_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_witness_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_person_haggler_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_person_haggler_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_camp_cook_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_camp_cook_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_master_bard_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_master_bard_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_stooge_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_stooge_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_master_of_arms_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_master_of_arms_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_light_cavalry_captain_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_light_cavalry_captain_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_camelry_captain_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_camelry_captain_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_elephantry_captain_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_elephantry_captain_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_heavy_cavalry_captain_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_heavy_cavalry_captain_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_horse_archer_captain_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_horse_archer_captain_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_archer_captain_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_archer_captain_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_heavy_infantry_captain_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_heavy_infantry_captain_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_light_infantry_captain_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_light_infantry_captain_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_pike_captain_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_pike_captain_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_master_of_spoils_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_master_of_spoils_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_laureate_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_laureate_camp_officer_character_desc
+		}
+	}
+}
+
+advhr_jb_camp_priest_camp_officer = {
+	category = lifestyle
+	shown_in_encyclopedia = no
+	shown_in_ruler_designer = no
+	name = advhr_jb_name
+	flag = advhr_tooltip_trait # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
+	icon = diligent.dds # only visible if that GUI tweak is not active
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = advhr_jb_desc
+			}
+			desc = advhr_jb_camp_priest_camp_officer_character_desc
+		}
+	}
+}
