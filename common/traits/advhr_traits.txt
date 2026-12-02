@@ -4,7 +4,7 @@
 # Dummy traits, never given to anyone. Their tooltips are the nested "Aptitudes"
 # tooltip opened from a hire line: #TOOLTIP:GAME_TRAIT,<trait>,<character id>.
 # Root scope of the dynamic desc is the character from that link (the recruit).
-# advhr_aptitudes_guest is used for guest arrivals and adds the guest warning and cost.
+# advhr_aptitudes_guest is used for guest arrivals and adds a guest warning.
 
 advhr_aptitudes = {
 	category = lifestyle

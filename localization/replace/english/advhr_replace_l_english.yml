@@ -3,4 +3,4 @@
  ADD_COURTIER_TO_MY_COURT:2 "[TARGET_CHARACTER.GetShortUIName|U] will join your [CHARACTER.Custom('GetCourtConcept')] (#TOOLTIP:GAME_TRAIT,advhr_aptitudes,[TARGET_CHARACTER.GetID] #L Aptitudes#!#!)"
  I_GET_A_VISITOR:2 "[TARGET_CHARACTER.GetShortUIName|U] moves to stay at your [CHARACTER.Custom('GetCourtTypeConcept')] (#TOOLTIP:GAME_TRAIT,advhr_aptitudes_guest,[TARGET_CHARACTER.GetID] #L Aptitudes#!#!)"
  ENTERS_MY_SERVICE:2 "[TARGET_CHARACTER.GetShortUIName|U] joins your [court|E] (#TOOLTIP:GAME_TRAIT,advhr_aptitudes,[TARGET_CHARACTER.GetID] #L Aptitudes#!#!)"
- recruit_guest_interaction_desc:0 "Pay to employ [recipient.GetShortUINameNoTooltip] as your [actor.Custom('GetCourtierConcept')] (#TOOLTIP:GAME_TRAIT,advhr_aptitudes,[recipient.GetID] #L Aptitudes#!#!)\n#weak Costs#! [actor.Custom2('advhr_guest_cost', recipient.Self)]"
+ recruit_guest_interaction_desc:0 "Pay to employ [recipient.GetShortUINameNoTooltip] as your [actor.Custom('GetCourtierConcept')] (#TOOLTIP:GAME_TRAIT,advhr_aptitudes,[recipient.GetID] #L Aptitudes#!#!)"
