@@ -37,7 +37,8 @@ removed from their current position first.
   If another mod changes those parts, the note can be off (the main level
   shown before the bonus is always the game's own). Skill changes a recruit
   gets from joining aren't counted.
-- **Hires without a "will join your court" line don't get the link.**
+- **Most hires get the link.** If you find one that doesn't, open an issue or
+  leave a comment on the Workshop page.
 - **Compatibility.** The mod replaces the vanilla "will join your court",
   "moves to stay at your court", "joins your court" and travel entourage
   recruit texts, the Recruit to Court/Camp description, the trait tooltip
