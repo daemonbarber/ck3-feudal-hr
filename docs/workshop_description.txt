@@ -1,7 +1,5 @@
 [h1]Feudal HR: Recruit Aptitudes[/h1]
 
-When you're recruiting, the game tells you who someone is but not what they'd be good at. You find out after you've paid for them.
-
 This mod adds an [b]Aptitudes[/b] link to the "will join your court" (or camp) line of any hiring option: tavern recruits, garrison guards, travel events, contracts, anything that hires someone. Hover it to see how the recruit would do in each of your positions.
 
 [img]https://raw.githubusercontent.com/daemonbarber/ck3-feudal-hr/52f9a137d603e6b41c557af816546aa1a8832273/docs/aptitudes_tooltip.png[/img]
@@ -12,13 +10,15 @@ This mod adds an [b]Aptitudes[/b] link to the "will join your court" (or camp) l
 [*]Positions the recruit doesn't qualify for are left out.
 [/list]
 
+Some events bring people in as guests ("moves to stay at your camp") rather than hiring them, and recruiting a guest costs gold. Their tooltip warns you of that. Guests already in your court get the link on their Recruit button too.
+
 Works for any ruler: landless adventurers, feudal lords, clans and the rest.
 
 [h2]Things to know[/h2]
 [list]
 [*][b]Aptitude can end up a little higher once they're hired.[/b] Bonuses from your perks (Local Inspection, Professional Workforce and so on) and the camp party only kick in after they join.
 [*][b]A few hires don't get the link.[/b] Some events hire people without showing the usual "will join your court" line.
-[*][b]Compatibility.[/b] The mod replaces the vanilla "will join your court" text and the trait tooltip layout. Another mod that changes either will conflict with it.
+[*][b]Compatibility.[/b] The mod replaces the vanilla "will join your court", "moves to stay at your court" and "joins your court" texts, the Recruit to Court/Camp description and the trait tooltip layout. Another mod that changes any of them will conflict with it.
 [/list]
 
 [h2]Positions from other mods[/h2]
