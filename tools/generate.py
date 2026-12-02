@@ -77,6 +77,10 @@ HIRE_KEYS = {
     'ADD_COURTIER_TO_MY_COURT': TRAIT,  # add_courtier: "X will join your court"
     'I_GET_A_VISITOR': GUEST_TRAIT,     # add_visiting_courtier: "X moves to stay at your court" (a guest)
     'ENTERS_MY_SERVICE': TRAIT,         # "X joins your court"
+    # add_companion: "Recruit X to the travel entourage". Someone recruited to
+    # your entourage also joins your court and can be appointed.
+    'ADD_COMPANION_EFFECT': TRAIT,
+    'I_ADD_COMPANION_EFFECT': TRAIT,    # "You recruit X to your travel entourage"
 }
 # The Recruit to Court/Camp interaction (recruit_guest_interaction) for your
 # guests: its description gets the link.
