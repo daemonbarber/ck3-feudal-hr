@@ -12,6 +12,8 @@ This mod adds an [b]Aptitudes[/b] link to the "will join your court" (or camp) l
 
 Aptitude bonuses the recruit gains or loses by joining you (your estate or camp upgrades, perks, house aspirations, being your friend, minus anything their current lord gives them) are marked with an alert icon. Hover the icon for the list of bonuses, or hold [b]Ctrl[/b] to see the change on every line, e.g. "Good (Average now, +30 after joining)". A new level is only shown when it is certain; otherwise the line says the level may be higher or lower.
 
+[img]https://raw.githubusercontent.com/daemonbarber/ck3-feudal-hr/b8c8a37534b4071e761818c872043178ff12fed8/docs/after_joining_tooltip.png[/img]
+
 Recruits who arrive as guests ("moves to stay at your camp") get a warning that recruiting a guest costs gold. Guests already in your court get the link on their Recruit button too.
 
 When you appoint someone to a position, a [b]Current officers[/b] link next to the sort button lists the people already holding a full-time position, with their current role and aptitude and how they'd do in the new one. They'd have to be removed from their current position first.
