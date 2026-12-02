@@ -48,6 +48,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import pdx  # noqa: E402
+import joinbonus  # noqa: E402
 import appoint  # noqa: E402
 
 MOD_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -99,9 +100,11 @@ RECRUIT_ARG = 'ROOT.GetCharacter.Self'
 NL = '\\n'  # a literal \n inside a loc string
 
 OUT_TRIGGERS = os.path.join(MOD_ROOT, 'common', 'scripted_triggers', 'advhr_generated_triggers.txt')
+OUT_VALUES = os.path.join(MOD_ROOT, 'common', 'script_values', 'advhr_generated_values.txt')
 OUT_CUSTOM_LOC = os.path.join(MOD_ROOT, 'common', 'customizable_localization', 'advhr_generated_custom_loc.txt')
 OUT_TRAIT = os.path.join(MOD_ROOT, 'common', 'traits', 'advhr_traits.txt')
 OUT_GUI = os.path.join(MOD_ROOT, 'gui', 'advhr_trait_tooltip.gui')
+OUT_TEXTICONS = os.path.join(MOD_ROOT, 'gui', 'advhr_texticons.gui')
 OUT_LOC = os.path.join(MOD_ROOT, 'localization', 'english', 'advhr_generated_l_english.yml')
 OUT_APPOINT_GUI = os.path.join(MOD_ROOT, 'gui', 'window_court_position_appoint.gui')
 OUT_APPOINT_LOC = os.path.join(MOD_ROOT, 'localization', 'english', 'advhr_appoint_l_english.yml')
@@ -140,10 +143,15 @@ def load_positions(game, mods):
         for key, op, val in pdx.parse_file(path):
             if op != '=' or not isinstance(val, list):
                 continue
+            apt = pdx.get(val, 'aptitude')
+            terms, warnings = joinbonus.extract(apt) if isinstance(apt, list) else ([], [])
             positions[key] = {  # later definitions replace earlier ones
                 'key': key,
                 'sort_order': sort_order(val),
                 'source': os.path.relpath(path, os.path.dirname(path) + '/../../..'),
+                'terms': terms,
+                'bp': joinbonus.breakpoints(val),
+                'warnings': warnings,
             }
     # Highest sort_order first, as in the court positions window.
     return sorted(positions.values(), key=lambda p: (-p['sort_order'], p['key']))
@@ -172,13 +180,90 @@ def gen_triggers(positions):
                    f'\temploys_court_position = {k}\n'
                    f'\tNOT = {{ can_employ_court_position_type = {k} }}\n'
                    f'\tadvhr_cand_{k}_trigger = yes\n}}\n')
-        out.append(f'advhr_better_{k}_trigger = {{\n'
-                   f'\tadvhr_filled_{k}_trigger = yes\n'
-                   f'\tcourt_position:{k} = {{ aptitude:{k} < scope:advhr_recruit.aptitude:{k} }}\n}}\n\n')
+        if p['terms']:
+            out.append(join_triggers(p))
+            better = ''.join(f'\t\tAND = {{ advhr_eff{t}_{k}_trigger = yes '
+                             f'court_position:{k} = {{ aptitude:{k} < {t} }} }}\n' for t in range(1, 5))
+            out.append(f'advhr_better_{k}_trigger = {{\n'
+                       f'\tadvhr_filled_{k}_trigger = yes\n'
+                       f'\tOR = {{\n{better}\t}}\n}}\n\n')
+        else:
+            out.append(f'advhr_better_{k}_trigger = {{\n'
+                       f'\tadvhr_filled_{k}_trigger = yes\n'
+                       f'\tcourt_position:{k} = {{ aptitude:{k} < scope:advhr_recruit.aptitude:{k} }}\n}}\n\n')
     for kind in ('open', 'filled', 'better'):
         out.append(f'advhr_any_{kind}_trigger = {{\n\tOR = {{\n')
         out.extend(f'\t\tadvhr_{kind}_{p["key"]}_trigger = yes\n' for p in positions)
         out.append('\t}\n}\n\n')
+    # Some listed position has a join bonus (for the "Hold Ctrl" hint).
+    out.append('advhr_any_jb_trigger = {\n\tOR = {\n')
+    for p in positions:
+        if p['terms']:
+            k = p['key']
+            out.append(f'\t\tAND = {{ scope:advhr_recruit = {{ NOT = {{ {jb_value(k)} = 0 }} }} '
+                       f'OR = {{ advhr_open_{k}_trigger = yes advhr_filled_{k}_trigger = yes }} }}\n')
+    out.append('\t}\n}\n\n')
+    return ''.join(out)
+
+
+# --------------------------------------------------------------------------
+# Join bonuses (see tools/joinbonus.py)
+# --------------------------------------------------------------------------
+
+def jb_value(k, i=None):
+    return f'advhr_jb_{k}' if i is None else f'advhr_jb_{k}_{i}'
+
+
+def gen_values(positions):
+    out = [HEADER,
+           '# Aptitude bonuses that depend on the employer, copied from each position\'s\n'
+           '# aptitude formula by tools/joinbonus.py. Evaluated in the recruit\'s scope, with\n'
+           '# scope:advhr_employer = you and scope:advhr_recruit = the recruit saved.\n'
+           '# advhr_jb_<position>_<n> = that term with you as employer, minus the same term\n'
+           '# as it applies to the recruit now. advhr_jb_<position> = the sum.\n\n']
+    for p in positions:
+        k = p['key']
+        if not p['terms']:
+            continue
+        out.append(f'# {p["source"]}\n')
+        for i, term in enumerate(p['terms']):
+            mine = joinbonus.serialize(joinbonus.rewrite(term['block'], mine=True), 2)
+            theirs = joinbonus.serialize(joinbonus.rewrite(term['block'], mine=False), 2)
+            out.append(f'{jb_value(k, i)} = {{\n'
+                       f'\tadd = {{\n\t\tvalue = 0\n{mine}\t}}\n'
+                       f'\tsubtract = {{\n\t\tvalue = 0\n{theirs}\t}}\n}}\n')
+        total = ''.join(f'\tadd = {jb_value(k, i)}\n' for i in range(len(p['terms'])))
+        out.append(f'{jb_value(k)} = {{\n\tvalue = 0\n{total}}}\n\n')
+    return ''.join(out)
+
+
+def level_trigger(p, pred):
+    """Trigger body: the recruit's level and net bonus satisfy pred(shown, may, L, n)."""
+    k, var = p['key'], jb_value(p['key'])
+    alts = []
+    for L in range(5):
+        cond = joinbonus.range_condition(var, joinbonus.ranges(L, p['bp'], pred))
+        if cond == '':
+            continue
+        lvl = f'scope:advhr_recruit.aptitude:{k} = {L}'
+        alts.append(f'AND = {{ {lvl} }}' if cond is None else
+                    f'AND = {{ {lvl} scope:advhr_recruit = {{ {cond} }} }}')
+    if not alts:
+        return '\talways = no\n'
+    return '\tOR = {\n' + ''.join(f'\t\t{a}\n' for a in alts) + '\t}\n'
+
+
+def join_triggers(p):
+    """Shown level (eff0-4), level change, uncertainty and direction for one position."""
+    k = p['key']
+    out = []
+    for t in range(5):
+        out.append(f'advhr_eff{t}_{k}_trigger = {{\n'
+                   + level_trigger(p, lambda s, m, L, n, t=t: s == t) + '}\n')
+    out.append(f'advhr_chg_{k}_trigger = {{\n' + level_trigger(p, lambda s, m, L, n: s != L) + '}\n')
+    out.append(f'advhr_may_{k}_trigger = {{\n' + level_trigger(p, lambda s, m, L, n: m) + '}\n')
+    out.append(f'advhr_jup_{k}_trigger = {{ scope:advhr_recruit = {{ {jb_value(k)} > 0 }} }}\n')
+    out.append(f'advhr_jdown_{k}_trigger = {{ scope:advhr_recruit = {{ {jb_value(k)} < 0 }} }}\n')
     return ''.join(out)
 
 
@@ -186,7 +271,7 @@ def gen_triggers(positions):
 # Customizable localization (root = you, scope:second = the recruit)
 # --------------------------------------------------------------------------
 
-SETUP = 'setup_scope = { scope:second = { save_scope_as = advhr_recruit } }'
+SETUP = 'setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } }'
 
 
 def custom_loc(name, entries):
@@ -218,11 +303,16 @@ def gen_custom_loc(positions):
     out.append(custom_loc('advhr_hdr_filled_up', [
         (SETUP, ['advhr_any_better_trigger = yes', 'advhr_any_open_trigger = yes'], 'advhr_filled_header_spaced'),
         (SETUP, ['advhr_any_better_trigger = yes'], 'advhr_filled_header')]))
-    # "Hold Ctrl" hint, shown (without Ctrl) whenever something is filled.
+    # "Hold Ctrl" hint, shown (without Ctrl) whenever something is filled or a
+    # line has a join-bonus marker.
+    spaced = 'OR = { advhr_any_open_trigger = yes advhr_any_better_trigger = yes }'
     out.append(custom_loc('advhr_hint_filled', [
-        (SETUP, ['advhr_any_filled_trigger = yes',
-                 'OR = { advhr_any_open_trigger = yes advhr_any_better_trigger = yes }'], 'advhr_ctrl_hint_spaced'),
-        (SETUP, ['advhr_any_filled_trigger = yes'], 'advhr_ctrl_hint')]))
+        (SETUP, ['advhr_any_filled_trigger = yes', 'advhr_any_jb_trigger = yes', spaced], 'advhr_ctrl_hint_both_spaced'),
+        (SETUP, ['advhr_any_filled_trigger = yes', 'advhr_any_jb_trigger = yes'], 'advhr_ctrl_hint_both'),
+        (SETUP, ['advhr_any_filled_trigger = yes', spaced], 'advhr_ctrl_hint_spaced'),
+        (SETUP, ['advhr_any_filled_trigger = yes'], 'advhr_ctrl_hint'),
+        (SETUP, ['advhr_any_jb_trigger = yes', spaced], 'advhr_ctrl_hint_jb_spaced'),
+        (SETUP, ['advhr_any_jb_trigger = yes'], 'advhr_ctrl_hint_jb')]))
     out.append(custom_loc('advhr_hdr_none', [
         (SETUP, ['NOR = { advhr_any_open_trigger = yes advhr_any_filled_trigger = yes }'], 'advhr_none')]))
     out.append('\n')
@@ -230,29 +320,85 @@ def gen_custom_loc(positions):
     for p in positions:
         k = p['key']
         for lvl in LEVELS:
-            # Cheapest checks first.
+            # Cheapest checks first. With join bonuses, sorted by the level shown.
+            level = (f'advhr_eff{lvl}_{k}_trigger = yes' if p['terms'] else
+                     f'scope:advhr_recruit.aptitude:{k} = {lvl}')
             out.append(custom_loc(f'advhr_o{lvl}_{k}', [
-                (SETUP, [f'can_employ_court_position_type = {k}',
-                         f'scope:advhr_recruit.aptitude:{k} = {lvl}',
+                (SETUP, [f'can_employ_court_position_type = {k}', level,
                          f'advhr_cand_{k}_trigger = yes'], f'advhr_open_{k}')]))
         # Filled positions are few, so they are listed in position order (not
         # sorted by aptitude), which keeps the report string a fraction of the size.
-        setup = ('setup_scope = { scope:second = { save_scope_as = advhr_recruit } '
+        setup = ('setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit } '
                  f'court_position:{k} ?= {{ save_scope_as = advhr_holder }} }}')
         base = [f'employs_court_position = {k}',
                 f'advhr_filled_{k}_trigger = yes',
                 'exists = scope:advhr_holder']
+        if p['terms']:
+            # Compare the level shown (with join bonus) against the holder's.
+            def cmp(op):
+                return ('OR = { ' + ' '.join(f'AND = {{ advhr_eff{t}_{k}_trigger = yes '
+                                             f'scope:advhr_holder.aptitude:{k} {op} {t} }}'
+                                             for t in range(5)) + ' }')
+            better, worse, same = cmp('<'), cmp('>'), cmp('=')
+        else:
+            better = f'scope:advhr_recruit.aptitude:{k} > scope:advhr_holder.aptitude:{k}'
+            worse = f'scope:advhr_recruit.aptitude:{k} < scope:advhr_holder.aptitude:{k}'
+            same = f'scope:advhr_recruit.aptitude:{k} = scope:advhr_holder.aptitude:{k}'
         # Upgrades: always shown.
         out.append(custom_loc(f'advhr_fb_{k}', [
-            (setup, base + [f'scope:advhr_recruit.aptitude:{k} > scope:advhr_holder.aptitude:{k}'],
-             f'advhr_filled_better_{k}')]))
+            (setup, base + [better], f'advhr_filled_better_{k}')]))
         # Worse / same: only called while Ctrl is held.
         out.append(custom_loc(f'advhr_fx_{k}', [
-            (setup, base + [f'scope:advhr_recruit.aptitude:{k} < scope:advhr_holder.aptitude:{k}'],
-             f'advhr_filled_worse_{k}'),
-            (setup, base + [f'scope:advhr_recruit.aptitude:{k} = scope:advhr_holder.aptitude:{k}'],
-             f'advhr_filled_same_{k}')]))
+            (setup, base + [worse], f'advhr_filled_worse_{k}'),
+            (setup, base + [same], f'advhr_filled_same_{k}')]))
+        if p['terms']:
+            out.append(join_custom_loc(p))
     return ''.join(out)
+
+
+# A loc data function evaluating a script value doesn't see the custom loc's
+# saved scopes (tested: always 0), so the setup computes the value and saves it
+# with save_scope_value_as; the text reads it back by name from the top scope
+# (SCOPE.GetValue; a bare advhr_value.GetValue is not a data function).
+VALUE_TEXT = "[SCOPE.GetValue('advhr_value')|0]"
+# The number format has no plus sign, so gains get one written in front.
+GAIN_TEXT = f'#P +{VALUE_TEXT}#!'
+LOSS_TEXT = f'#N {VALUE_TEXT}#!'
+
+
+def value_setup(value):
+    return ('setup_scope = { save_scope_as = advhr_employer scope:second = { save_scope_as = advhr_recruit '
+            f'save_scope_value_as = {{ name = advhr_value value = {value} }} }} }}')
+
+
+def join_custom_loc(p):
+    """Level shown, its suffix, and the source lines of the nested breakdown."""
+    k = p['key']
+    out = [custom_loc(f'advhr_lv_{k}', [
+        (SETUP, [f'advhr_eff{t}_{k}_trigger = yes'], f'advhr_lv{t}') for t in LEVELS])]
+    entries = []
+    for d in ('up', 'down'):
+        for now in (True, False):
+            for may in (True, False):
+                trig = [f'advhr_j{d}_{k}_trigger = yes',
+                        f'advhr_chg_{k}_trigger = {"yes" if now else "no"}',
+                        f'advhr_may_{k}_trigger = {"yes" if may else "no"}']
+                entries.append((value_setup(jb_value(k)), trig, sx_key(k, d, now, may)))
+    out.append(custom_loc(f'advhr_sx_{k}', entries))
+    # Compact form (Ctrl not held): just a marker linking to the breakdown.
+    out.append(custom_loc(f'advhr_sxc_{k}', [
+        (SETUP, [f'advhr_jup_{k}_trigger = yes'], f'advhr_sxc_{k}_up'),
+        (SETUP, [f'advhr_jdown_{k}_trigger = yes'], f'advhr_sxc_{k}_down')]))
+    for i in range(len(p['terms'])):
+        v = jb_value(k, i)
+        out.append(custom_loc(f'advhr_src_{k}_{i}', [
+            (value_setup(v), [f'scope:advhr_recruit = {{ {v} > 0 }}'], f'advhr_src_gain_{k}_{i}'),
+            (value_setup(v), [f'scope:advhr_recruit = {{ {v} < 0 }}'], f'advhr_src_loss_{k}_{i}')]))
+    return ''.join(out)
+
+
+def sx_key(k, direction, now, may):
+    return f'advhr_sx_{k}_{direction}' + ('_now' if now else '') + ('_may' if may else '')
 
 
 # --------------------------------------------------------------------------
@@ -296,19 +442,74 @@ def gen_loc(positions):
            f' advhr_filled_header_spaced:0 "{NL}{NL}#bold Filled positions#!"\n',
            ' advhr_none:0 "#weak Not eligible for any of your positions#!"\n',
            f' advhr_ctrl_hint:0 "#weak Hold Ctrl to compare with all filled positions#!"\n',
-           f' advhr_ctrl_hint_spaced:0 "{NL}{NL}#weak Hold Ctrl to compare with all filled positions#!"\n']
+           f' advhr_ctrl_hint_spaced:0 "{NL}{NL}$advhr_ctrl_hint$"\n',
+           f' advhr_ctrl_hint_both:0 "#weak Hold Ctrl to compare with all filled positions and see bonuses after joining (@{MARKER_ICON}!)#!"\n',
+           f' advhr_ctrl_hint_both_spaced:0 "{NL}{NL}$advhr_ctrl_hint_both$"\n',
+           f' advhr_ctrl_hint_jb:0 "#weak Hold Ctrl to see bonuses after joining (@{MARKER_ICON}!)#!"\n',
+           f' advhr_ctrl_hint_jb_spaced:0 "{NL}{NL}$advhr_ctrl_hint_jb$"\n']
     for p in positions:
         k = p['key']
         bullet = f'{NL}$EFFECT_LIST_BULLET$'
         name = f"[GetCourtPositionType('{k}').GetName]"
         mine = f"[advhr_recruit.GetCourtPositionAptitude( GetCourtPositionType('{k}') )]"
+        if p['terms']:
+            # Nested calls: the level shown (with join bonus) and its suffix.
+            mine = (f"[GetPlayer.Custom2('advhr_lv_{k}', advhr_recruit.Self)]"
+                    f"[Select_CString( IsCtrlDown, GetPlayer.Custom2('advhr_sx_{k}', advhr_recruit.Self), "
+                    f"GetPlayer.Custom2('advhr_sxc_{k}', advhr_recruit.Self) )]")
         theirs = (f"[advhr_holder.GetShortUIName] "
                   f"([advhr_holder.GetCourtPositionAptitude( GetCourtPositionType('{k}') )])")
         out.append(f' advhr_open_{k}:0 "{bullet}{name}: {mine}"\n')
         out.append(f' advhr_filled_better_{k}:0 "{bullet}{name}: {mine} #P upgrade#! #weak over#! {theirs}"\n')
         out.append(f' advhr_filled_worse_{k}:0 "{bullet}{name}: {mine} #N worse#! #weak than#! {theirs}"\n')
         out.append(f' advhr_filled_same_{k}:0 "{bullet}{name}: {mine} #weak same as#! {theirs}"\n')
+    out += join_loc(positions)
     return ''.join(out)
+
+
+LEVEL_NAMES = ['terrible', 'poor', 'average', 'good', 'excellent']
+
+
+def jb_trait(k):
+    return f'advhr_jb_{k}'
+
+
+def join_loc(positions):
+    out = [' # Join bonuses\n',
+           ' advhr_jb_name:0 "After Joining"\n',
+           ' advhr_jb_desc:0 "Aptitude bonuses from your court that a recruit gets once they join."\n',
+           ' advhr_jb_footer:0 "#weak Bonuses your court gives this position, minus any they already get '
+           'where they are now.#!"\n']
+    out += [f' advhr_lv{t}:0 "$aptitude_{LEVEL_NAMES[t]}$"\n' for t in range(5)]
+    for p in positions:
+        k = p['key']
+        if not p['terms']:
+            continue
+        now = f"[advhr_recruit.GetCourtPositionAptitude( GetCourtPositionType('{k}') )]"
+        for d in ('up', 'down'):
+            number = GAIN_TEXT if d == 'up' else LOSS_TEXT
+            link_ = f"#TOOLTIP:GAME_TRAIT,{jb_trait(k)},[advhr_recruit.GetID] #L {number}#!#! after joining"
+            for has_now in (True, False):
+                for may in (True, False):
+                    parts = ([f'{now} now'] if has_now else []) + [link_]
+                    if may:
+                        parts.append('may be higher' if d == 'up' else 'may be lower')
+                    text = ' #weak (#!' + '#weak , #!'.join(parts) + '#weak )#!'
+                    out.append(f' {sx_key(k, d, has_now, may)}:0 "{text}"\n')
+        # Marker: vanilla's alert icon (the one on the appoint window's
+        # "Powerful agent" warning), linking to the breakdown.
+        for d in ('up', 'down'):
+            out.append(f' advhr_sxc_{k}_{d}:0 " #TOOLTIP:GAME_TRAIT,{jb_trait(k)},[advhr_recruit.GetID] '
+                       f'@{MARKER_ICON}!#!"\n')
+        name = f"[GetCourtPositionType('{k}').GetName]"
+        body = f'#bold {name} after joining your court#!'
+        body += ''.join(f"[GetPlayer.Custom2('advhr_src_{k}_{i}', {RECRUIT_ARG})]" for i in range(len(p['terms'])))
+        out.append(f' {jb_trait(k)}_character_desc:0 "{body}{NL}{NL}$advhr_jb_footer$"\n')
+        for i, term in enumerate(p['terms']):
+            label = f'${term["descs"][0]}$' if term['descs'] else 'Other'
+            out.append(f' advhr_src_gain_{k}_{i}:0 "{NL}$EFFECT_LIST_BULLET${GAIN_TEXT} {label}"\n')
+            out.append(f' advhr_src_loss_{k}_{i}:0 "{NL}$EFFECT_LIST_BULLET${LOSS_TEXT} {label}"\n')
+    return out
 
 
 def find_loc(game, key):
@@ -341,21 +542,21 @@ def gen_replace(game):
 # Trait and GUI
 # --------------------------------------------------------------------------
 
-def gen_trait():
-    def trait(key):
+def gen_trait(positions):
+    def trait(key, name=f'{TRAIT}_name', generic=f'{TRAIT}_desc'):
         return f'''\
 {key} = {{
 	category = lifestyle
 	shown_in_encyclopedia = no
 	shown_in_ruler_designer = no
-	name = {TRAIT}_name
+	name = {name}
 	flag = {TRAIT_FLAG} # gui/advhr_trait_tooltip.gui hides the icon and replaces the category label
 	icon = diligent.dds # only visible if that GUI tweak is not active
 	desc = {{
 		first_valid = {{
 			triggered_desc = {{
 				trigger = {{ NOT = {{ exists = this }} }}
-				desc = {TRAIT}_desc
+				desc = {generic}
 			}}
 			desc = {key}_character_desc
 		}}
@@ -367,7 +568,10 @@ def gen_trait():
             '# tooltip opened from a hire line: #TOOLTIP:GAME_TRAIT,<trait>,<character id>.\n'
             '# Root scope of the dynamic desc is the character from that link (the recruit).\n'
             f'# {GUEST_TRAIT} is used for guest arrivals and adds a guest warning.\n\n'
-            + trait(TRAIT) + '\n' + trait(GUEST_TRAIT))
+            + trait(TRAIT) + '\n' + trait(GUEST_TRAIT) + '\n'
+            + '# advhr_jb_<position>: nested breakdown of the join bonus for one position.\n\n'
+            + '\n'.join(trait(jb_trait(p['key']), 'advhr_jb_name', 'advhr_jb_desc')
+                        for p in positions if p['terms']))
 
 
 def gen_gui(game):
@@ -389,6 +593,21 @@ def gen_gui(game):
             '# Copy of the character_trait_tooltip template with two changes for traits\n'
             f'# flagged {TRAIT_FLAG}: the icon is hidden and the category label is\n'
             '# replaced. Every other trait renders exactly as in vanilla.\n\n' + tpl)
+
+
+MARKER_ICON = 'advhr_alert_icon'
+
+
+def gen_texticons(game):
+    """A smaller copy of vanilla's alert_icon for the join-bonus marker."""
+    text = open(os.path.join(game, 'gui', 'texticons.gui'), encoding='utf-8-sig').read()
+    m = re.search(r'icon = alert_icon\s+iconsize = \{\s+texture = ("[^"]+")', text)
+    if not m:
+        sys.exit('alert_icon not found in gui/texticons.gui; update gen_texticons()')
+    return ('# GENERATED by tools/generate.py: vanilla alert_icon at a smaller size.\n\n'
+            f'texticon = {{\n\ticon = {MARKER_ICON}\n\ticonsize = {{\n'
+            f'\t\ttexture = {m.group(1)}\n\t\tsize = {{ 18 18 }}\n\t\toffset = {{ 0 4 }}\n'
+            '\t\tfontsize = 16\n\t}\n}\n')
 
 
 # --------------------------------------------------------------------------
@@ -424,8 +643,8 @@ def descriptor_value(folder, key):
 def write_patch(out_dir, game, positions, mods):
     """A small mod that replaces the position-list files of the main mod.
 
-    Only these four files depend on the list of positions: three for the
-    Aptitudes report, and the appoint window, which lists full-time positions
+    Only these files depend on the list of positions: five for the
+    Aptitudes report (with the join bonuses), and the appoint window, which lists full-time positions
     (including any the other mods add) for Current officers. A file at the same
     path in a mod that loads later replaces the main mod's copy; listing the
     main mod as a dependency makes the launcher load the patch after it.
@@ -439,6 +658,8 @@ def write_patch(out_dir, game, positions, mods):
         os.path.relpath(OUT_TRIGGERS, MOD_ROOT): gen_triggers(positions),
         os.path.relpath(OUT_CUSTOM_LOC, MOD_ROOT): gen_custom_loc(positions),
         os.path.relpath(OUT_LOC, MOD_ROOT): gen_loc(positions),
+        os.path.relpath(OUT_VALUES, MOD_ROOT): gen_values(positions),
+        os.path.relpath(OUT_TRAIT, MOD_ROOT): gen_trait(positions),
         os.path.relpath(OUT_APPOINT_GUI, MOD_ROOT): appoint.gen_window(game, appoint.job_positions(game, mods)),
     }
     for rel, text in files.items():
@@ -475,7 +696,11 @@ def main():
         if not os.path.isdir(m):
             sys.exit(f'Mod folder not found: {m}')
     positions = load_positions(game, args.mod)
-    print(f'{game}\n{len(positions)} court position types')
+    print(f'{game}\n{len(positions)} court position types, '
+          f'{sum(1 for p in positions if p["terms"])} with join bonuses')
+    for p in positions:
+        for w in p['warnings']:
+            print(f'  {p["key"]}: {w}')
 
     if args.mod:
         write_patch(args.patch_dir, game, positions, args.mod)
@@ -483,15 +708,17 @@ def main():
 
     write(OUT_TRIGGERS, gen_triggers(positions))
     write(OUT_CUSTOM_LOC, gen_custom_loc(positions))
-    write(OUT_TRAIT, gen_trait())
+    write(OUT_TRAIT, gen_trait(positions))
+    write(OUT_VALUES, gen_values(positions))
     write(OUT_GUI, gen_gui(game))
+    write(OUT_TEXTICONS, gen_texticons(game))
     write(OUT_LOC, gen_loc(positions))
     write(OUT_REPLACE, gen_replace(game))
     jobs = appoint.job_positions(game)
     write(OUT_APPOINT_GUI, appoint.gen_window(game, jobs))
     write(OUT_APPOINT_LOC, appoint.gen_loc())
     print(f'{len(jobs)} full-time position types')
-    for path in (OUT_TRIGGERS, OUT_CUSTOM_LOC, OUT_TRAIT, OUT_GUI, OUT_LOC, OUT_REPLACE,
+    for path in (OUT_TRIGGERS, OUT_VALUES, OUT_CUSTOM_LOC, OUT_TRAIT, OUT_GUI, OUT_TEXTICONS, OUT_LOC, OUT_REPLACE,
                  OUT_APPOINT_GUI, OUT_APPOINT_LOC):
         print('wrote', os.path.relpath(path, MOD_ROOT))
 
