@@ -35,10 +35,8 @@ removed from their current position first.
 - **Bonuses after joining are read from the position formulas.** The mod
   copies only the parts of each aptitude formula that depend on the employer.
   If another mod changes those parts, the note can be off (the main level
-  shown before the bonus is always the game's own). The Stooge camp officer
-  only gets the marker, with no amount: the Capering Fools camp building
-  multiplies its whole score, which the game doesn't show. Skill changes a
-  recruit gets from joining aren't counted.
+  shown before the bonus is always the game's own). Skill changes a recruit
+  gets from joining aren't counted.
 - **Hires without a "will join your court" line don't get the link.**
 - **Compatibility.** The mod replaces the vanilla "will join your court",
   "moves to stay at your court", "joins your court" and travel entourage

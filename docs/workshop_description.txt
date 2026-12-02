@@ -22,7 +22,7 @@ Works for any ruler: landless adventurers, feudal lords, clans and the rest.
 
 [h2]Things to know[/h2]
 [list]
-[*][b]Bonuses after joining are read from the position formulas.[/b] If another mod changes how a position's aptitude works, the note can be off; the level before the bonus is always the game's own. The Stooge camp officer only gets the marker, with no amount, since the Capering Fools camp building multiplies its whole score. Skill changes a recruit gets from joining aren't counted.
+[*][b]Bonuses after joining are read from the position formulas.[/b] If another mod changes how a position's aptitude works, the note can be off; the level before the bonus is always the game's own. Skill changes a recruit gets from joining aren't counted.
 [*][b]Hires without a "will join your court" line don't get the link.[/b]
 [*][b]Compatibility.[/b] The mod replaces the vanilla "will join your court", "moves to stay at your court", "joins your court" and travel entourage recruit texts, the Recruit to Court/Camp description, the trait tooltip layout and the court position appoint window. Another mod that changes any of them will conflict with it.
 [/list]
