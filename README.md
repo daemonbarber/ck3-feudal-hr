@@ -19,6 +19,8 @@ for the list of bonuses, or hold Ctrl to see the change on every line, e.g.
 "Good (Average now, +30 after joining)". A new level is only shown when it is
 certain; otherwise the line says the level may be higher or lower.
 
+![The After Joining breakdown for a Personal Physician](docs/after_joining_tooltip.png)
+
 Recruits who arrive as guests ("moves to stay at your camp") get a warning that
 recruiting a guest costs gold. Guests already in your court get the link on
 their Recruit button too.
