@@ -45,7 +45,8 @@ removed from their current position first.
   layout and the court position appoint window. If another mod changes the
   same thing, whichever loads last wins: you lose the Aptitudes link on those
   lines, the Recruit Preview look of the tooltip, the Current officers link, or
-  the other mod's change. Nothing breaks beyond that.
+  the other mod's change. Nothing breaks beyond that, so load this mod before
+  such mods to keep their changes.
 
 ## Positions from other mods
 
