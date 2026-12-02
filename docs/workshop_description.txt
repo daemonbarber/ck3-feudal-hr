@@ -24,10 +24,10 @@ Works for any ruler: landless adventurers, feudal lords, clans and the rest.
 
 [h2]Things to know[/h2]
 [list]
-[*][b]Bonuses after joining are read from the position formulas.[/b] If another mod changes how a position's aptitude works, the note can be off; the level before the bonus is always the game's own. Skill changes a recruit gets from joining aren't counted.
+[*][b]Bonuses after joining are read from the position formulas.[/b] If another mod changes how a position's aptitude works, the note can be off unless you build the Extra Positions patch with it (see below). The level before the bonus is always the game's own. Skill changes a recruit gets from joining aren't counted.
 [*][b]Most hires get the link.[/b] If you find one that doesn't, leave a comment.
 [*][b]Compatibility.[/b] The mod replaces the vanilla "will join your court", "moves to stay at your court", "joins your court" and travel entourage recruit texts, the Recruit to Court/Camp description, the trait tooltip layout and the court position appoint window. If another mod changes the same thing, whichever loads last wins: you lose the Aptitudes link on those lines, the Recruit Preview look of the tooltip, the Current officers link, or the other mod's change. Nothing breaks beyond that, so load this mod before such mods to keep their changes.
 [/list]
 
 [h2]Positions from other mods[/h2]
-Only vanilla positions are included. If another mod adds positions, you can build a small patch that adds them. It needs Python; instructions are on [url=https://github.com/daemonbarber/ck3-feudal-hr]GitHub[/url].
+Only vanilla positions are included. If another mod adds positions or changes how existing positions' aptitude is calculated, you can build a small patch that includes them, so the bonuses after joining match that mod's formulas. It needs Python; instructions are on [url=https://github.com/daemonbarber/ck3-feudal-hr]GitHub[/url].

@@ -36,9 +36,10 @@ removed from their current position first.
 
 - **Bonuses after joining are read from the position formulas.** The mod
   copies only the parts of each aptitude formula that depend on the employer.
-  If another mod changes those parts, the note can be off (the main level
-  shown before the bonus is always the game's own). Skill changes a recruit
-  gets from joining aren't counted.
+  If another mod changes those parts, the note can be off unless you build the
+  Extra Positions patch with it (see below). The main level shown before the
+  bonus is always the game's own. Skill changes a recruit gets from joining
+  aren't counted.
 - **Most hires get the link.** If you find one that doesn't, open an issue or
   leave a comment on the Workshop page.
 - **Compatibility.** The mod replaces the vanilla "will join your court",
@@ -52,10 +53,11 @@ removed from their current position first.
 
 ## Positions from other mods
 
-Only vanilla positions are included. If another mod adds positions, you can
-build a small patch that adds them. You'll need
-[Python](https://www.python.org/downloads/) and a copy of this repository
-(**Code → Download ZIP** on GitHub). From the repository folder, run:
+Only vanilla positions are included. If another mod adds positions or changes
+how existing positions' aptitude is calculated, you can build a small patch
+that includes them, so the bonuses after joining match that mod's formulas.
+You'll need [Python](https://www.python.org/downloads/) and a copy of this
+repository (**Code → Download ZIP** on GitHub). From the repository folder, run:
 
 ```
 python tools/generate.py --mod "<path to the other mod>"
