@@ -836,7 +836,7 @@ def write_patch(out_dir, game, positions, mods):
 
     print(f'Patch written to {os.path.abspath(out_dir)}')
     print(f'  includes positions from: {", ".join(included)}')
-    print(f'Enable "{PATCH_NAME}" in the launcher, below "{main_name}".')
+    print(f'Enable "{PATCH_NAME}" in the launcher, directly below "{main_name}".')
 
 
 def main():

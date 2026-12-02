@@ -63,8 +63,8 @@ Repeat `--mod` for each mod you want to include. Workshop mods are in
 `steamapps/workshop/content/1158310/<mod id>`.
 
 This creates **Feudal HR: Extra Positions** in your CK3 mod folder. Enable
-it in the launcher below this mod, and only together with the mods it was built
-from. Rebuild it when you add or remove one of them.
+it in the launcher directly below this mod, and only together with the mods it
+was built from. Rebuild it when you add or remove one of them.
 
 If CK3 isn't installed in the usual Steam folder, pass the game folder first:
 
