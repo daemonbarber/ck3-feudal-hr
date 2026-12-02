@@ -42,8 +42,10 @@ removed from their current position first.
 - **Compatibility.** The mod replaces the vanilla "will join your court",
   "moves to stay at your court", "joins your court" and travel entourage
   recruit texts, the Recruit to Court/Camp description, the trait tooltip
-  layout and the court position appoint window. Another mod that changes any
-  of them will conflict with it.
+  layout and the court position appoint window. If another mod changes the
+  same thing, whichever loads last wins: you lose the Aptitudes link on those
+  lines, the Recruit Preview look of the tooltip, the Current officers link, or
+  the other mod's change. Nothing breaks beyond that.
 
 ## Positions from other mods
 
