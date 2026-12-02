@@ -16,6 +16,13 @@ Some events bring people in as guests ("moves to stay at your camp") rather
 than hiring them, and recruiting a guest costs gold. Their tooltip warns you of
 that. Guests already in your court get the link on their Recruit button too.
 
+When you appoint someone to a position, a **Current officers** link next to the
+sort button lists the people already holding a full-time position, with their
+current role and aptitude and how they'd do in the new one. They'd have to be
+removed from their current position first.
+
+![The Current officers tooltip in the appoint window](docs/current_officers_tooltip.png)
+
 ## Things to know
 
 - **Aptitude can end up a little higher once they're hired.** Bonuses from
@@ -25,8 +32,8 @@ that. Guests already in your court get the link on their Recruit button too.
   the usual "will join your court" line.
 - **Compatibility.** The mod replaces the vanilla "will join your court",
   "moves to stay at your court" and "joins your court" texts, the Recruit to
-  Court/Camp description and the trait tooltip layout. Another mod that changes
-  any of them will conflict with it.
+  Court/Camp description, the trait tooltip layout and the court position
+  appoint window. Another mod that changes any of them will conflict with it.
 
 ## Positions from other mods
 
