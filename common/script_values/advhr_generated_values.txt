@@ -1095,11 +1095,20 @@ advhr_jbg_court_physician_court_position_0 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+						add = {
+							value = company_infirmary_physician_aptitude_06_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 						add = {
 							value = company_infirmary_physician_aptitude_05_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_05
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
 						}
 					}
 					else_if = {
@@ -1108,7 +1117,7 @@ advhr_jbg_court_physician_court_position_0 = {
 						}
 						add = {
 							value = company_infirmary_physician_aptitude_04_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_04
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
 						}
 					}
 					else_if = {
@@ -1117,7 +1126,7 @@ advhr_jbg_court_physician_court_position_0 = {
 						}
 						add = {
 							value = company_infirmary_physician_aptitude_03_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_03
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
 						}
 					}
 					else_if = {
@@ -1126,7 +1135,7 @@ advhr_jbg_court_physician_court_position_0 = {
 						}
 						add = {
 							value = company_infirmary_physician_aptitude_02_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_02
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
 						}
 					}
 					else_if = {
@@ -1135,7 +1144,7 @@ advhr_jbg_court_physician_court_position_0 = {
 						}
 						add = {
 							value = company_infirmary_physician_aptitude_01_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_01
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
 						}
 					}
 				}
@@ -1231,11 +1240,20 @@ advhr_jbg_court_physician_court_position_0 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+						add = {
+							value = company_infirmary_physician_aptitude_06_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 						add = {
 							value = company_infirmary_physician_aptitude_05_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_05
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
 						}
 					}
 					else_if = {
@@ -1244,7 +1262,7 @@ advhr_jbg_court_physician_court_position_0 = {
 						}
 						add = {
 							value = company_infirmary_physician_aptitude_04_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_04
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
 						}
 					}
 					else_if = {
@@ -1253,7 +1271,7 @@ advhr_jbg_court_physician_court_position_0 = {
 						}
 						add = {
 							value = company_infirmary_physician_aptitude_03_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_03
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
 						}
 					}
 					else_if = {
@@ -1262,7 +1280,7 @@ advhr_jbg_court_physician_court_position_0 = {
 						}
 						add = {
 							value = company_infirmary_physician_aptitude_02_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_02
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
 						}
 					}
 					else_if = {
@@ -1271,7 +1289,7 @@ advhr_jbg_court_physician_court_position_0 = {
 						}
 						add = {
 							value = company_infirmary_physician_aptitude_01_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_01
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
 						}
 					}
 				}
@@ -1470,6 +1488,11 @@ advhr_jb_court_physician_court_position_0 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 					}
@@ -1562,6 +1585,11 @@ advhr_jb_court_physician_court_position_0 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 					}
@@ -1652,11 +1680,16 @@ advhr_jb_court_physician_court_position_1 = {
 					}
 					if = {
 						limit = {
-							has_domicile_parameter = company_increase_physician_aptitude_05
+							has_domicile_parameter = company_increase_physician_aptitude_06
 						}
 						add = {
-							value = company_infirmary_physician_aptitude_05_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_05
+							value = company_infirmary_physician_aptitude_06_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 					}
 					else_if = {
@@ -1744,11 +1777,16 @@ advhr_jb_court_physician_court_position_1 = {
 					}
 					if = {
 						limit = {
-							has_domicile_parameter = company_increase_physician_aptitude_05
+							has_domicile_parameter = company_increase_physician_aptitude_06
 						}
 						add = {
-							value = company_infirmary_physician_aptitude_05_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_05
+							value = company_infirmary_physician_aptitude_06_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 					}
 					else_if = {
@@ -1838,16 +1876,21 @@ advhr_jb_court_physician_court_position_2 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
+						}
+						add = {
+							value = company_infirmary_physician_aptitude_05_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
 						}
 					}
 					else_if = {
 						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_04
-						}
-						add = {
-							value = company_infirmary_physician_aptitude_04_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_04
 						}
 					}
 					else_if = {
@@ -1930,16 +1973,21 @@ advhr_jb_court_physician_court_position_2 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
+						}
+						add = {
+							value = company_infirmary_physician_aptitude_05_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
 						}
 					}
 					else_if = {
 						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_04
-						}
-						add = {
-							value = company_infirmary_physician_aptitude_04_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_04
 						}
 					}
 					else_if = {
@@ -2024,6 +2072,11 @@ advhr_jb_court_physician_court_position_3 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 					}
@@ -2031,14 +2084,14 @@ advhr_jb_court_physician_court_position_3 = {
 						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_04
 						}
+						add = {
+							value = company_infirmary_physician_aptitude_04_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
+						}
 					}
 					else_if = {
 						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_03
-						}
-						add = {
-							value = company_infirmary_physician_aptitude_03_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_03
 						}
 					}
 					else_if = {
@@ -2116,6 +2169,11 @@ advhr_jb_court_physician_court_position_3 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 					}
@@ -2123,14 +2181,14 @@ advhr_jb_court_physician_court_position_3 = {
 						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_04
 						}
+						add = {
+							value = company_infirmary_physician_aptitude_04_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
+						}
 					}
 					else_if = {
 						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_03
-						}
-						add = {
-							value = company_infirmary_physician_aptitude_03_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_03
 						}
 					}
 					else_if = {
@@ -2210,6 +2268,11 @@ advhr_jb_court_physician_court_position_4 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 					}
@@ -2222,14 +2285,14 @@ advhr_jb_court_physician_court_position_4 = {
 						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_03
 						}
+						add = {
+							value = company_infirmary_physician_aptitude_03_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
+						}
 					}
 					else_if = {
 						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_02
-						}
-						add = {
-							value = company_infirmary_physician_aptitude_02_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_02
 						}
 					}
 					else_if = {
@@ -2302,6 +2365,11 @@ advhr_jb_court_physician_court_position_4 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 					}
@@ -2314,14 +2382,14 @@ advhr_jb_court_physician_court_position_4 = {
 						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_03
 						}
+						add = {
+							value = company_infirmary_physician_aptitude_03_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
+						}
 					}
 					else_if = {
 						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_02
-						}
-						add = {
-							value = company_infirmary_physician_aptitude_02_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_02
 						}
 					}
 					else_if = {
@@ -2396,6 +2464,11 @@ advhr_jb_court_physician_court_position_5 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 					}
@@ -2413,14 +2486,14 @@ advhr_jb_court_physician_court_position_5 = {
 						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_02
 						}
+						add = {
+							value = company_infirmary_physician_aptitude_02_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
+						}
 					}
 					else_if = {
 						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_01
-						}
-						add = {
-							value = company_infirmary_physician_aptitude_01_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_01
 						}
 					}
 				}
@@ -2488,6 +2561,11 @@ advhr_jb_court_physician_court_position_5 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 					}
@@ -2505,14 +2583,14 @@ advhr_jb_court_physician_court_position_5 = {
 						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_02
 						}
+						add = {
+							value = company_infirmary_physician_aptitude_02_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
+						}
 					}
 					else_if = {
 						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_01
-						}
-						add = {
-							value = company_infirmary_physician_aptitude_01_value
-							desc = domicile_building_parameter_company_increase_physician_aptitude_01
 						}
 					}
 				}
@@ -2582,6 +2660,11 @@ advhr_jb_court_physician_court_position_6 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 					}
@@ -2604,6 +2687,10 @@ advhr_jb_court_physician_court_position_6 = {
 						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_01
 						}
+						add = {
+							value = company_infirmary_physician_aptitude_01_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
+						}
 					}
 				}
 			}
@@ -2620,10 +2707,6 @@ advhr_jb_court_physician_court_position_6 = {
 					if = {
 						limit = {
 							has_domicile_parameter = estate_increase_physician_aptitude_1
-						}
-						add = {
-							value = estate_increase_physician_aptitude_1_value
-							desc = estate_increase_physician_aptitude_desc
 						}
 					}
 					else_if = {
@@ -2674,6 +2757,11 @@ advhr_jb_court_physician_court_position_6 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 					}
@@ -2696,6 +2784,10 @@ advhr_jb_court_physician_court_position_6 = {
 						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_01
 						}
+						add = {
+							value = company_infirmary_physician_aptitude_01_value
+							desc = DOMICILE_RESOURCE_FROM_DOMICILE
+						}
 					}
 				}
 			}
@@ -2712,10 +2804,6 @@ advhr_jb_court_physician_court_position_6 = {
 					if = {
 						limit = {
 							has_domicile_parameter = estate_increase_physician_aptitude_1
-						}
-						add = {
-							value = estate_increase_physician_aptitude_1_value
-							desc = estate_increase_physician_aptitude_desc
 						}
 					}
 					else_if = {
@@ -2768,6 +2856,11 @@ advhr_jb_court_physician_court_position_7 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 					}
@@ -2807,14 +2900,14 @@ advhr_jb_court_physician_court_position_7 = {
 						limit = {
 							has_domicile_parameter = estate_increase_physician_aptitude_1
 						}
+						add = {
+							value = estate_increase_physician_aptitude_1_value
+							desc = estate_increase_physician_aptitude_desc
+						}
 					}
 					else_if = {
 						limit = {
 							has_domicile_parameter = estate_increase_physician_aptitude_2
-						}
-						add = {
-							value = estate_increase_physician_aptitude_2_value
-							desc = estate_increase_physician_aptitude_desc
 						}
 					}
 					else_if = {
@@ -2860,6 +2953,11 @@ advhr_jb_court_physician_court_position_7 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 					}
@@ -2899,14 +2997,14 @@ advhr_jb_court_physician_court_position_7 = {
 						limit = {
 							has_domicile_parameter = estate_increase_physician_aptitude_1
 						}
+						add = {
+							value = estate_increase_physician_aptitude_1_value
+							desc = estate_increase_physician_aptitude_desc
+						}
 					}
 					else_if = {
 						limit = {
 							has_domicile_parameter = estate_increase_physician_aptitude_2
-						}
-						add = {
-							value = estate_increase_physician_aptitude_2_value
-							desc = estate_increase_physician_aptitude_desc
 						}
 					}
 					else_if = {
@@ -2954,6 +3052,11 @@ advhr_jb_court_physician_court_position_8 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 					}
@@ -2998,14 +3101,14 @@ advhr_jb_court_physician_court_position_8 = {
 						limit = {
 							has_domicile_parameter = estate_increase_physician_aptitude_2
 						}
+						add = {
+							value = estate_increase_physician_aptitude_2_value
+							desc = estate_increase_physician_aptitude_desc
+						}
 					}
 					else_if = {
 						limit = {
 							has_domicile_parameter = estate_increase_physician_aptitude_3
-						}
-						add = {
-							value = estate_increase_physician_aptitude_3_value
-							desc = estate_increase_physician_aptitude_desc
 						}
 					}
 					else_if = {
@@ -3045,6 +3148,11 @@ advhr_jb_court_physician_court_position_8 = {
 						is_domicile_type = merchant_company
 					}
 					if = {
+						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
 						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
@@ -3090,14 +3198,14 @@ advhr_jb_court_physician_court_position_8 = {
 						limit = {
 							has_domicile_parameter = estate_increase_physician_aptitude_2
 						}
+						add = {
+							value = estate_increase_physician_aptitude_2_value
+							desc = estate_increase_physician_aptitude_desc
+						}
 					}
 					else_if = {
 						limit = {
 							has_domicile_parameter = estate_increase_physician_aptitude_3
-						}
-						add = {
-							value = estate_increase_physician_aptitude_3_value
-							desc = estate_increase_physician_aptitude_desc
 						}
 					}
 					else_if = {
@@ -3140,6 +3248,11 @@ advhr_jb_court_physician_court_position_9 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 					}
@@ -3189,14 +3302,14 @@ advhr_jb_court_physician_court_position_9 = {
 						limit = {
 							has_domicile_parameter = estate_increase_physician_aptitude_3
 						}
+						add = {
+							value = estate_increase_physician_aptitude_3_value
+							desc = estate_increase_physician_aptitude_desc
+						}
 					}
 					else_if = {
 						limit = {
 							has_domicile_parameter = estate_increase_physician_aptitude_4
-						}
-						add = {
-							value = estate_increase_physician_aptitude_4_value
-							desc = estate_increase_physician_aptitude_desc
 						}
 					}
 					else_if = {
@@ -3231,6 +3344,11 @@ advhr_jb_court_physician_court_position_9 = {
 						is_domicile_type = merchant_company
 					}
 					if = {
+						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
 						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
@@ -3281,14 +3399,14 @@ advhr_jb_court_physician_court_position_9 = {
 						limit = {
 							has_domicile_parameter = estate_increase_physician_aptitude_3
 						}
+						add = {
+							value = estate_increase_physician_aptitude_3_value
+							desc = estate_increase_physician_aptitude_desc
+						}
 					}
 					else_if = {
 						limit = {
 							has_domicile_parameter = estate_increase_physician_aptitude_4
-						}
-						add = {
-							value = estate_increase_physician_aptitude_4_value
-							desc = estate_increase_physician_aptitude_desc
 						}
 					}
 					else_if = {
@@ -3326,6 +3444,11 @@ advhr_jb_court_physician_court_position_10 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 					}
@@ -3380,14 +3503,14 @@ advhr_jb_court_physician_court_position_10 = {
 						limit = {
 							has_domicile_parameter = estate_increase_physician_aptitude_4
 						}
+						add = {
+							value = estate_increase_physician_aptitude_4_value
+							desc = estate_increase_physician_aptitude_desc
+						}
 					}
 					else_if = {
 						limit = {
 							has_domicile_parameter = estate_increase_physician_aptitude_5
-						}
-						add = {
-							value = estate_increase_physician_aptitude_5_value
-							desc = estate_increase_physician_aptitude_desc
 						}
 					}
 					else_if = {
@@ -3417,6 +3540,11 @@ advhr_jb_court_physician_court_position_10 = {
 						is_domicile_type = merchant_company
 					}
 					if = {
+						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
 						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
@@ -3472,14 +3600,14 @@ advhr_jb_court_physician_court_position_10 = {
 						limit = {
 							has_domicile_parameter = estate_increase_physician_aptitude_4
 						}
+						add = {
+							value = estate_increase_physician_aptitude_4_value
+							desc = estate_increase_physician_aptitude_desc
+						}
 					}
 					else_if = {
 						limit = {
 							has_domicile_parameter = estate_increase_physician_aptitude_5
-						}
-						add = {
-							value = estate_increase_physician_aptitude_5_value
-							desc = estate_increase_physician_aptitude_desc
 						}
 					}
 					else_if = {
@@ -3512,6 +3640,207 @@ advhr_jb_court_physician_court_position_11 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_05
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_04
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_03
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_02
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_01
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:advhr_employer.domicile ?= {
+						NOR = {
+							is_domicile_type = camp
+							is_domicile_type = merchant_company
+						}
+					}
+				}
+				scope:advhr_employer.domicile = {
+					if = {
+						limit = {
+							has_domicile_parameter = estate_increase_physician_aptitude_1
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = estate_increase_physician_aptitude_2
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = estate_increase_physician_aptitude_3
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = estate_increase_physician_aptitude_4
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = estate_increase_physician_aptitude_5
+						}
+						add = {
+							value = estate_increase_physician_aptitude_5_value
+							desc = estate_increase_physician_aptitude_desc
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = estate_increase_physician_aptitude_6
+						}
+					}
+				}
+			}
+		}
+	}
+	subtract = {
+		value = 0
+		if = {
+			limit = {
+				exists = employer.domicile
+			}
+			employer.domicile = {
+				if = {
+					limit = {
+						is_domicile_type = camp
+						has_domicile_parameter = camp_improved_court_physician_aptitude
+					}
+				}
+				else_if = {
+					limit = {
+						is_domicile_type = merchant_company
+					}
+					if = {
+						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_05
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_04
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_03
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_02
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_01
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					liege.domicile ?= {
+						NOR = {
+							is_domicile_type = camp
+							is_domicile_type = merchant_company
+						}
+					}
+				}
+				liege.domicile = {
+					if = {
+						limit = {
+							has_domicile_parameter = estate_increase_physician_aptitude_1
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = estate_increase_physician_aptitude_2
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = estate_increase_physician_aptitude_3
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = estate_increase_physician_aptitude_4
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = estate_increase_physician_aptitude_5
+						}
+						add = {
+							value = estate_increase_physician_aptitude_5_value
+							desc = estate_increase_physician_aptitude_desc
+						}
+					}
+					else_if = {
+						limit = {
+							has_domicile_parameter = estate_increase_physician_aptitude_6
+						}
+					}
+				}
+			}
+		}
+	}
+}
+advhr_jb_court_physician_court_position_12 = {
+	add = {
+		value = 0
+		if = {
+			limit = {
+				exists = scope:advhr_employer.domicile
+			}
+			scope:advhr_employer.domicile = {
+				if = {
+					limit = {
+						is_domicile_type = camp
+						has_domicile_parameter = camp_improved_court_physician_aptitude
+					}
+				}
+				else_if = {
+					limit = {
+						is_domicile_type = merchant_company
+					}
+					if = {
+						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 					}
@@ -3604,6 +3933,11 @@ advhr_jb_court_physician_court_position_11 = {
 					}
 					if = {
 						limit = {
+							has_domicile_parameter = company_increase_physician_aptitude_06
+						}
+					}
+					else_if = {
+						limit = {
 							has_domicile_parameter = company_increase_physician_aptitude_05
 						}
 					}
@@ -3678,7 +4012,7 @@ advhr_jb_court_physician_court_position_11 = {
 		}
 	}
 }
-advhr_jb_court_physician_court_position_12 = {
+advhr_jb_court_physician_court_position_13 = {
 	add = {
 		value = 0
 		if = {
@@ -3815,7 +4149,7 @@ advhr_jbg_partner_court_position_1 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_05_value
-				desc = domicile_building_parameter_company_increase_partner_aptitude_05
+				desc = merchant_company_study_04_stewardship_domicile_building
 			}
 		}
 		else_if = {
@@ -3826,7 +4160,7 @@ advhr_jbg_partner_court_position_1 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_04_value
-				desc = domicile_building_parameter_company_increase_partner_aptitude_04
+				desc = merchant_company_study_04_stewardship_domicile_building
 			}
 		}
 	}
@@ -3840,7 +4174,7 @@ advhr_jbg_partner_court_position_1 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_05_value
-				desc = domicile_building_parameter_company_increase_partner_aptitude_05
+				desc = merchant_company_study_04_stewardship_domicile_building
 			}
 		}
 		else_if = {
@@ -3851,7 +4185,7 @@ advhr_jbg_partner_court_position_1 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_04_value
-				desc = domicile_building_parameter_company_increase_partner_aptitude_04
+				desc = merchant_company_study_04_stewardship_domicile_building
 			}
 		}
 	}
@@ -4026,7 +4360,7 @@ advhr_jb_partner_court_position_1 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_05_value
-				desc = domicile_building_parameter_company_increase_partner_aptitude_05
+				desc = merchant_company_study_04_stewardship_domicile_building
 			}
 		}
 		else_if = {
@@ -4047,7 +4381,7 @@ advhr_jb_partner_court_position_1 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_05_value
-				desc = domicile_building_parameter_company_increase_partner_aptitude_05
+				desc = merchant_company_study_04_stewardship_domicile_building
 			}
 		}
 		else_if = {
@@ -4077,7 +4411,7 @@ advhr_jb_partner_court_position_2 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_04_value
-				desc = domicile_building_parameter_company_increase_partner_aptitude_04
+				desc = merchant_company_study_04_stewardship_domicile_building
 			}
 		}
 	}
@@ -4098,7 +4432,7 @@ advhr_jb_partner_court_position_2 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_04_value
-				desc = domicile_building_parameter_company_increase_partner_aptitude_04
+				desc = merchant_company_study_04_stewardship_domicile_building
 			}
 		}
 	}
@@ -6994,7 +7328,7 @@ advhr_jbg_master_of_hunt_court_position_1 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_05_value
-				desc = domicile_building_parameter_company_increase_master_of_hunt_aptitude_05
+				desc = merchant_company_furriers_hall_01_domicile_building
 			}
 		}
 		else_if = {
@@ -7005,7 +7339,7 @@ advhr_jbg_master_of_hunt_court_position_1 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_04_value
-				desc = domicile_building_parameter_company_increase_master_of_hunt_aptitude_04
+				desc = merchant_company_furriers_hall_01_domicile_building
 			}
 		}
 	}
@@ -7019,7 +7353,7 @@ advhr_jbg_master_of_hunt_court_position_1 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_05_value
-				desc = domicile_building_parameter_company_increase_master_of_hunt_aptitude_05
+				desc = merchant_company_furriers_hall_01_domicile_building
 			}
 		}
 		else_if = {
@@ -7030,7 +7364,7 @@ advhr_jbg_master_of_hunt_court_position_1 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_04_value
-				desc = domicile_building_parameter_company_increase_master_of_hunt_aptitude_04
+				desc = merchant_company_furriers_hall_01_domicile_building
 			}
 		}
 	}
@@ -7085,7 +7419,7 @@ advhr_jb_master_of_hunt_court_position_1 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_05_value
-				desc = domicile_building_parameter_company_increase_master_of_hunt_aptitude_05
+				desc = merchant_company_furriers_hall_01_domicile_building
 			}
 		}
 		else_if = {
@@ -7106,7 +7440,7 @@ advhr_jb_master_of_hunt_court_position_1 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_05_value
-				desc = domicile_building_parameter_company_increase_master_of_hunt_aptitude_05
+				desc = merchant_company_furriers_hall_01_domicile_building
 			}
 		}
 		else_if = {
@@ -7136,7 +7470,7 @@ advhr_jb_master_of_hunt_court_position_2 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_04_value
-				desc = domicile_building_parameter_company_increase_master_of_hunt_aptitude_04
+				desc = merchant_company_furriers_hall_01_domicile_building
 			}
 		}
 	}
@@ -7157,7 +7491,7 @@ advhr_jb_master_of_hunt_court_position_2 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_04_value
-				desc = domicile_building_parameter_company_increase_master_of_hunt_aptitude_04
+				desc = merchant_company_furriers_hall_01_domicile_building
 			}
 		}
 	}
@@ -9157,7 +9491,7 @@ advhr_jbg_fixer_court_position_0 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_05_value
-				desc = domicile_building_parameter_company_increase_fixer_aptitude_05
+				desc = merchant_company_study_04_intrigue_domicile_building
 			}
 		}
 		else_if = {
@@ -9168,7 +9502,7 @@ advhr_jbg_fixer_court_position_0 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_04_value
-				desc = domicile_building_parameter_company_increase_fixer_aptitude_04
+				desc = merchant_company_study_04_intrigue_domicile_building
 			}
 		}
 	}
@@ -9182,7 +9516,7 @@ advhr_jbg_fixer_court_position_0 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_05_value
-				desc = domicile_building_parameter_company_increase_fixer_aptitude_05
+				desc = merchant_company_study_04_intrigue_domicile_building
 			}
 		}
 		else_if = {
@@ -9193,7 +9527,7 @@ advhr_jbg_fixer_court_position_0 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_04_value
-				desc = domicile_building_parameter_company_increase_fixer_aptitude_04
+				desc = merchant_company_study_04_intrigue_domicile_building
 			}
 		}
 	}
@@ -9213,7 +9547,7 @@ advhr_jb_fixer_court_position_0 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_05_value
-				desc = domicile_building_parameter_company_increase_fixer_aptitude_05
+				desc = merchant_company_study_04_intrigue_domicile_building
 			}
 		}
 		else_if = {
@@ -9234,7 +9568,7 @@ advhr_jb_fixer_court_position_0 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_05_value
-				desc = domicile_building_parameter_company_increase_fixer_aptitude_05
+				desc = merchant_company_study_04_intrigue_domicile_building
 			}
 		}
 		else_if = {
@@ -9264,7 +9598,7 @@ advhr_jb_fixer_court_position_1 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_04_value
-				desc = domicile_building_parameter_company_increase_fixer_aptitude_04
+				desc = merchant_company_study_04_intrigue_domicile_building
 			}
 		}
 	}
@@ -9285,7 +9619,7 @@ advhr_jb_fixer_court_position_1 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_04_value
-				desc = domicile_building_parameter_company_increase_fixer_aptitude_04
+				desc = merchant_company_study_04_intrigue_domicile_building
 			}
 		}
 	}
@@ -9369,7 +9703,7 @@ advhr_jbg_translator_court_position_0 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_05_value
-				desc = domicile_building_parameter_company_increase_translator_aptitude_05
+				desc = merchant_company_study_04_diplomacy_domicile_building
 			}
 		}
 		else_if = {
@@ -9380,7 +9714,7 @@ advhr_jbg_translator_court_position_0 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_04_value
-				desc = domicile_building_parameter_company_increase_translator_aptitude_04
+				desc = merchant_company_study_04_diplomacy_domicile_building
 			}
 		}
 	}
@@ -9394,7 +9728,7 @@ advhr_jbg_translator_court_position_0 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_05_value
-				desc = domicile_building_parameter_company_increase_translator_aptitude_05
+				desc = merchant_company_study_04_diplomacy_domicile_building
 			}
 		}
 		else_if = {
@@ -9405,7 +9739,7 @@ advhr_jbg_translator_court_position_0 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_04_value
-				desc = domicile_building_parameter_company_increase_translator_aptitude_04
+				desc = merchant_company_study_04_diplomacy_domicile_building
 			}
 		}
 	}
@@ -9456,7 +9790,7 @@ advhr_jb_translator_court_position_0 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_05_value
-				desc = domicile_building_parameter_company_increase_translator_aptitude_05
+				desc = merchant_company_study_04_diplomacy_domicile_building
 			}
 		}
 		else_if = {
@@ -9477,7 +9811,7 @@ advhr_jb_translator_court_position_0 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_05_value
-				desc = domicile_building_parameter_company_increase_translator_aptitude_05
+				desc = merchant_company_study_04_diplomacy_domicile_building
 			}
 		}
 		else_if = {
@@ -9507,7 +9841,7 @@ advhr_jb_translator_court_position_1 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_04_value
-				desc = domicile_building_parameter_company_increase_translator_aptitude_04
+				desc = merchant_company_study_04_diplomacy_domicile_building
 			}
 		}
 	}
@@ -9528,7 +9862,7 @@ advhr_jb_translator_court_position_1 = {
 			}
 			add = {
 				value = company_study_capstone_court_position_aptitude_04_value
-				desc = domicile_building_parameter_company_increase_translator_aptitude_04
+				desc = merchant_company_study_04_diplomacy_domicile_building
 			}
 		}
 	}
